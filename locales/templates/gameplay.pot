@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Sunny 1.0\n"
+"Project-Id-Version: Glint 1.0\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -225,12 +225,8 @@ msgstr ""
 msgid "Gems collected over run time"
 msgstr ""
 
-#: src/threats.js:8
-msgid "Venom Vines"
-msgstr ""
-
-#: src/threats.js:8
-msgid "Venom Vines · wait for them to retract, jump over, or use Phasing."
+#: index.html
+msgid "Glint: One step more"
 msgstr ""
 
 #: src/shard-counter.js:10
@@ -401,12 +397,6 @@ msgstr ""
 msgid "Potion trap"
 msgstr ""
 
-#: index.html
-msgid ""
-"Preserve the last ray of sunset. A 3D game about a sun bunny in a magical "
-"tower."
-msgstr ""
-
 #: src/skill-tree.json
 msgid "Press Jump in midair for one extra jump."
 msgstr ""
@@ -559,10 +549,6 @@ msgstr ""
 msgid "Stomp"
 msgstr ""
 
-#: index.html
-msgid "Sun Bunny · Tower of the Last Light"
-msgstr ""
-
 #: src/skill-tree.js:157
 msgid "Sunlight skill tree"
 msgstr ""
@@ -605,6 +591,14 @@ msgstr ""
 
 #: src/skill-tree.js:156
 msgid "VICTORY +{points}"
+msgstr ""
+
+#: src/threats.js:8
+msgid "Venom Vines"
+msgstr ""
+
+#: src/threats.js:8
+msgid "Venom Vines · wait for them to retract, jump over, or use Phasing."
 msgstr ""
 
 #: src/run-statistics.js:14

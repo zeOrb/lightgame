@@ -25,7 +25,7 @@ for(const file of ['skill-tree.json','treasury-tree.json']){
 const buttons=new Set(['addBinding','settings','backButton','apply','reset','start','resume','restart','menu',
   'Restart game',
   "Preparing run…","☀ To the sun","Skill tree","Light tree","Next run →","Bestiary",
-  "Close","Main menu","SUN","BUNNY","Actions","Start run","Reset points and learned skills",
+  "Close","Main menu","Glint","One step more","Actions","Start run","Reset points and learned skills",
   "Reset skill tree · debug","Boss fight · debug","Enable sound","Sound: off · debug",
   "Pause","Pause menu","Resume","Restart run","Return to main menu","Back to menu · Esc"]);
 export function categoryForEntry(entry){

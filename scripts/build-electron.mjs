@@ -25,11 +25,11 @@ await cp(path.join(root,'dist'),path.join(stage,'data'),{recursive:true});
 await cp(path.join(root,'electron','main.cjs'),path.join(stage,'main.cjs'));
 await cp(path.join(root,'electron','preload.cjs'),path.join(stage,'preload.cjs'));
 await cp(path.join(root,'electron','graphics.cjs'),path.join(stage,'graphics.cjs'));
-await writeFile(path.join(stage,'package.json'),JSON.stringify({name:'sunny',productName:'Sunny',author:'Sunny',version:pkg.version,main:'main.cjs'},null,2));
+await writeFile(path.join(stage,'package.json'),JSON.stringify({name:'glint',productName:'Glint: One step more',author:'Glint',version:pkg.version,main:'main.cjs'},null,2));
 await assertGameArtifacts(stage);
-const [built]=await packager({dir:stage,out:destination,name:'Sunny',executableName:'Sunny',
+const [built]=await packager({dir:stage,out:destination,name:'Glint',executableName:'Glint',
   platform:'win32',arch:'x64',electronVersion:electron.version,asar:false,prune:false,
-  appVersion:pkg.version,buildVersion:`${pkg.version}.${number}`,win32metadata:{ProductName:'Sunny',FileDescription:`Sunny — ${buildName}`}});
+  appVersion:pkg.version,buildVersion:`${pkg.version}.${number}`,win32metadata:{ProductName:'Glint: One step more',FileDescription:`Glint: One step more — ${buildName}`}});
 const locales=path.join(built,'locales');
 const keptLocales=new Set(['ru.pak','en-US.pak']);
 for(const entry of await readdir(locales,{withFileTypes:true})){
@@ -38,7 +38,7 @@ for(const entry of await readdir(locales,{withFileTypes:true})){
   }
 }
 await writeFile(path.join(built,'START-HERE.txt'),
-  'Sunny — тестовая сборка Windows x64\r\n\r\nРаспакуйте всю папку и запустите Sunny.exe.\r\nИнтернет, Node.js и сервер не нужны.\r\nF11 — полный экран. Esc — пауза.\r\nСохранения: %APPDATA%\\Sunny (отдельно от браузерной версии).\r\nНе удаляйте файлы рядом с Sunny.exe.\r\n');
+  'Glint: One step more — тестовая сборка Windows x64\r\n\r\nРаспакуйте всю папку и запустите Glint.exe.\r\nИнтернет, Node.js и сервер не нужны.\r\nF11 — полный экран. Esc — пауза.\r\nСохранения: %APPDATA%\\Sunny (отдельно от браузерной версии).\r\nНе удаляйте файлы рядом с Glint.exe.\r\n');
 await writeFile(path.join(built,'build-info.json'),JSON.stringify({number,buildName,stamp,version:pkg.version,locales:[...keptLocales]},null,2));
 await writeFile(path.join(buildsRoot,'latest-build.json'),JSON.stringify({directory:built,stamp,number,buildName},null,2));
 console.log(`Windows build: ${built}`);

@@ -43,4 +43,4 @@ const server=http.createServer(async(req,res)=>{
   }catch(error){console.error(error.message);response(res,400,{error:error.message});}
 });
 server.on('error',error=>{console.error(error.code==='EADDRINUSE'?`Порт ${port} уже занят. Возможно, доска уже запущена: ${origin}`:error);process.exitCode=1;});
-server.listen(port,'127.0.0.1',()=>console.log(`Sunny — баги и фидбек: ${origin}\nДанные: ${file}\nДля остановки нажми Ctrl+C.`));
+server.listen(port,'127.0.0.1',()=>console.log(`Glint — баги и фидбек: ${origin}\nДанные: ${file}\nДля остановки нажми Ctrl+C.`));

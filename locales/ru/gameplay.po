@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Sunny 1.0\n"
+"Project-Id-Version: Glint 1.0\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -230,13 +230,9 @@ msgstr "Собрано камней"
 msgid "Gems collected over run time"
 msgstr "Собранные камни за время забега"
 
-#: src/threats.js:8
-msgid "Venom Vines"
-msgstr "Ядовитые лианы"
-
-#: src/threats.js:8
-msgid "Venom Vines · wait for them to retract, jump over, or use Phasing."
-msgstr "Ядовитые лианы · дождись, пока они втянутся, перепрыгни или используй Phasing."
+#: index.html
+msgid "Glint: One step more"
+msgstr "Glint: One step more"
 
 #: src/shard-counter.js:10
 msgid "Glints collected: {count}"
@@ -406,14 +402,6 @@ msgstr "Очки: {points} · {time}"
 msgid "Potion trap"
 msgstr "Зелье-ловушка"
 
-#: index.html
-msgid ""
-"Preserve the last ray of sunset. A 3D game about a sun bunny in a magical "
-"tower."
-msgstr ""
-"Сохрани последний луч заката. Трёхмерная игра о солнечном зайчике в "
-"магической башне."
-
 #: src/skill-tree.json
 msgid "Press Jump in midair for one extra jump."
 msgstr "Пробел в воздухе: один дополнительный прыжок."
@@ -566,10 +554,6 @@ msgstr "Стойкое пламя"
 msgid "Stomp"
 msgstr "Отскок от врага"
 
-#: index.html
-msgid "Sun Bunny · Tower of the Last Light"
-msgstr "Солнечный зайчик · Башня последнего света"
-
 #: src/skill-tree.js:157
 msgid "Sunlight skill tree"
 msgstr "Древо солнечного света"
@@ -613,6 +597,16 @@ msgstr "Верхний ярус"
 #: src/skill-tree.js:156
 msgid "VICTORY +{points}"
 msgstr "ПОБЕДА +{points}"
+
+#: src/threats.js:8
+msgid "Venom Vines"
+msgstr "Ядовитые лианы"
+
+#: src/threats.js:8
+msgid "Venom Vines · wait for them to retract, jump over, or use Phasing."
+msgstr ""
+"Ядовитые лианы · дождись, пока они втянутся, перепрыгни или используй "
+"Phasing."
 
 #: src/run-statistics.js:14
 msgid "Victories"
@@ -666,9 +660,19 @@ msgstr "враг"
 msgid "hazard"
 msgstr "опасность"
 
+#: index.html
+msgctxt "hud.jump"
+msgid "jump"
+msgstr "прыжок"
+
 #: src/level-diagnostics.js:2
 msgid "loot"
 msgstr "лут"
+
+#: index.html
+msgctxt "hud.pause"
+msgid "pause"
+msgstr "пауза"
 
 #: src/level-diagnostics.js:2
 msgid "shadow"
@@ -749,13 +753,3 @@ msgstr "✦ {cost} · Нажми на навык"
 #: src/skill-tree.js:162
 msgid "✦ {points} pts."
 msgstr "✦ {points} очк."
-
-#: index.html
-msgctxt "hud.jump"
-msgid "jump"
-msgstr "прыжок"
-
-#: index.html
-msgctxt "hud.pause"
-msgid "pause"
-msgstr "пауза"

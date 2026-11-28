@@ -58,3 +58,4 @@ body:has(#world.is-paused) :is(#touch,body>footer,#toast,body>header){filter:gra
 @media(prefers-reduced-motion:reduce){#modal .modal-card{animation:none}#modal button,#modal button::before,#modal button::after{transition:none}}
 
 #intro h1 .title-first{display:inline;margin:0;font:inherit;letter-spacing:inherit;color:inherit;text-shadow:inherit}
+#intro h1 .game-subtitle{display:block;margin-top:12px;color:#d0cec8;font:400 clamp(14px,1.7vw,19px)/1.4 Georgia,'Times New Roman',serif;letter-spacing:.18em}

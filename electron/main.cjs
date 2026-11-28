@@ -3,7 +3,9 @@ const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const {loadGraphics,saveGraphics,vsyncSwitches,relaunchArgs}=require('./graphics.cjs');
 
-app.setName('Sunny');
+app.setName('Glint');
+// Keep existing Chromium saves and graphics preferences after the product rename.
+app.setPath('userData',path.join(app.getPath('appData'),'Sunny')); 
 const graphicsFile=path.join(app.getPath('userData'),'graphics.json');
 let graphics=loadGraphics(graphicsFile);
 const activeVsync=graphics.vsync;
@@ -13,7 +15,7 @@ function openGame(){
   const entry=path.join(__dirname,'data','index.html');
   const entryURL=pathToFileURL(entry).href;
   const window=new BrowserWindow({
-    title:'Sunny — Солнечный зайчик',width:1440,height:900,minWidth:800,minHeight:600,
+    title:'Glint: One step more',width:1440,height:900,minWidth:800,minHeight:600,
     backgroundColor:'#000000',show:false,autoHideMenuBar:true,frame:false,
     webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true,preload:path.join(__dirname,'preload.cjs')},
   });

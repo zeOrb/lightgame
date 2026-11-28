@@ -20,8 +20,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Electron build failed; no archive was created.' }
     $buildInfoPath = Join-Path $projectRoot 'launchers/builds/latest-build.json'
     $buildInfo = Get-Content -LiteralPath $buildInfoPath -Raw | ConvertFrom-Json
-    if (-not (Test-Path -LiteralPath (Join-Path $buildInfo.directory 'Sunny.exe'))) { throw 'The built Sunny.exe was not found.' }
-    $archivePath = Join-Path $projectRoot ("launchers/builds/Sunny-" + $buildInfo.buildName + '-Windows-x64.7z')
+    if (-not (Test-Path -LiteralPath (Join-Path $buildInfo.directory 'Glint.exe'))) { throw 'The built Glint.exe was not found.' }
+    $archivePath = Join-Path $projectRoot ("launchers/builds/Glint-" + $buildInfo.buildName + '-Windows-x64.7z')
     $buildParent = Split-Path -Parent $buildInfo.directory
     $buildFolder = Split-Path -Leaf $buildInfo.directory
     Push-Location -LiteralPath $buildParent
@@ -34,7 +34,7 @@ try {
     $buildInfo | Add-Member -NotePropertyName archive -NotePropertyValue $archivePath -Force
     $buildInfo | ConvertTo-Json | Set-Content -LiteralPath $buildInfoPath -Encoding UTF8
     Write-Host "`nREADY: $archivePath" -ForegroundColor Green
-    Write-Host 'Send this 7z archive. Extract the entire folder and launch Sunny.exe.'
+    Write-Host 'Send this 7z archive. Extract the entire folder and launch Glint.exe.'
 } catch {
     Write-Host $_.Exception.Message -ForegroundColor Red
     exit 1

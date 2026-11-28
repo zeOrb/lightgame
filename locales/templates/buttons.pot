@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Sunny 1.0\n"
+"Project-Id-Version: Glint 1.0\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -21,10 +21,6 @@ msgstr ""
 #. Stable UI key: apply
 msgctxt "apply"
 msgid "Apply"
-msgstr ""
-
-#: index.html
-msgid "BUNNY"
 msgstr ""
 
 #: src/settings.js
@@ -53,6 +49,10 @@ msgstr ""
 msgid "Enable sound"
 msgstr ""
 
+#: index.html
+msgid "Glint"
+msgstr ""
+
 #: src/skill-tree.js:158
 msgid "Light tree"
 msgstr ""
@@ -63,6 +63,10 @@ msgstr ""
 
 #: src/skill-tree.js
 msgid "Next run →"
+msgstr ""
+
+#: index.html
+msgid "One step more"
 msgstr ""
 
 #: index.html
@@ -123,10 +127,6 @@ msgstr ""
 #. Stable UI key: menu
 msgctxt "menu"
 msgid "Return to main menu"
-msgstr ""
-
-#: index.html
-msgid "SUN"
 msgstr ""
 
 #: src/settings.js
