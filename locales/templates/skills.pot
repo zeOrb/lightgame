@@ -156,11 +156,11 @@ msgid "Light"
 msgstr ""
 
 #: src/skill-tree.json
-msgid "Full Shards"
+msgid "Light Reserve"
 msgstr ""
 
 #: src/skill-tree.json
-msgid "Shards restore 12 more HP."
+msgid "{MaximumLight} +12."
 msgstr ""
 
 #: src/skill-tree.json

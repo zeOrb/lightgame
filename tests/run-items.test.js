@@ -45,7 +45,7 @@ test('locked pools and items are filtered, queued chests resolve once in order',
 });
 test('all item effects compose with existing upgrade stats',()=>{
   const a=create();a.reset({...BASE_STATS,dashEnabled:true});for(const item of config.items){a.request(item.id);a.pending.options=[item.id];a.choose(item.id);}
-  const stats=a.stats();assert.equal(a.stacks.size,config.items.length);assert.equal(stats.maxHP,BASE_STATS.maxHP+20);assert.equal(stats.shardHeal,BASE_STATS.shardHeal+5);assert.ok(stats.damageScale<BASE_STATS.damageScale);assert.ok(Object.values(stats).every(v=>typeof v!=='number'||Number.isFinite(v)));
+  const stats=a.stats();assert.equal(a.stacks.size,config.items.length);assert.equal(stats.maxHP,BASE_STATS.maxHP+25);assert.ok(stats.damageScale<BASE_STATS.damageScale);assert.ok(Object.values(stats).every(v=>typeof v!=='number'||Number.isFinite(v)));
 });
 
 test('locked dash bonuses never appear in initial offers or rerolls and cannot be granted from stale options',()=>{
@@ -55,7 +55,7 @@ test('locked dash bonuses never appear in initial offers or rerolls and cannot b
     a.pending.options=['long-ray'];assert.equal(a.choose('long-ray'),null);
   }
   a.reset({...BASE_STATS,dashEnabled:true});assert.ok(a.eligible().includes('long-ray'));assert.ok(a.eligible().includes('quick-prism'));
-  a.reset({...BASE_STATS,speed:0,jump:0,magnet:0,shardHeal:0});for(const id of ['swift-thread','spring-leaf','amber-magnet','honey-shard'])assert.ok(!a.eligible().includes(id));
+  a.reset({...BASE_STATS,speed:0,jump:0,magnet:0,maxHP:0});for(const id of ['swift-thread','spring-leaf','amber-magnet','honey-shard'])assert.ok(!a.eligible().includes(id));
 });
 test('typed chest consumers support mixed gems and item choices without losing rewards',()=>{
   const seen=[],dispatcher=new ChestRewardDispatcher({gem:(r,c)=>seen.push([r.type,c.index,c.count]),'item-choice':r=>seen.push([r.type,r.pools])});

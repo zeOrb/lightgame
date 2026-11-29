@@ -90,13 +90,6 @@
       "damageScale"
     ]
   },
-  "GemHealing": {
-    "source": "Light restored by each gem",
-    "color": "#e4cc88",
-    "stats": [
-      "shardHeal"
-    ]
-  },
   "Gems": {
     "source": "Gems",
     "color": "#c6b4df",

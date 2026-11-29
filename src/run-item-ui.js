@@ -52,8 +52,8 @@ export class RunItemUI {
       button.dataset.focusPresentation='self';button.dataset.trim=String(index%3);const trim=document.createElement('i');trim.className='run-item-card-trim';trim.setAttribute('aria-hidden','true');for(const side of ['upper','lower']){const branch=document.createElement('i');branch.className=side;trim.append(branch);}button.append(trim);
       const icon=document.createElement('span');icon.className='run-item-icon';const glyph=document.createElement('span');glyph.textContent=item.symbol;icon.append(glyph);const rarityRim=createRarityRim(item.rarity);if(rarityRim)icon.append(rarityRim);icon.setAttribute('aria-hidden','true');
       if(item.rarity==='legendary'){const light=document.createElement('i');light.className='rim-border-light';light.setAttribute('aria-hidden','true');icon.append(light);}
-      const name=document.createElement('strong');name.className='run-item-name';name.textContent=tr(item.name);const rarity=document.createElement('small');rarity.className='run-item-rarity';rarity.textContent=tr(this.items.rarity(id).name);name.append(rarity);const effect=document.createElement('span');effect.className='run-item-effect';renderLocalized(effect,item.description);
-      button.append(icon,name,effect);
+      const heading=document.createElement('span');heading.className='run-item-heading';const name=document.createElement('strong');name.className='run-item-name';name.textContent=tr(item.name);const rarity=document.createElement('small');rarity.className='run-item-rarity';rarity.textContent=tr(this.items.rarity(id).name);heading.append(name,rarity);const effect=document.createElement('span');effect.className='run-item-effect';renderLocalized(effect,item.description);
+      button.append(icon,heading,effect);
       const branch=(this.branchPool.pop()??new RunItemBranch()).reset();this.branches.set(button,branch);button.append(branch.element);
       button.onpointerenter=()=>{button.focus({preventScroll:true});this.activateOption(button);};
       if(item.rarity!=='common'){

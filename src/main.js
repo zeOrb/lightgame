@@ -398,7 +398,7 @@ const lightBarRecovery=new LightBarRecovery(light);
 const shardCounter=new ShardCounter($('shards'));
 const combo=new Combo(undefined,{enabled:RUN_UPGRADES.comboEnabled}),comboHUD=new ComboHUD(document.body);
 const towerDescent=new TowerDescentHUD($('tower-descent'),FLOORS);
-function healFromShard(amount=RUN_UPGRADES.shardHeal){
+function restoreLight(amount){
   light=clamp(light+amount,0,RUN_UPGRADES.maxHP);
   lightBarRecovery.receive(light);
 }
@@ -598,10 +598,10 @@ function updateArena(dt){
     if(!muted){audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume();playImpact(audio,!!result.kills,ensureAudio());}
     if(result.impact)bossHitEffects.hit(result.impact,result.impactPalette);
   }
-  if(result.secretReward){healFromShard(35);const previous=progression.state.points;progression.award(5*RUN_UPGRADES.shardPointsMultiplier);shardCounter.add(progression.state.points-previous,'#dac2ff');recordRun('points.earned',{amount:progression.state.points-previous,source:'secret'});rabbitAnimation.pickup();tone(1046,.4);}
+  if(result.secretReward){restoreLight(35);const previous=progression.state.points;progression.award(5*RUN_UPGRADES.shardPointsMultiplier);shardCounter.add(progression.state.points-previous,'#dac2ff');recordRun('points.earned',{amount:progression.state.points-previous,source:'secret'});rabbitAnimation.pickup();tone(1046,.4);}
   if(active.secret&&result.note)tone(520+active.next*110,.25);
   if(active.secret&&result.returnedS!==undefined){arenas.active=null;secretLevels.active=null;}
-  if(result.reward){scene.attach(result.reward);pickupEffects.collect(result.reward,()=>{if(state!=='playing'&&state!=='won')return;healFromShard();collected++;recordRun('gem.collected');const previousPoints=progression.state.points;progression.award(result.rewardPoints*RUN_UPGRADES.shardPointsMultiplier);shardCounter.add(progression.state.points-previousPoints);recordRun('points.earned',{amount:progression.state.points-previousPoints,source:'boss'});tone(1200,.3);updateHUD(0);},pickupSpace(s));height=velocity=0;abilities.phase=null;}
+  if(result.reward){scene.attach(result.reward);pickupEffects.collect(result.reward,()=>{if(state!=='playing'&&state!=='won')return;collected++;recordRun('gem.collected');const previousPoints=progression.state.points;progression.award(result.rewardPoints*RUN_UPGRADES.shardPointsMultiplier);shardCounter.add(progression.state.points-previousPoints);recordRun('points.earned',{amount:progression.state.points-previousPoints,source:'boss'});tone(1200,.3);updateHUD(0);},pickupSpace(s));height=velocity=0;abilities.phase=null;}
   if(result.returning)phasingFrame=true;
   if(result.teleported){landingCamera.reset();shelfTravel.reset();s=result.returnedS;lane=result.returnedLane??0;height=velocity=0;abilities.phase=null;phasingFrame=false;cameraNeedsReset=true;floorGates.arriveAt(s);}
   if(result.cleared){tone(1046,.35);toast(tr("Arena cleared"));}
@@ -827,11 +827,11 @@ function update(dt){
   for(const g of glints){
     if(g.taken||height>=1.8||Math.abs(lane-g.lane)>=1.15||g.s<=Math.min(beforeMoveS,s)-RUN_UPGRADES.magnet||g.s>=Math.max(beforeMoveS,s)+RUN_UPGRADES.magnet||!g.collect())continue;
     combo.add('gem',g);
-    const comboPoints=combo.reward(g.definition.points*RUN_UPGRADES.shardPointsMultiplier),amount=g.lightValue(RUN_UPGRADES.shardHeal);
+    const comboPoints=combo.reward(g.definition.points*RUN_UPGRADES.shardPointsMultiplier);
     rabbitAnimation.pickup();
     pickupEffects.collect(g.o,()=>{
       if(state!=='playing'&&state!=='won')return;
-      healFromShard(amount);collected++;recordRun('gem.collected');
+      collected++;recordRun('gem.collected');
       const previousPoints=progression.state.points;progression.award(comboPoints);
       shardCounter.add(progression.state.points-previousPoints,g.definition.textColor);
       recordRun('points.earned',{amount:progression.state.points-previousPoints,source:'gem'});

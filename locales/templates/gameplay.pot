@@ -15,7 +15,7 @@ msgstr ""
 msgid "3D magical tower"
 msgstr ""
 
-#: src/bestiary-threats.js:6
+#: src/bestiary-threats.js:7
 msgid "A gap in the staircase. Falling into it ends the run."
 msgstr ""
 
@@ -27,11 +27,11 @@ msgstr ""
 msgid "Amber Magnet"
 msgstr ""
 
-#: src/main.js:528
+#: src/main.js:610
 msgid "Arena"
 msgstr ""
 
-#: src/main.js:528
+#: src/main.js:610
 msgid "Arena cleared"
 msgstr ""
 
@@ -51,11 +51,11 @@ msgstr ""
 msgid "Bright Dew"
 msgstr ""
 
-#: src/skill-tree.js:156
+#: src/skill-tree.js:166
 msgid "COLLECTED {count}"
 msgstr ""
 
-#: src/skill-tree.js:156
+#: src/skill-tree.js:166
 msgid "CRYSTAL AWAKENED"
 msgstr ""
 
@@ -67,15 +67,15 @@ msgstr ""
 msgid "Chest on every step · debug"
 msgstr ""
 
-#: src/run-summary.js:81
+#: src/run-summary.js:102
 msgid "Chest opened"
 msgstr ""
 
-#: src/run-item-ui.js:30
+#: src/run-item-ui.js:48
 msgid "Choose an item"
 msgstr ""
 
-#: src/run-summary.js:33
+#: src/run-summary.js:58
 msgid "Collected items"
 msgstr ""
 
@@ -87,19 +87,19 @@ msgstr ""
 msgid "Compare curves"
 msgstr ""
 
-#: src/run-summary.js:39
+#: src/run-summary.js:42
 msgid "Compare recent runs"
 msgstr ""
 
-#: src/run-summary.js:49
+#: src/main.js:419
 msgid "Continue to upgrades"
 msgstr ""
 
-#: src/main.js:797
+#: src/main.js:889
 msgid "Controls reversed"
 msgstr ""
 
-#: src/run-summary.js:30
+#: src/run-summary.js:55
 msgid "Crystal awakened"
 msgstr ""
 
@@ -119,15 +119,15 @@ msgstr ""
 msgid "Dash kill"
 msgstr ""
 
-#: src/run-summary.js:86
+#: src/run-summary.js:107
 msgid "Death"
 msgstr ""
 
-#: src/bestiary-threats.js:9
+#: src/bestiary-threats.js:10
 msgid "Drains Light and breaks the combo on contact."
 msgstr ""
 
-#: src/threats.js:6
+#: src/threats.js:8
 msgid "Eclipse Bell"
 msgstr ""
 
@@ -135,35 +135,35 @@ msgstr ""
 msgid "Eclipse Bell · jump over it or pass through with Phasing."
 msgstr ""
 
-#: src/threats.js:6
+#: src/threats.js:8
 msgid "Eclipse Bell · jump over it or pass through with {Phasing}."
 msgstr ""
 
-#: src/run-summary.js:31
+#: src/run-summary.js:56
 msgid "Enemies defeated"
 msgstr ""
 
-#: src/run-summary.js:83
+#: src/run-summary.js:104
 msgid "Enemy defeated"
 msgstr ""
 
-#: src/main.js:798
+#: src/main.js:890
 msgid "Entering floor {floor}"
 msgstr ""
 
-#: src/main.js:424
+#: src/main.js:472
 msgid "Falling"
 msgstr ""
 
-#: src/bestiary-threats.js:10
+#: src/bestiary-threats.js:11
 msgid "Falling book"
 msgstr ""
 
-#: src/bestiary-threats.js:10
+#: src/bestiary-threats.js:11
 msgid "Falls after a warning. Contact drains Light."
 msgstr ""
 
-#: src/main.js:798
+#: src/main.js:890
 msgid "Final arch · the crystal is close"
 msgstr ""
 
@@ -175,15 +175,15 @@ msgstr ""
 msgid "Floor 12 / 12"
 msgstr ""
 
-#: src/run-summary.js:33
+#: src/run-summary.js:60
 msgid "Floor completed"
 msgstr ""
 
-#: src/run-summary.js:79
+#: src/run-summary.js:100
 msgid "Floor {floor}"
 msgstr ""
 
-#: src/tower-descent-hud.js:64
+#: src/tower-descent-hud.js:65
 msgid "Floor {floor} / {total}"
 msgstr ""
 
@@ -209,6 +209,10 @@ msgstr ""
 msgid "Forward"
 msgstr ""
 
+#: src/skill-tree.json
+msgid "Full Shards"
+msgstr ""
+
 #: src/run-items.json
 msgid "Gem collection range +0.35."
 msgstr ""
@@ -217,7 +221,7 @@ msgstr ""
 msgid "Gem pickup"
 msgstr ""
 
-#: src/run-summary.js:31
+#: src/run-summary.js:56
 msgid "Gems collected"
 msgstr ""
 
@@ -237,7 +241,7 @@ msgstr ""
 msgid "Glints: 0"
 msgstr ""
 
-#: src/main.js:528
+#: src/main.js:610
 msgid "Guardian · {hp} / {maxHP} · Enemies: {count}"
 msgstr ""
 
@@ -249,7 +253,7 @@ msgstr ""
 msgid "Honey Shard"
 msgstr ""
 
-#: src/main.js:797
+#: src/main.js:889
 msgid "In the sunset light"
 msgstr ""
 
@@ -257,11 +261,11 @@ msgstr ""
 msgid "Initial jump force +15%."
 msgstr ""
 
-#: src/threats.js:7
+#: src/threats.js:9
 msgid "Ink Wave"
 msgstr ""
 
-#: src/threats.js:7
+#: src/threats.js:9
 msgid "Ink Wave · jump over the expanding ring."
 msgstr ""
 
@@ -277,11 +281,11 @@ msgstr ""
 msgid "Jump strength +8%."
 msgstr ""
 
-#: src/skill-tree.js:163
+#: src/skill-tree.js:173
 msgid "LEARNED"
 msgstr ""
 
-#: src/main.js:799
+#: src/main.js:891
 msgid "Last Spark · light restored!"
 msgstr ""
 
@@ -289,7 +293,7 @@ msgstr ""
 msgid "Last five runs"
 msgstr ""
 
-#: src/skill-tree.js:175
+#: src/skill-tree.js:185
 msgid "Learn “{skill}”"
 msgstr ""
 
@@ -313,7 +317,7 @@ msgstr ""
 msgid "Maximum Light +25 HP."
 msgstr ""
 
-#: src/bestiary-threats.js:6
+#: src/bestiary-threats.js:7
 msgid "Missing step"
 msgstr ""
 
@@ -329,7 +333,7 @@ msgstr ""
 msgid "Movement speed along the spiral +15%."
 msgstr ""
 
-#: src/bestiary-threats.js:7
+#: src/bestiary-threats.js:8
 msgid "Moving step"
 msgstr ""
 
@@ -341,11 +345,11 @@ msgstr ""
 msgid "No completed runs yet"
 msgstr ""
 
-#: src/run-summary.js:38
+#: src/run-summary.js:70
 msgid "No items collected"
 msgstr ""
 
-#: src/main.js:110
+#: src/main.js:121
 msgid "Open the game in a browser with hardware acceleration enabled."
 msgstr ""
 
@@ -373,7 +377,7 @@ msgstr ""
 msgid "Phasing distance +20%."
 msgstr ""
 
-#: src/main.js:911
+#: src/main.js:1003
 msgid "Phasing {seconds}s"
 msgstr ""
 
@@ -381,11 +385,11 @@ msgstr ""
 msgid "Placement issues corrected: {count}"
 msgstr ""
 
-#: src/run-summary.js:53
+#: src/run-summary.js:74
 msgid "Points earned over run time"
 msgstr ""
 
-#: src/skill-tree.js:176
+#: src/skill-tree.js:186
 msgid "Points required: {cost} · available: {points}"
 msgstr ""
 
@@ -393,7 +397,7 @@ msgstr ""
 msgid "Points: {points} · {time}"
 msgstr ""
 
-#: src/bestiary-threats.js:11
+#: src/bestiary-threats.js:12
 msgid "Potion trap"
 msgstr ""
 
@@ -409,7 +413,7 @@ msgstr ""
 msgid "Quick Prism"
 msgstr ""
 
-#: src/skill-tree.js:156
+#: src/skill-tree.js:166
 msgid "RUN ENDED"
 msgstr ""
 
@@ -417,15 +421,15 @@ msgstr ""
 msgid "Rare"
 msgstr ""
 
-#: src/main.js:751
+#: src/main.js:841
 msgid "Refraction! Controls reversed for 2.5 seconds"
 msgstr ""
 
-#: src/run-item-ui.js:43
+#: src/run-item-ui.js:64
 msgid "Reroll · {count}"
 msgstr ""
 
-#: src/bestiary-threats.js:11
+#: src/bestiary-threats.js:12
 msgid "Reverses controls or slows movement for a short time."
 msgstr ""
 
@@ -437,19 +441,19 @@ msgstr ""
 msgid "Ruby"
 msgstr ""
 
-#: src/run-summary.js:30
+#: src/run-summary.js:55
 msgid "Run ended"
 msgstr ""
 
-#: src/run-summary.js:32
+#: src/run-summary.js:58
 msgid "Run points"
 msgstr ""
 
-#: src/run-summary.js:30
+#: src/run-summary.js:55
 msgid "Run summary"
 msgstr ""
 
-#: src/run-summary.js:31
+#: src/run-summary.js:56
 msgid "Run time"
 msgstr ""
 
@@ -469,19 +473,19 @@ msgstr ""
 msgid "Shadow begins below 30% Light"
 msgstr ""
 
-#: src/main.js:466
+#: src/main.js:548
 msgid "Shadow begins below {threshold}% Light"
 msgstr ""
 
-#: src/main.js:774
+#: src/main.js:866
 msgid "Shadow dispelled!"
 msgstr ""
 
-#: src/main.js:797
+#: src/main.js:889
 msgid "Shadow drains your light!"
 msgstr ""
 
-#: src/bestiary-threats.js:9
+#: src/bestiary-threats.js:10
 msgid "Shadow patch"
 msgstr ""
 
@@ -489,15 +493,19 @@ msgstr ""
 msgid "Shadow threshold: 30% Light"
 msgstr ""
 
+#: src/skill-tree.json
+msgid "Shards restore 12 more HP."
+msgstr ""
+
 #: src/run-items.json
 msgid "Silver Shell"
 msgstr ""
 
-#: src/bestiary-threats.js:7
+#: src/bestiary-threats.js:8
 msgid "Slides inward and returns. Carries the player standing on it."
 msgstr ""
 
-#: src/main.js:797
+#: src/main.js:889
 msgid "Slowed by refraction"
 msgstr ""
 
@@ -509,19 +517,19 @@ msgstr ""
 msgid "Spring Leaf"
 msgstr ""
 
-#: src/tower-descent-hud.js:63
+#: src/tower-descent-hud.js:64
 msgid "Stage {stage} / {total}"
 msgstr ""
 
-#: src/main.js:797
+#: src/main.js:889
 msgid "Stained glass · +{amount}/s"
 msgstr ""
 
-#: src/main.js:797
+#: src/main.js:889
 msgid "Stained glass · burst healing"
 msgstr ""
 
-#: src/main.js:768
+#: src/main.js:860
 msgid "Stained-glass breakthrough · shadow dispelled!"
 msgstr ""
 
@@ -537,7 +545,7 @@ msgstr ""
 msgid "Stained-glass light · healing accelerates while you stay in the light"
 msgstr ""
 
-#: src/main.js:387
+#: index.html
 msgid "Statistics"
 msgstr ""
 
@@ -549,7 +557,7 @@ msgstr ""
 msgid "Stomp"
 msgstr ""
 
-#: src/skill-tree.js:157
+#: src/skill-tree.js:167
 msgid "Sunlight skill tree"
 msgstr ""
 
@@ -557,19 +565,19 @@ msgstr ""
 msgid "Swift Thread"
 msgstr ""
 
-#: src/main.js:703
+#: src/main.js:785
 msgid "The bell knocked you off the shelf…"
 msgstr ""
 
-#: src/main.js:608
+#: src/main.js:690
 msgid "The shelf is moving! It carries you inward — watch the edges."
 msgstr ""
 
-#: src/main.js:709
+#: src/main.js:799
 msgid "There is no shelf beneath your paws…"
 msgstr ""
 
-#: src/main.js:751
+#: src/main.js:841
 msgid "Thick light · slowed for 3 seconds"
 msgstr ""
 
@@ -589,15 +597,15 @@ msgstr ""
 msgid "Upper tier"
 msgstr ""
 
-#: src/skill-tree.js:156
+#: src/skill-tree.js:166
 msgid "VICTORY +{points}"
 msgstr ""
 
-#: src/threats.js:8
+#: src/threats.js:10
 msgid "Venom Vines"
 msgstr ""
 
-#: src/threats.js:8
+#: src/threats.js:10
 msgid "Venom Vines · wait for them to retract, jump over, or use Phasing."
 msgstr ""
 
@@ -609,11 +617,15 @@ msgstr ""
 msgid "View run"
 msgstr ""
 
+#: src/threats.js:7
+msgid "Vine Trap"
+msgstr ""
+
 #: src/run-items.json
 msgid "Warm Core"
 msgstr ""
 
-#: src/main.js:110
+#: src/main.js:121
 msgid "WebGL required"
 msgstr ""
 
@@ -625,7 +637,7 @@ msgstr ""
 msgid "[Sunny: level issue corrected]"
 msgstr ""
 
-#: src/main.js:468
+#: src/main.js:550
 msgid "along the spiral"
 msgstr ""
 
@@ -712,6 +724,10 @@ msgid "{MaximumLight} +20. {LightRestored}: 20."
 msgstr ""
 
 #: src/run-items.json
+msgid "{MaximumLight} +5."
+msgstr ""
+
+#: src/run-items.json
 msgid "{MovementSpeed} +10%."
 msgstr ""
 
@@ -727,22 +743,22 @@ msgstr ""
 msgid "{StainedGlassHealing} +20%."
 msgstr ""
 
-#: src/main.js:784
+#: src/main.js:876
 msgid "{StainedGlassLight} · healing accelerates while you stay in the light"
 msgstr ""
 
-#: src/main.js:705
+#: src/main.js:787
 msgid "{name} · −{damage} Light"
 msgstr ""
 
-#: src/skill-tree.js:179
+#: src/skill-tree.js:189
 msgid "✦ Learned"
 msgstr ""
 
-#: src/skill-tree.js:179
+#: src/skill-tree.js:189
 msgid "✦ {cost} · Select this skill"
 msgstr ""
 
-#: src/skill-tree.js:162
+#: src/skill-tree.js:172
 msgid "✦ {points} pts."
 msgstr ""

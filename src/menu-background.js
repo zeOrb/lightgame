@@ -6,6 +6,9 @@ export function initializeMenuBackground(){
   if(!root||!intro||root.dataset.initialized)return;
   root.dataset.initialized='true';
   const random=RandomManager.graphics,fragment=document.createDocumentFragment();
+  const rays=document.createElement('div');rays.className='menu-light-rays';rays.setAttribute('aria-hidden','true');
+  for(let i=0;i<3;i++){const ray=document.createElement('i');ray.className='menu-light-ray';rays.append(ray);}
+  fragment.append(rays);
   for(let i=0;i<46;i++){
     const depth=i<24?'far':i<40?'middle':'near',near=depth==='near',far=depth==='far';
     const size=near?16+random()*22:far?2+random()*3:4+random()*5;

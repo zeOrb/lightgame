@@ -71,12 +71,11 @@ export class Pickable {
     this.phase=random()*Math.PI*2;this.speed=.32+random()*.14;
     this.contactPoint=new THREE.Vector3();this.poseMatrix=new THREE.Matrix4();
     this.rollQuaternion=new THREE.Quaternion();this.upAxis=new THREE.Vector3(0,1,0);this.tiltAxis=new THREE.Vector3(0,0,1);
-    this.o.userData.pickable={id:definition.id,light:definition.light,points:definition.points,color:definition.color};
+    this.o.userData.pickable={id:definition.id,points:definition.points,color:definition.color};
     this.update(0);
   }
   collect(){if(this.taken)return false;this.taken=true;return true;}
   reset(){this.drop=null;this.taken=false;this.o.visible=true;this.o.scale.setScalar(1);this.o.rotation.set(0,0,0);this.o.position.y=this.baseY;this.update(0);}
-  lightValue(shardHeal){return this.definition.light*shardHeal/config.baseLight;}
   update(time){
     clock.value=time;if(this.taken)return;
     const step=Math.PI*2/this.definition.sides,cycle=(time*1.68+this.phase)/step;

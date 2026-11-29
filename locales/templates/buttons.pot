@@ -53,7 +53,7 @@ msgstr ""
 msgid "Glint"
 msgstr ""
 
-#: src/skill-tree.js:158
+#: src/skill-tree.js:168
 msgid "Light tree"
 msgstr ""
 
@@ -77,7 +77,7 @@ msgstr ""
 msgid "Pause menu"
 msgstr ""
 
-#: src/main.js:380
+#: src/main.js:480
 msgid "Preparing run…"
 msgstr ""
 
@@ -135,7 +135,7 @@ msgctxt "settings"
 msgid "Settings"
 msgstr ""
 
-#: src/skill-tree.js:155
+#: src/skill-tree.js:165
 msgid "Skill tree"
 msgstr ""
 
@@ -153,6 +153,6 @@ msgctxt "start"
 msgid "Start run"
 msgstr ""
 
-#: src/skill-tree.js:33
+#: src/skill-tree.js:34
 msgid "☀ To the sun"
 msgstr ""

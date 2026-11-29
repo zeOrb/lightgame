@@ -25,7 +25,6 @@
     "damageDashCancelWindow": 0.2,
     "phaseHeal": 0,
     "resonance": false,
-    "shardHeal": 22,
     "magnet": 0.65,
     "regen": 1,
     "vitralHealScale": 1,
@@ -264,13 +263,13 @@
       "nodes": [
         {
           "id": "shard",
-          "name": "Full Shards",
-          "description": "Shards restore 12 more HP.",
+          "name": "Light Reserve",
+          "description": "{MaximumLight} +12.",
           "cost": 4,
           "requires": "source",
-          "icon": "shard-heal",
+          "icon": "sun-core",
           "effects": {
-            "shardHeal": {
+            "maxHP": {
               "add": 12
             }
           }

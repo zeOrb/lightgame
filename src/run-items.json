@@ -227,16 +227,16 @@
     {
       "id": "honey-shard",
       "name": "Honey Shard",
-      "description": "{GemHealing} +5.",
+      "description": "{MaximumLight} +5.",
       "symbol": "✦",
       "effects": {
-        "shardHeal": {
+        "maxHP": {
           "add": 5
         }
       },
       "requirements": {
         "stats": {
-          "shardHeal": {
+          "maxHP": {
             "gt": 0
           }
         }
