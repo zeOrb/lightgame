@@ -1,4 +1,5 @@
 import {renderItemTooltip} from './item-tooltip.js';
+import {createItemDiamond} from './run-item-rarity-rim.js';
 import {RandomManager} from './random-manager.js';
 import {summarySeries,summaryCurve} from './run-summary-chart.js';
 import {tr,onLanguageChange} from './i18n.js';
@@ -66,7 +67,7 @@ export class RunSummary {
     const inventory=node('div','summary-inventory'),counts=new Map();for(const event of snapshot.events)if(event.type==='item.acquired')counts.set(event.data.id,(counts.get(event.data.id)??0)+1);
     const detail=node('div','summary-item-detail');detail.setAttribute('aria-live','polite');let hovered=null,focused=null;
     const show=id=>{detail.classList.toggle('is-visible',!!id);if(!id)return;const item=this.items.items.get(id);renderItemTooltip(detail,item,this.items.rarity(id),counts.get(id));};
-    for(const [id,count] of counts){const item=this.items.items.get(id);if(!item)continue;const button=node('button','summary-item');button.style.setProperty('--item-color',this.items.rarity(id).color);button.setAttribute('aria-label',tr(item.name)+' ×'+count);const icon=node('span','summary-diamond');icon.append(node('span',null,item.symbol));button.append(icon);button.onclick=()=>button.focus();button.onpointerenter=()=>{hovered=id;show(id)};button.onpointerleave=()=>{hovered=null;show(focused)};button.onfocus=()=>{focused=id;show(id)};button.onblur=()=>{focused=null;show(hovered)};inventory.append(button);}
+    for(const [id,count] of counts){const item=this.items.items.get(id);if(!item)continue;const button=node('button','summary-item');button.dataset.focusPresentation='self';button.style.setProperty('--item-color',this.items.rarity(id).color);button.setAttribute('aria-label',tr(item.name)+' ×'+count);button.append(createItemDiamond(item,'summary-diamond'));button.onclick=()=>button.focus();button.onpointerenter=()=>{hovered=id;show(id)};button.onpointerleave=()=>{hovered=null;show(focused)};button.onfocus=()=>{focused=id;show(id)};button.onblur=()=>{focused=null;show(hovered)};inventory.append(button);}
     if(!counts.size)inventory.append(node('p','summary-empty',tr('No items collected')));this.inventorySlot.replaceChildren(inventory,detail);
   }
   drawChart(panel,comparisons=[]){

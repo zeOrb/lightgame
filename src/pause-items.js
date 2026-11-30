@@ -1,4 +1,5 @@
 import {renderItemTooltip} from './item-tooltip.js';
+import {createItemDiamond} from './run-item-rarity-rim.js';
 import {tr,onLanguageChange} from './i18n.js';
 import {renderLocalized} from './localized-text.js';
 import '../styles/pause-items.css';
@@ -9,7 +10,7 @@ export class PauseItems {
     this.element=document.createElement('section');this.element.id='pause-run-items';this.element.hidden=true;
     this.strip=document.createElement('div');this.strip.className='pause-item-strip';
     this.tooltip=document.createElement('div');this.tooltip.id='pause-item-tooltip';this.tooltip.setAttribute('role','tooltip');this.tooltip.setAttribute('aria-hidden','true');
-    this.element.append(this.strip,this.tooltip);(surface.parentElement??surface).prepend(this.element);
+    this.element.append(this.strip,this.tooltip);surface.after(this.element);
     onLanguageChange(()=>{this.version=-1;});
   }
   sync(paused){
@@ -19,9 +20,9 @@ export class PauseItems {
     this.hovered=this.focused=null;this.show(null);
     for(const [id,count] of this.items.stacks){
       const item=this.items.items.get(id),button=document.createElement('button');button.type='button';button.className='pause-item';button.dataset.item=id;button.dataset.rarity=item.rarity;button.style.setProperty('--rarity-color',this.items.rarity(id).color);
+      button.dataset.focusPresentation='self';
       button.setAttribute('aria-label',`${tr(item.name)} ×${count}`);button.setAttribute('aria-describedby','pause-item-tooltip');
-      const diamond=document.createElement('span');diamond.className='pause-item-diamond';diamond.setAttribute('aria-hidden','true');const glyph=document.createElement('span');glyph.textContent=item.symbol;diamond.append(glyph);
-      button.append(diamond);
+      button.append(createItemDiamond(item,'pause-item-diamond'));
       button.onpointerenter=()=>{this.hovered=id;this.show(id);};button.onpointerleave=()=>{this.hovered=null;this.show(this.focused);};
       button.onfocus=()=>{this.focused=id;this.show(id);};button.onblur=()=>{this.focused=null;this.show(this.hovered);};button.onclick=()=>button.focus();this.strip.append(button);
     }

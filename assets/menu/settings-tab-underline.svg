@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 14" fill="none">
+  <defs>
+    <linearGradient id="stem" x1="0" x2="104" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b59660" stop-opacity="0"/>
+      <stop offset=".23" stop-color="#e3c381"/>
+      <stop offset=".5" stop-color="#fff2ce"/>
+      <stop offset=".77" stop-color="#e3c381"/>
+      <stop offset="1" stop-color="#b59660" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="19" y1="2" x2="37" y2="7" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#91d6c9"/>
+      <stop offset=".5" stop-color="#b49ad1"/>
+      <stop offset="1" stop-color="#e6c68a"/>
+    </linearGradient>
+  </defs>
+  <path d="M1 9C17 9 22 4.5 34 6c5 .6 8 1 11 1m14 0c3 0 6-.4 11-1 12-1.5 17 3 33 3" stroke="url(#stem)" stroke-width="1.4" stroke-linecap="round"/>
+  <path id="tab-leaf" d="M34 6c-6.4.3-9.8-1.5-14.5-4.5 6.4-.8 10.1 1.3 14.5 4.5Z" fill="url(#leaf)" stroke="#f1d9a5" stroke-width=".85" stroke-linejoin="round"/>
+  <use href="#tab-leaf" transform="translate(104 0) scale(-1 1)"/>
+  <path d="m45 7 7-4.8L59 7l-7 4.8Z" fill="#2d2116" stroke="#fff0c4" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M46.7 7 52 3.5V7Z" fill="#8fe0d1"/>
+  <path d="M52 3.5 57.3 7H52Z" fill="#f2c475"/>
+  <path d="M57.3 7 52 10.5V7Z" fill="#e58cb4"/>
+  <path d="M52 10.5 46.7 7H52Z" fill="#a9a0eb"/>
+</svg>

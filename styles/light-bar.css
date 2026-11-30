@@ -118,13 +118,20 @@
 /* Gameplay layout: visible elements and frame placement */
 body.playing #hud :is(.eyebrow,#light-value,#effect){display:none!important}
 body.playing #hud .light-stat{display:block;position:relative;z-index:2;inset:auto;width:100%;min-width:0;padding:0;margin:0}
-body.playing #hud .light-track{grid-area:auto;--bar-tail:47px;width:calc(100% + var(--bar-tail));min-width:0;max-width:none;height:8px;margin:0;border:0;box-shadow:none;background:#111820;--frame-overhang:22px;--frame-height:21px}
+body.playing #hud .light-track{
+  /* The visible channel ends at x=682 in the frame's 640-unit viewBox. */
+  --frame-overhang:22px;--frame-height:21px;
+  --frame-width:calc((100% + var(--frame-overhang)) * 640 / 682);
+  grid-area:auto;width:calc((100% + 2 * var(--frame-overhang)) * 682 / 640 - var(--frame-overhang));
+  min-width:0;max-width:none;height:8px;margin:0;border:0;box-shadow:none;background:#111820;
+}
 body.playing #hud .light-track::after{content:none}
+body.playing #hud .light-track::before,body.playing #hud .light-track .shadow-frame-glow{right:auto;width:var(--frame-width)}
 .light-frame-art{
   position:absolute;
   inset:calc(-1 * var(--frame-height)) calc(-1 * var(--frame-overhang));
   right:auto;
-  width:calc(100% - var(--bar-tail,0px) + 2 * var(--frame-overhang));
+  width:var(--frame-width,calc(100% + 2 * var(--frame-overhang)));
   height:calc(100% + 2 * var(--frame-height));
   z-index:3;
   pointer-events:none;
@@ -148,7 +155,7 @@ body.playing #hud .shadow-band{background:linear-gradient(#99968b,#656871 32%,#3
 /* Decorative tail and leaf fill */
 .light-track-tail{
   position:absolute;
-  left:calc(100% - var(--bar-tail,0px) - 12px);
+  left:calc(var(--frame-width,calc(100% + 2 * var(--frame-overhang))) - 2 * var(--frame-overhang) - 12px);
   top:50%;
   width:64px;
   height:32px;

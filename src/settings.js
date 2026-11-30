@@ -13,7 +13,7 @@ setLanguage(preferences.language);
 applyUiScale(preferences.uiScale);
 export const mapGameKey=code=>canonicalKey(preferences,code);
 export const t=key=>translate(preferences.language,key);
-export function initializeSettings({onOpen,onClose,onChange}){
+export function initializeSettings({onOpen,onClose,onChange,onTab}){
   let currentTab='game',returnFocus=null,capture=null,controlDevice='keyboard',padConnected=false;
   let nativeGraphics=null;
   const root=document.createElement('section');root.id='settings';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');
@@ -50,7 +50,13 @@ export function initializeSettings({onOpen,onClose,onChange}){
       const field=control.matches('select,input');const text=document.createElement(field?'label':'span');text.textContent=t(label);
       if(field){control.id='settings-field-'+label;text.htmlFor=control.id;}
       else{line.setAttribute('role','group');line.setAttribute('aria-label',t(label));}
-      line.append(text,control);body.append(line);
+      line.append(text);
+      if(control.matches('select')){
+        const wrapper=document.createElement('span');
+        wrapper.className='settings-select';
+        wrapper.append(control);line.append(wrapper);
+      }else line.append(control);
+      body.append(line);
     };
     const select=(options,value)=>{
       const s=document.createElement('select');
@@ -143,6 +149,7 @@ export function initializeSettings({onOpen,onClose,onChange}){
   });
   addEventListener('keydown',e=>{if(root.hidden)return;if(capture)return;if(e.code==='Tab')e.stopImmediatePropagation();
     if(!capture&&e.code==='Tab'){
+      onTab?.();
       const items=[...root.querySelectorAll('button:not(:disabled),select,input')];const i=items.indexOf(document.activeElement);
       if(e.shiftKey&&i===0){e.preventDefault();items.at(-1).focus();}else if(!e.shiftKey&&i===items.length-1){e.preventDefault();items[0].focus();}
     }
@@ -182,12 +189,19 @@ export function initializeSettings({onOpen,onClose,onChange}){
       return true;
     }
     const direction=ui.has('down')?1:ui.has('up')?-1:0;
+    const current=root.contains(sample.pointerOption)?sample.pointerOption:document.activeElement;
     if(direction){
       const items=[...root.querySelectorAll('.settings-content button:not(:disabled),.settings-content select,.settings-content input,.settings-actions button:not(:disabled)')];
-      const i=items.indexOf(document.activeElement);
+      const i=items.indexOf(current);
       items[i<0?(direction>0?0:items.length-1):(i+direction+items.length)%items.length]?.focus();
     }
-    if(ui.has('submit')&&document.activeElement?.tagName==='BUTTON')document.activeElement.click();
+    if(ui.has('submit')){
+      const selected=direction?document.activeElement:current;
+      if(root.contains(selected)&&selected.tagName==='BUTTON'){
+        selected.focus({preventScroll:true});
+        selected.click();
+      }
+    }
     return true;
   }};
 }

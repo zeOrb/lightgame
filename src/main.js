@@ -583,7 +583,7 @@ function applyRenderSettings(){
   renderer.setPixelRatio(ratio);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);
 }
 addEventListener('resize',applyRenderSettings);
-const settingsUI=initializeSettings({onOpen:()=>{keys.clear();inputDevices?.clear();inputManager.clear();jumpQueued=phaseQueued=flareQueued=false;if(state==='playing')pause();},onChange:()=>{
+const settingsUI=initializeSettings({onTab:()=>inputDevices?.anchorTab(),onOpen:()=>{keys.clear();inputDevices?.clear();inputManager.clear();jumpQueued=phaseQueued=flareQueued=false;if(state==='playing')pause();},onChange:()=>{
   muted=preferences.volume===0;if(masterAudio)masterAudio.gain.setTargetAtTime(preferences.volume,audio.currentTime,.03);
   applyRenderSettings();
   const codes=['left','right','left','right','jump','dash','flare','pause'];
@@ -1006,8 +1006,17 @@ function handleMenuInput(surface,frame){
   if(state==='paused'&&surface===$('modal')&&pauseItems.handleInput(frame))return;
   const buttons=[...surface.querySelectorAll('button:not(:disabled)')].filter(button=>!button.closest('[hidden]'));
   const direction=frame.uiPressed.has('down')?1:frame.uiPressed.has('up')?-1:0;
-  if(direction){const i=buttons.indexOf(document.activeElement);buttons[(i+direction+buttons.length)%buttons.length]?.focus();}
-  if(frame.uiPressed.has('submit'))(buttons.includes(document.activeElement)?document.activeElement:buttons[0])?.click();
+  const current=buttons.includes(frame.pointerOption)?frame.pointerOption:document.activeElement;
+  if(direction){
+    const i=buttons.indexOf(current);
+    buttons[i<0?(direction>0?0:buttons.length-1):(i+direction+buttons.length)%buttons.length]?.focus();
+  }
+  if(frame.uiPressed.has('submit')){
+    const selected=direction?document.activeElement:current;
+    const button=buttons.includes(selected)?selected:buttons[0];
+    button?.focus({preventScroll:true});
+    button?.click();
+  }
 }
 registerInputContext('pause',()=>state==='paused',frame=>handleMenuInput($('modal'),frame));
 registerInputContext('mainMenu',()=>state==='intro',frame=>handleMenuInput($('intro'),frame));

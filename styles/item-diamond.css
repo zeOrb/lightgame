@@ -1,0 +1,19 @@
+.item-diamond{--diamond-metal:var(--rarity-color,var(--item-color,#dfcf9c));position:relative;overflow:visible}
+.item-diamond:before{content:'';position:absolute;inset:var(--diamond-leaf-inset,-10px);pointer-events:none;background:var(--diamond-metal);opacity:.8;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M8%2029C7%2017%2013%209%2027%208M55%2019C58%2031%2056%2047%2043%2054C35%2058%2028%2055%2030%2051C31%2048%2035%2049%2034%2052%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M9%2023Q1%2018%207%2013Q13%2016%209%2023M18%2010Q19%203%2025%205Q26%2011%2018%2010M56%2027Q64%2021%2061%2016Q53%2019%2056%2027M55%2037Q62%2034%2062%2042Q58%2047%2055%2037M51%2047Q57%2052%2051%2058Q46%2056%2051%2047M41%2055Q37%2063%2032%2059Q32%2053%2041%2055%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;transform:rotate(90deg)}
+.item-diamond:is([data-rarity=rare],[data-rarity=legendary])::before{display:none}
+.item-diamond .run-item-rarity-art{position:absolute;left:50%;top:50%;width:var(--diamond-art-size,116px);height:var(--diamond-art-size,116px);transform:translate(-50%,-50%) rotate(-45deg);overflow:visible;pointer-events:none;stroke-width:.85;color:var(--diamond-metal);filter:drop-shadow(0 0 3px color-mix(in srgb,currentColor 40%,transparent))}
+.item-diamond .rim-leaf{fill:currentColor;stroke:none}
+.item-diamond .rim-jewel{fill:color-mix(in srgb,currentColor 70%,white);stroke-width:.6}
+.item-diamond[data-rarity=rare] .rim-jewel{animation:run-item-jewel-breathe 4s ease-in-out infinite alternate}
+.item-diamond[data-rarity=legendary] .run-item-rarity-art{stroke-width:1.1;filter:drop-shadow(0 0 2px currentColor) drop-shadow(0 0 4px color-mix(in srgb,currentColor 30%,transparent))}
+.item-diamond[data-rarity=legendary] .rim-leaf{fill:currentColor;stroke:none}
+@keyframes run-item-jewel-breathe{from{filter:drop-shadow(0 0 1px currentColor)}to{filter:drop-shadow(0 0 4px currentColor)}}
+@property --rim-light-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
+.item-diamond .rim-border-light{position:absolute;inset:calc(-1 * var(--diamond-border-light,3px));padding:var(--diamond-border-light,3px);border-radius:inherit;pointer-events:none;background:conic-gradient(from var(--rim-light-angle),transparent 0deg 302deg,color-mix(in srgb,var(--diamond-metal) 40%,#fff2ce) 330deg,#fff2ce 342deg,transparent 360deg);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:run-item-border-light 4s linear infinite}
+@keyframes run-item-border-light{to{--rim-light-angle:360deg}}
+.item-diamond.pause-item-diamond{--diamond-art-size:82px;--diamond-leaf-inset:-7px;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--diamond-metal) 20%,transparent))}
+.item-diamond:is(.pause-item-diamond,.summary-diamond)[data-rarity=legendary] .run-item-rarity-art{filter:drop-shadow(0 0 2px color-mix(in srgb,currentColor 66%,transparent))}
+.item-diamond:is(.pause-item-diamond,.summary-diamond)[data-rarity=common]::before{inset:-5px;opacity:1}
+.item-diamond.summary-diamond{--diamond-art-size:44px;--diamond-leaf-inset:-3.5px;--diamond-border-light:1.5px;filter:drop-shadow(0 0 2.5px color-mix(in srgb,var(--diamond-metal) 23%,transparent))}
+.item-diamond.summary-diamond[data-rarity=common]::before{inset:-2.5px}
+@media(prefers-reduced-motion:reduce){.item-diamond .rim-border-light,.item-diamond[data-rarity=rare] .rim-jewel{animation:none}}

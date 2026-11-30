@@ -11,9 +11,10 @@ export class FocusIndicator{
     const controller=scheme==='xbox'||scheme==='playstation';
     // Graph nodes render their own diamond highlight beneath the detail card.
     const node=target?.matches?.('.skill-node');
-    const selfRendered=target?.matches?.('[data-focus-presentation="self"]');
-    const eligible=!node&&(controller||target?.matches?.(':focus-visible'))&&target?.matches?.('button,select,input')&&target.getClientRects().length>0;
-    this.element.hidden=!!(node||selfRendered);
+    const selfRendered=target?.matches?.('[data-focus-presentation="self"],#settings :is(button,select)');
+    const pointerOwnsFocus=document.documentElement.classList.contains('pointer-active')&&target?.closest?.('#intro,#settings');
+    const eligible=!node&&!pointerOwnsFocus&&(controller||target?.matches?.(':focus-visible'))&&target?.matches?.('button,select,input')&&target.getClientRects().length>0;
+    this.element.hidden=!!(node||selfRendered||pointerOwnsFocus);
     if(this.target!==target||!eligible){this.target?.classList.remove('has-input-focus');this.target=null;}
     if(!eligible){this.element.classList.remove('is-visible');this.visible=false;this.previousRect='';return;}
     this.target=target;target.classList.add('has-input-focus');

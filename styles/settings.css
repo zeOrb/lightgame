@@ -1,4 +1,5 @@
 #settings[hidden]{display:none}
+#settings{--settings-control-glow:radial-gradient(ellipse at center,#f5ad655c 0%,#ebbb7140 25%,#e6c77b2b 47%,#d9ba7414 65%,transparent 82%)}
 #desktop-bar{position:fixed;top:0;left:0;right:0;height:26px;z-index:110;display:flex;align-items:center;background:#13120fe8;color:#aaa59b;font:13px Georgia,serif;-webkit-app-region:drag}
 #desktop-bar[hidden]{display:none}
 #desktop-bar span{flex:1;padding-left:12px}
@@ -8,14 +9,24 @@
 #settings .settings-card{width:min(720px,calc(100% - 40px));max-height:94vh;overflow:auto;padding:20px 32px;text-align:center;font:18px/1.5 Georgia,'Times New Roman',serif}
 #settings h2{font:400 clamp(30px,4vw,48px)/1.2 Georgia,serif;letter-spacing:.08em;margin:0;color:#f0ede6}
 #settings .menu-divider{height:36px;width:min(340px,85vw);margin:8px auto 12px;background:url('../assets/menu/menu-flourish.svg') center/contain no-repeat;opacity:.95}
-#settings nav{display:flex;justify-content:center;gap:14px;border-bottom:1px solid #bcb8b12b;margin-bottom:18px}
+#settings nav{display:flex;justify-content:center;gap:14px;padding-bottom:5px;margin-bottom:14px;background:linear-gradient(90deg,transparent,#c5aa7538 32%,#c5aa7538 68%,transparent) center bottom/100% 1px no-repeat}
 #settings button{border:0;border-radius:0;background:transparent;color:#bcb8b1;font:inherit;cursor:pointer;padding:8px 12px;text-shadow:0 2px 6px #000;box-shadow:none;clip-path:none;transform:none}
-#settings button:hover,#settings button:focus-visible,#settings button[aria-selected=true]{background:#ffffff08;outline:1px solid #d6cdb440}
-#settings button[aria-selected=true]{color:#fff9e9}
-#settings button[aria-selected=true]{border-bottom:1px solid #d6cdb4}
+#settings :is(button,.settings-select){position:relative;isolation:isolate}
+#settings :is(button:not(:disabled),.settings-select)::before{content:'';position:absolute;inset:-4px -15px;z-index:-1;pointer-events:none;background:var(--settings-control-glow);filter:blur(5px);opacity:0;transition:opacity .62s ease-out}
+html:not(.pointer-idle) #settings :is(button:not(:disabled):hover,select:not(:disabled):hover[data-pointer-hover]),html:not(.pointer-active) #settings :is(button,select).has-input-focus{color:#fff0c9;text-shadow:0 0 10px #e5c37d55}
+html:not(.pointer-idle) #settings :is(button:not(:disabled):hover,.settings-select:has(select:not(:disabled):hover[data-pointer-hover]))::before,html:not(.pointer-active) #settings :is(button.has-input-focus,.settings-select:has(select.has-input-focus))::before{opacity:1;transition-duration:.24s}
+@media(prefers-reduced-motion:reduce){#settings :is(button:not(:disabled),.settings-select)::before{transition:none}}
+#settings [role=tab][aria-selected=true]{color:#fff9e9}
+#settings [role=tab]::after{content:'';position:absolute;inset:auto -3px -5px;height:16px;pointer-events:none;background:url('../assets/menu/settings-tab-underline.svg') center/100% 100% no-repeat;filter:drop-shadow(0 0 3px #e5b56c88);opacity:0;transition:opacity .48s ease-out}
+#settings [role=tab][aria-selected=true]::after{opacity:.82}
+html:not(.pointer-idle) #settings nav:has([role=tab][aria-selected=false]:hover) [role=tab][aria-selected=true]::after,
+html:not(.pointer-active) #settings nav:has([role=tab][aria-selected=false].has-input-focus) [role=tab][aria-selected=true]::after{opacity:0}
+html:not(.pointer-idle) #settings [role=tab]:hover::after,html:not(.pointer-active) #settings [role=tab].has-input-focus::after{opacity:1;transition-duration:.24s}
+@media(prefers-reduced-motion:reduce){#settings [role=tab]::after{transition:none}}
 #settings .settings-content{min-height:200px;text-align:left}
 #settings .settings-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px 0;border-bottom:1px solid #ffffff0c}
-#settings select{max-width:58%;padding:7px 12px;background:#181715;border:1px solid #bcb8b145;color:#e3e0d9;font:16px Georgia,serif}
+#settings .settings-select{max-width:58%;min-width:0}
+#settings select{display:block;max-width:100%;padding:7px 12px;background:transparent;border:1px solid transparent;color:#e3e0d9;font:16px Georgia,serif}
 #settings input[type=range]{appearance:none;-webkit-appearance:none;width:52%;height:48px;margin:0;background:transparent;cursor:pointer}
 #settings .settings-scale{display:flex;align-items:center;gap:14px;width:min(320px,58%)}
 #settings .settings-scale input[type=range]{flex:1;width:auto}
@@ -24,8 +35,8 @@
 #settings input[type=range]::-moz-range-track{height:3px;background:linear-gradient(to right,#c6bca4 var(--volume-progress,100%),#39362f var(--volume-progress,100%));border-radius:2px}
 #settings input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:23.8px;height:33.6px;margin-top:-11.5px;border:0;border-radius:0;background:transparent url('../assets/menu/suncatcher-icon.svg') center/contain no-repeat;filter:drop-shadow(0 0 4px #d5aa4840);transition:filter .28s ease-in-out}
 #settings input[type=range]::-moz-range-thumb{width:23.8px;height:33.6px;transform:translateY(3.85px);border:0;border-radius:0;background:transparent url('../assets/menu/suncatcher-icon.svg') center/contain no-repeat;filter:drop-shadow(0 0 4px #d5aa4840);transition:filter .28s ease-in-out}
-#settings input[type=range]:is(:hover,:focus-visible)::-webkit-slider-thumb{filter:drop-shadow(0 0 7px #dfb95e99)}
-#settings input[type=range]:is(:hover,:focus-visible)::-moz-range-thumb{filter:drop-shadow(0 0 7px #dfb95e99)}
+html:not(.pointer-idle) #settings input[type=range]:hover::-webkit-slider-thumb,html:not(.pointer-active) #settings input[type=range].has-input-focus::-webkit-slider-thumb{filter:drop-shadow(0 0 7px #dfb95e99)}
+html:not(.pointer-idle) #settings input[type=range]:hover::-moz-range-thumb,html:not(.pointer-active) #settings input[type=range].has-input-focus::-moz-range-thumb{filter:drop-shadow(0 0 7px #dfb95e99)}
 @media(prefers-reduced-motion:reduce){#settings input[type=range]::-webkit-slider-thumb{transition:none}#settings input[type=range]::-moz-range-thumb{transition:none}}
 #settings .settings-note,#settings .settings-status{font-size:14px;color:#aaa59b;line-height:1.5}
 #settings .settings-status{min-height:22px;margin:10px 0}
@@ -44,3 +55,6 @@
 #settings .settings-apply{font-size:21px;color:#e9e5dc}
 @media(max-width:540px){#settings .settings-card{padding:16px 8px}#settings nav{gap:0}#settings nav button{padding:7px;font-size:15px}#settings .settings-row{font-size:16px;gap:8px}#settings .settings-bindings button{min-width:64px;padding:6px;font-size:13px}}
 @media(max-width:540px){#settings .settings-bindings .gamepad-binding{min-width:42px;padding:5px}#settings .settings-bindings .gamepad-add{padding:0}}
+html:is(.pointer-idle,.pointer-active) #settings input[type=range]:focus-visible{outline:none}
+html.pointer-idle #settings input[type=range]::-webkit-slider-thumb{transition:none}
+html.pointer-idle #settings input[type=range]::-moz-range-thumb{transition:none}

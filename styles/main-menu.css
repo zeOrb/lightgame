@@ -11,25 +11,20 @@ body:not(.playing) #vignette{background:radial-gradient(ellipse at 50% 42%,rgba(
 #intro button{text-decoration:none}
 #intro #start{font-size:25px;color:#e9e5dc;margin-bottom:5px;letter-spacing:.04em}
 #intro #reset-progress,#intro #sound{font-size:15px;color:#a6a29d;line-height:1.7}
-#intro button:hover,#intro button:focus-visible,#intro #start:hover,#intro #start:focus-visible,#intro #sound:hover,#intro #sound:focus-visible{color:#fffef9;text-shadow:0 0 11px #f4efe449,0 2px 6px #000;background:none;border:0;box-shadow:none;filter:none;outline:0;transform:none}
 #intro button::before,#intro button::after{content:'';display:block;position:absolute;top:50%;width:38px;height:20px;background:transparent url('../assets/menu/menu-selector.svg') center/contain no-repeat;border:0;box-shadow:none;opacity:0;transform:translateY(-50%);transition:opacity .2s}
 #intro button::before{left:-43px}#intro button::after{right:-43px;transform:translateY(-50%) scaleX(-1)}
-#intro button:hover::before,#intro button:hover::after,#intro button:focus-visible::before,#intro button:focus-visible::after{opacity:.9}
 #intro .menu-actions > button{isolation:isolate}
-#intro .menu-actions > button::before,#intro .menu-actions > button::after{left:50%;right:auto;top:50%;width:min(320px,78vw);border:0;box-shadow:none;opacity:0;pointer-events:none;z-index:-1;transition:opacity .3s ease-in-out,filter .3s ease-in-out}
-#intro .menu-actions > button::before{height:46px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,#cfaf7020,transparent 68%)}
-#intro .menu-actions > button::after{height:64px;transform:translate(-50%,-50%);background:url('../assets/items/run-item-reroll-ornament.svg') center/100% 100% no-repeat;filter:drop-shadow(0 0 3px #d9b87322)}
-#intro .menu-actions > button:is(:focus,:focus-visible,.has-input-focus),html:not(.pointer-idle) #intro .menu-actions > button:hover,#intro .menu-actions > #start:is(:focus,:focus-visible,.has-input-focus),html:not(.pointer-idle) #intro .menu-actions > #start:hover{background:none;border:0;outline:none;box-shadow:none;filter:none;transform:none;color:#fff0c9;text-shadow:0 0 10px #e5c37d55}
-#intro .menu-actions > button:is(:focus,:focus-visible,.has-input-focus)::before,html:not(.pointer-idle) #intro .menu-actions > button:hover::before{opacity:1}
-#intro .menu-actions > button:is(:focus,:focus-visible,.has-input-focus)::after,html:not(.pointer-idle) #intro .menu-actions > button:hover::after{opacity:1;filter:drop-shadow(0 0 4px #d9b87355)}
-html.pointer-idle #intro .menu-actions > button:hover:not(.has-input-focus){color:#bcb8b1;text-shadow:0 2px 5px #000,0 0 16px #000}
-html.pointer-idle #intro .menu-actions > #start:hover:not(.has-input-focus){color:#e9e5dc}
-html.pointer-idle #intro #reset-progress:hover:not(.has-input-focus),html.pointer-idle #intro #sound:hover:not(.has-input-focus){color:#a6a29d}
-html.pointer-idle #intro button:hover:not(.has-input-focus)::before,html.pointer-idle #intro button:hover:not(.has-input-focus)::after{opacity:0!important;filter:none!important}
+#intro .menu-actions > button::before,#intro .menu-actions > button::after{left:50%;right:auto;top:50%;width:min(320px,78vw);border:0;box-shadow:none;opacity:0;pointer-events:none;z-index:-1}
+#intro .menu-actions > button::before{width:min(370px,84vw);height:50px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,#f5ad655c 0%,#ebbb7140 25%,#e6c77b2b 47%,#d9ba7414 65%,transparent 82%);filter:blur(8px);transition:opacity .62s ease-out}
+#intro .menu-actions > button::after{height:64px;transform:translate(-50%,-50%);background:url('../assets/items/run-item-reroll-ornament.svg') center/100% 100% no-repeat;filter:drop-shadow(0 0 3px #d9b87322);transition:opacity .4s cubic-bezier(.2,.8,.3,1),filter .4s ease-out}
+html:not(.pointer-active) #intro .menu-actions > button.has-input-focus,html:not(.pointer-idle) #intro .menu-actions > button:hover,html:not(.pointer-active) #intro .menu-actions > #start.has-input-focus,html:not(.pointer-idle) #intro .menu-actions > #start:hover{background:none;border:0;outline:none;box-shadow:none;filter:none;transform:none;color:#fff0c9;text-shadow:0 0 10px #e5c37d55}
+html:not(.pointer-active) #intro .menu-actions > button.has-input-focus::before,html:not(.pointer-idle) #intro .menu-actions > button:hover::before{opacity:1;transition-duration:.24s}
+html:not(.pointer-active) #intro .menu-actions > button.has-input-focus::after,html:not(.pointer-idle) #intro .menu-actions > button:hover::after{opacity:1;filter:drop-shadow(0 0 4px #d9b87355);transition-duration:.24s}
+html.pointer-active #intro button:focus-visible{outline:none}
 @keyframes menu-appear{from{opacity:0}to{opacity:1}}
 @media(max-width:480px){#intro{width:calc(100% - 44px)}#intro h1{font-size:15px;letter-spacing:.24em}#intro h1 span{font-size:51px}#intro #reset-progress,#intro #sound{font-size:13px}#intro button::before{left:-28px}#intro button::after{right:-28px}#intro button::before,#intro button::after{width:26px}}
 @media(max-height:580px){#intro{top:48%}#intro h1{font-size:15px}#intro h1 span{font-size:48px}#intro .menu-divider{margin:7px 0 15px;height:28px}#intro .menu-actions{gap:3px}#intro #start{font-size:21px}#intro button{padding:5px 10px}}
-@media(prefers-reduced-motion:reduce){#intro{animation:none}#intro button,#intro button::before,#intro button::after{transition:none}}
+@media(prefers-reduced-motion:reduce){#intro{animation:none}#intro button,#intro .menu-actions>button::before,#intro .menu-actions>button::after{transition:none}}
 
 /* One measured column: shared row height, no per-button margin or padding drift. */
 #intro{top:50%;padding:20px 0;max-height:calc(100dvh - 40px);overflow-y:auto}

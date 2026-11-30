@@ -1,7 +1,7 @@
 import {tr,onLanguageChange} from './i18n.js';
 import {renderLocalized} from './localized-text.js';
 import {RunItemBranch} from './run-item-branch.js';
-import {createRarityRim} from './run-item-rarity-rim.js';
+import {createItemDiamond} from './run-item-rarity-rim.js';
 import {createGlintOrnament} from './ui-leaf-glints.js';
 import cornerArt from '../assets/items/run-item-frame-corner.svg?raw';
 import lowerArt from '../assets/items/run-item-frame-lower.svg?raw';
@@ -50,8 +50,7 @@ export class RunItemUI {
     for(const [index,id] of pending.options.entries()){const item=this.items.items.get(id),button=document.createElement('button');button.className='run-item-option';button.dataset.rarity=item.rarity;button.dataset.leaves=String(1+(index+[...String(pending.source)].reduce((sum,c)=>sum+c.charCodeAt(0),0))%4);button.style.setProperty('--rarity-color',this.items.rarity(id).color);
       if(index>0){const divider=document.createElement('div');divider.className='run-item-divider';divider.setAttribute('aria-hidden','true');options.append(divider);}
       button.dataset.focusPresentation='self';
-      const icon=document.createElement('span');icon.className='run-item-icon';const glyph=document.createElement('span');glyph.textContent=item.symbol;icon.append(glyph);const rarityRim=createRarityRim(item.rarity);if(rarityRim)icon.append(rarityRim);icon.setAttribute('aria-hidden','true');
-      if(item.rarity==='legendary'){const light=document.createElement('i');light.className='rim-border-light';light.setAttribute('aria-hidden','true');icon.append(light);}
+      const icon=createItemDiamond(item,'run-item-icon');
       const heading=document.createElement('span');heading.className='run-item-heading';const name=document.createElement('strong');name.className='run-item-name';name.textContent=tr(item.name);const rarity=document.createElement('small');rarity.className='run-item-rarity';rarity.textContent=tr(this.items.rarity(id).name);heading.append(name,rarity);const effect=document.createElement('span');effect.className='run-item-effect';renderLocalized(effect,item.description);
       button.append(icon,heading,effect);
       const branch=(this.branchPool.pop()??new RunItemBranch()).reset();this.branches.set(button,branch);button.append(branch.element);
