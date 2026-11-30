@@ -5,6 +5,7 @@ body.playing #hud{filter:none}
 body.playing #hud :is(.light-stat,.objective){filter:drop-shadow(3px 3px 0 #080c12)}
 body.playing #hud .objective{display:block;position:relative;inset:auto;width:100%;min-width:0;padding:0;margin:0}
 body.playing #hud #shards{justify-content:flex-start;text-align:left;width:max-content;min-width:72px;height:24px;padding-right:8px;isolation:isolate;translate:2px -2px}
+body.playing #hud #shards .shard-counter-icon{translate:-7px 4px;z-index:0}
 body.playing #shards .shard-counter-total{text-align:left}
 body.playing #shards .shard-counter-gains{left:30px;right:auto}
 body.playing #shards .shard-counter-gain{left:0;right:auto;text-align:left}

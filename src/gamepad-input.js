@@ -18,7 +18,7 @@ export class GamepadInput{
   poll(pads,profiles){
     const snapshots=[...pads].filter(p=>p?.connected&&p.mapping==='standard').map(pad=>{
       const identity=`${pad.index}:${pad.id}`,previous=this.previousByPad.get(identity),tokens=padTokens(pad,previous);
-      return {pad,identity,tokens,previous:previous??tokens,edges:previous?[...tokens].filter(code=>!previous.has(code)):[]};
+      return {pad,identity,tokens,previous:previous??new Set(),edges:(previous?[...tokens].filter(code=>!previous.has(code)):[...tokens].filter(code=>code.startsWith('b')))};
     });
     const live=new Set(snapshots.map(p=>p.identity));
     for(const id of this.previousByPad.keys())if(!live.has(id))this.previousByPad.delete(id);

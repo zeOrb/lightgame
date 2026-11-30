@@ -15,6 +15,17 @@ body:not(.playing) #vignette{background:radial-gradient(ellipse at 50% 42%,rgba(
 #intro button::before,#intro button::after{content:'';display:block;position:absolute;top:50%;width:38px;height:20px;background:transparent url('../assets/menu/menu-selector.svg') center/contain no-repeat;border:0;box-shadow:none;opacity:0;transform:translateY(-50%);transition:opacity .2s}
 #intro button::before{left:-43px}#intro button::after{right:-43px;transform:translateY(-50%) scaleX(-1)}
 #intro button:hover::before,#intro button:hover::after,#intro button:focus-visible::before,#intro button:focus-visible::after{opacity:.9}
+#intro .menu-actions > button{isolation:isolate}
+#intro .menu-actions > button::before,#intro .menu-actions > button::after{left:50%;right:auto;top:50%;width:min(320px,78vw);border:0;box-shadow:none;opacity:0;pointer-events:none;z-index:-1;transition:opacity .3s ease-in-out,filter .3s ease-in-out}
+#intro .menu-actions > button::before{height:46px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,#cfaf7020,transparent 68%)}
+#intro .menu-actions > button::after{height:64px;transform:translate(-50%,-50%);background:url('../assets/items/run-item-reroll-ornament.svg') center/100% 100% no-repeat;filter:drop-shadow(0 0 3px #d9b87322)}
+#intro .menu-actions > button:is(:focus,:focus-visible,.has-input-focus),html:not(.pointer-idle) #intro .menu-actions > button:hover,#intro .menu-actions > #start:is(:focus,:focus-visible,.has-input-focus),html:not(.pointer-idle) #intro .menu-actions > #start:hover{background:none;border:0;outline:none;box-shadow:none;filter:none;transform:none;color:#fff0c9;text-shadow:0 0 10px #e5c37d55}
+#intro .menu-actions > button:is(:focus,:focus-visible,.has-input-focus)::before,html:not(.pointer-idle) #intro .menu-actions > button:hover::before{opacity:1}
+#intro .menu-actions > button:is(:focus,:focus-visible,.has-input-focus)::after,html:not(.pointer-idle) #intro .menu-actions > button:hover::after{opacity:1;filter:drop-shadow(0 0 4px #d9b87355)}
+html.pointer-idle #intro .menu-actions > button:hover:not(.has-input-focus){color:#bcb8b1;text-shadow:0 2px 5px #000,0 0 16px #000}
+html.pointer-idle #intro .menu-actions > #start:hover:not(.has-input-focus){color:#e9e5dc}
+html.pointer-idle #intro #reset-progress:hover:not(.has-input-focus),html.pointer-idle #intro #sound:hover:not(.has-input-focus){color:#a6a29d}
+html.pointer-idle #intro button:hover:not(.has-input-focus)::before,html.pointer-idle #intro button:hover:not(.has-input-focus)::after{opacity:0!important;filter:none!important}
 @keyframes menu-appear{from{opacity:0}to{opacity:1}}
 @media(max-width:480px){#intro{width:calc(100% - 44px)}#intro h1{font-size:15px;letter-spacing:.24em}#intro h1 span{font-size:51px}#intro #reset-progress,#intro #sound{font-size:13px}#intro button::before{left:-28px}#intro button::after{right:-28px}#intro button::before,#intro button::after{width:26px}}
 @media(max-height:580px){#intro{top:48%}#intro h1{font-size:15px}#intro h1 span{font-size:48px}#intro .menu-divider{margin:7px 0 15px;height:28px}#intro .menu-actions{gap:3px}#intro #start{font-size:21px}#intro button{padding:5px 10px}}
@@ -54,6 +65,16 @@ body:has(#world.is-paused) :is(#touch,body>footer,#toast,body>header){filter:gra
 #modal button::before,#modal button::after{content:'';display:block;position:absolute;top:50%;width:38px;height:20px;background:transparent url('../assets/menu/menu-selector.svg') center/contain no-repeat;border:0;box-shadow:none;opacity:0;transform:translateY(-50%);transition:opacity .2s}
 #modal button::before{left:-43px}#modal button::after{right:-43px;transform:translateY(-50%) scaleX(-1)}
 #modal button:hover::before,#modal button:hover::after,#modal button:focus-visible::before,#modal button:focus-visible::after{opacity:.9}
+#modal .menu-actions > button{isolation:isolate}
+#modal .menu-actions > button::before,#modal .menu-actions > button::after{left:50%;right:auto;top:50%;width:min(320px,78vw);border:0;box-shadow:none;opacity:0;pointer-events:none;z-index:-1;transition:opacity .3s ease-in-out,filter .3s ease-in-out}
+#modal .menu-actions > button::before{height:46px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,#cfaf7020,transparent 68%)}
+#modal .menu-actions > button::after{height:64px;transform:translate(-50%,-50%);background:url('../assets/items/run-item-reroll-ornament.svg') center/100% 100% no-repeat;filter:drop-shadow(0 0 3px #d9b87322)}
+#modal .menu-actions > button:is(:focus,:focus-visible,.has-input-focus),html:not(.pointer-idle) #modal .menu-actions > button:hover,#modal .menu-actions > #resume:is(:focus,:focus-visible,.has-input-focus),html:not(.pointer-idle) #modal .menu-actions > #resume:hover{background:none;border:0;outline:none;box-shadow:none;filter:none;transform:none;color:#fff0c9;text-shadow:0 0 10px #e5c37d55}
+#modal .menu-actions > button:is(:focus,:focus-visible,.has-input-focus)::before,html:not(.pointer-idle) #modal .menu-actions > button:hover::before{opacity:1}
+#modal .menu-actions > button:is(:focus,:focus-visible,.has-input-focus)::after,html:not(.pointer-idle) #modal .menu-actions > button:hover::after{opacity:1;filter:drop-shadow(0 0 4px #d9b87355)}
+html.pointer-idle #modal .menu-actions > button:hover:not(.has-input-focus){color:#bcb8b1;text-shadow:0 2px 5px #000,0 0 16px #000}
+html.pointer-idle #modal .menu-actions > #resume:hover:not(.has-input-focus){color:#e9e5dc}
+html.pointer-idle #modal button:hover:not(.has-input-focus)::before,html.pointer-idle #modal button:hover:not(.has-input-focus)::after{opacity:0!important;filter:none!important}
 @media(max-height:480px){#modal h2{font-size:38px}#modal .menu-divider{margin:7px 0 12px;height:28px}#modal .menu-actions{gap:3px}}
 @media(prefers-reduced-motion:reduce){#modal .modal-card{animation:none}#modal button,#modal button::before,#modal button::after{transition:none}}
 

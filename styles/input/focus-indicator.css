@@ -1,4 +1,6 @@
 .gamepad-focus-indicator{position:fixed;top:0;left:0;z-index:150;pointer-events:none;border:1px solid #d4ae58;box-shadow:0 0 7px 2px #dfb95e45,0 0 21px 6px #d5aa482d;opacity:0;transition:transform .20s ease-in-out,width .20s ease-in-out,height .20s ease-in-out,opacity .18s ease-in-out;will-change:transform}
+/* A gamepad press drops the cursor's hover until the mouse actually moves again. */
+html.pointer-idle *{pointer-events:none!important}
 .gamepad-focus-indicator.is-visible{opacity:1}
 .gamepad-focus-indicator.is-initial{transition:none}
 #skill-tree :is(.tree-header,.tree-tabs) button.has-input-focus{outline:none;box-shadow:none}

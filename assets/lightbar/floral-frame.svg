@@ -124,9 +124,9 @@
   </defs>
   <title>floral-frame.svg</title>
   <g id="Layer_1" data-name="Layer 1">
-    <rect x="30" y="35" width="580" height="18" fill="none" stroke="#080e12" stroke-width="8"/>
-    <rect x="30" y="35" width="580" height="18" fill="none" stroke="#e0d4b4" stroke-width="2"/>
-    <path d="M32 37 L608 37 M32 51 L608 51" fill="none" stroke="#62583f"/>
+    <rect x="30" y="35" width="654" height="18" fill="none" stroke="#080e12" stroke-width="8"/>
+    <rect x="30" y="35" width="654" height="18" fill="none" stroke="#e0d4b4" stroke-width="2"/>
+    <path d="M32 37 L682 37 M32 51 L682 51" fill="none" stroke="#62583f"/>
     <g>
       <path d="M63 12 C41 15 27 24 17 45 C6 68 12 91 29 103 C41 111 49 112 49 129 M30 44 C23 45 16 52 14 60 M15 72 C18 62 24 55 30 52 M18 88 C20 96.667 27.667 104 41 110" fill="none" stroke="#080f13" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M14 59 C16 41 29 23 46 17 M17 76 C18 94 28 102 40 108" fill="none" stroke="#080f13" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>

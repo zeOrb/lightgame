@@ -4,9 +4,7 @@
    <stop stop-color="#d5c9a8"/><stop offset=".5" stop-color="#a99a79" stop-opacity=".8"/><stop offset="1" stop-color="#a99a79" stop-opacity="0"/>
   </linearGradient>
  </defs>
- <path d="M0 23H18M0 35C8 35 12 37 20 38" stroke="#121310" stroke-width="3"/>
- <path d="M0 23H18M0 35C8 35 12 37 20 38" stroke="#d5c9a8" stroke-width="1.2"/>
- <g transform="translate(0 48) rotate(-90)">
+ <g transform="translate(58 48) rotate(-90)">
  <g stroke="#121310" stroke-width="3" stroke-linecap="round">
   <path d="M19 0C18 15 7 16 13 29C17 38 24 43 24 67M24.9 0C25.26 12 26.88 18 25.8 29C25.08 39 24 47 24 67"/>
  </g>

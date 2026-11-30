@@ -598,7 +598,7 @@ function updateHUD(dt=0){
   const hudPad=parseFloat(hudStyle.getPropertyValue('--ui-edge'))||0;
   const hudHangTop=parseFloat(hudStyle.getPropertyValue('--hud-overhang-top'))||0,hudHangLeft=parseFloat(hudStyle.getPropertyValue('--hud-overhang-left'))||0;
   const hudFit=Math.min(1,Math.max(.35,(innerWidth-56)/hudWidth));
-  const hudLimit=Math.min((innerWidth-hudPad*2)/(hudHangLeft+hudWidth+60),(innerHeight-hudPad*2)/(hudHangTop+hudDepth));
+  const hudLimit=Math.min((innerWidth-hudPad*2)/(hudHangLeft+hudWidth+110),(innerHeight-hudPad*2)/(hudHangTop+hudDepth));
   $('hud').style.setProperty('--hud-scale',Math.min(hudFit*preferences.uiScale,hudLimit)); 
   const marker=document.querySelector('.shadow-threshold');marker.parentElement.style.setProperty('--shadow-threshold',SHADOW_LIGHT_THRESHOLD+'%');marker.title=tr("Shadow begins below {threshold}% Light",{threshold:SHADOW_LIGHT_THRESHOLD});marker.setAttribute('aria-label',marker.title);
   lightBarRecovery.update(light,RUN_UPGRADES.maxHP,dt);

@@ -20,25 +20,34 @@ export class BrowserInput{
       if(!e.defaultPrevented&&!e.target?.matches?.('select,input,textarea')){
         if(e.code==='Escape'&&!e.repeat){this.uiEdges.add('cancel');e.preventDefault();}
         const navigation={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',KeyA:'left',KeyD:'right',KeyW:'up',KeyS:'down'}[e.code];
-        if(navigation&&!e.repeat){this.uiEdges.add(navigation);e.preventDefault();}
+        if(navigation&&!e.repeat){this.uiEdges.add(navigation);if(e.code.startsWith('Arrow'))this.holdPointer();e.preventDefault();}
       }
     };
     this.onKeyUp=e=>this.keyboard.delete(e.code);
     this.onPointer=()=>{this.activity=true;this.lastScheme='keyboardMouse';};
+    this.pointerTravel=0;this.pointerQuietUntil=0;
+    this.onPointerMove=event=>{
+      if(!document.documentElement.classList.contains('pointer-idle'))return;
+      if(performance.now()<this.pointerQuietUntil)return;
+      this.pointerTravel+=Math.hypot(event.movementX||0,event.movementY||0);
+      if(this.pointerTravel<6)return;
+      this.pointerTravel=0;document.documentElement.classList.remove('pointer-idle');
+    };
     this.onBlur=()=>{this.clear();onBlur();};
     window.addEventListener('keydown',this.onKeyDown);window.addEventListener('keyup',this.onKeyUp);
-    window.addEventListener('pointerdown',this.onPointer);window.addEventListener('blur',this.onBlur);
+    window.addEventListener('pointerdown',this.onPointer);window.addEventListener('pointermove',this.onPointerMove);window.addEventListener('blur',this.onBlur);
   }
+  holdPointer(){this.pointerTravel=0;this.pointerQuietUntil=performance.now()+400;document.documentElement.classList.add('pointer-idle');}
   clear(){this.keyboard.clear();this.touch.clear();this.edges.clear();this.uiEdges.clear();this.globalEdges.clear();}
   setTouch(code,down){const action=byCode[code];if(!action)return;if(down){if(!this.touch.has(action))this.edges.add(action);this.touch.add(action);this.lastScheme='touch';this.activity=true;}else this.touch.delete(action);}
   sample(){
     let pad;try{pad=this.pad.poll(navigator.getGamepads?.()??[],this.preferences().gamepads);}catch{pad={held:new Set(),pressed:new Set(),tokens:[],connected:false};}
-    if(pad.activity){this.lastScheme=pad.family;this.activity=true;}
+    if(pad.activity){this.lastScheme=pad.family;this.activity=true;this.holdPointer();}
     const held=new Set([...this.keyboard.values(),...this.touch,...pad.held]);
     const uiPressed=new Set([...this.uiEdges,...padUIActions(pad.tokens)]);
     const frame={...pad,focused:gamepadWindowActive({hidden:document.hidden,documentFocused:document.hasFocus(),desktopFocused:window.sunnyDesktop?.isFocused?.()}),
       globalPressed:new Set(this.globalEdges),held,pressed:new Set([...this.edges,...pad.pressed]),uiPressed,uiHeld:padUIActions(this.pad.previousByPad.get(this.pad.identity)??[]),scheme:this.lastScheme,activity:this.activity};
     this.edges.clear();this.uiEdges.clear();this.globalEdges.clear();this.activity=false;return frame;
   }
-  dispose(){window.removeEventListener('keydown',this.onKeyDown);window.removeEventListener('keyup',this.onKeyUp);window.removeEventListener('pointerdown',this.onPointer);window.removeEventListener('blur',this.onBlur);}
+  dispose(){window.removeEventListener('keydown',this.onKeyDown);window.removeEventListener('keyup',this.onKeyUp);window.removeEventListener('pointerdown',this.onPointer);window.removeEventListener('pointermove',this.onPointerMove);window.removeEventListener('blur',this.onBlur);}
 }

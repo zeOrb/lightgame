@@ -29,6 +29,7 @@ export function initializeSettings({onOpen,onClose,onChange}){
   document.getElementById('start').after(introButton);
   const pauseButton=button('pause-settings','settings',document.querySelector('#modal .menu-actions'));
   document.getElementById('main-menu').before(pauseButton);
+  for(const item of document.querySelectorAll('#intro .menu-actions > button, #modal .menu-actions > button'))item.dataset.focusPresentation='self';
   const localize=()=>{
     setLanguage(preferences.language);localizeDOM();
     document.documentElement.lang=preferences.language;
