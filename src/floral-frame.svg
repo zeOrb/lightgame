@@ -1,10 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 88" fill="none" shape-rendering="crispEdges" overflow="visible">
+<svg xmlns="http://www.w3.org/2000/svg" class="light-frame-art" aria-hidden="true" viewBox="0 0 640 88" preserveAspectRatio="none" fill="none" overflow="visible">
  <defs>
+  <linearGradient id="hud-leaf-enamel" x1="0%" y1="100%" x2="42%" y2="0%" spreadMethod="reflect">
+   <stop offset="0" stop-color="#b48b4a"/><stop offset=".32" stop-color="#e3bf79"/>
+   <stop offset=".62" stop-color="#fff0be"/><stop offset="1" stop-color="#d7ab66"/>
+  </linearGradient>
+  <linearGradient id="hud-leaf-prism" x1="7%" y1="100%" x2="70%" y2="0%">
+   <stop offset="0" stop-color="#438bd7"/>
+   <stop offset=".18" stop-color="#26cbb1"/>
+   <stop offset=".34" stop-color="#80eed7"/>
+   <stop offset=".43" stop-color="#64a5ff"/>
+   <stop offset=".56" stop-color="#b174eb"/>
+   <stop offset=".72" stop-color="#fa83bd"/>
+   <stop offset=".88" stop-color="#ffca6e"/>
+   <stop offset="1" stop-color="#fff0b5"/>
+  </linearGradient>
+  <linearGradient id="hud-leaf-glint" x1="-.2" y1=".2" x2=".2" y2="-.2">
+   <stop offset="0" stop-opacity="0"/>
+   <stop offset=".18" stop-opacity=".85"/>
+   <stop offset=".39" stop-opacity=".95"/>
+   <stop offset=".54"/>
+   <stop offset=".72" stop-opacity=".95"/>
+   <stop offset=".87" stop-opacity=".8"/>
+   <stop offset="1" stop-opacity="0"/>
+   <animateTransform attributeName="gradientTransform" type="translate"
+    values="-.65 1.65;-.65 1.65;1.65 -.65;1.65 -.65"
+    keyTimes="0;.16;.87;1" begin="indefinite" dur="2.5s" repeatCount="indefinite"/>
+  </linearGradient>
+  <filter id="hud-leaf-glow" x="-45%" y="-65%" width="190%" height="230%" color-interpolation-filters="sRGB">
+   <feGaussianBlur in="SourceGraphic" stdDeviation=".85" result="halo"/>
+   <feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
   <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff8df"/><stop offset=".42" stop-color="#c9bea0"/><stop offset="1" stop-color="#766b53"/></linearGradient>
   <g id="vine" stroke-linecap="square" stroke-linejoin="bevel">
    <path d="M34 34C20 29 18 15 25 9C13 10 7 21 13 31C17 38 27 36 26 29C25 24 19 25 20 29M34 36C32 20 48 16 56 21C45 24 42 30 42 35M45 34C55 13 70 20 79 8C81 21 69 27 61 27M72 34C80 18 96 29 105 15C108 29 96 33 88 34M105 34C118 22 130 33 139 22M140 34C151 24 162 32 171 24M175 34C188 27 197 33 208 27"/>
    <path d="M34 53C17 51 9 63 14 77C18 67 27 68 27 62C27 57 20 57 19 62M42 53C47 66 58 67 64 61C54 62 55 55 51 54M68 53C74 67 88 60 94 71C98 59 87 56 80 54M102 53C112 64 124 55 134 64M144 53C154 60 164 55 174 61"/>
-   <path d="M35 34C29 24 31 16 38 12C37 22 45 25 39 33M51 30C48 22 53 17 61 16C58 24 61 27 51 30M88 29C85 20 91 16 97 17C94 24 98 27 88 29M117 31C115 23 121 20 127 21C124 28 125 30 117 31M39 55C29 59 29 68 35 74C36 65 43 64 39 55M72 55C68 61 73 67 80 67C76 61 80 57 72 55" fill="currentColor" stroke-width=".8"/>
+   <path class="hud-upper-leaf" d="M35 34C29 24 31 16 38 12C37 22 45 25 39 33Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
+   <path class="hud-upper-leaf" d="M51 30C48 22 53 17 61 16C58 24 61 27 51 30Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
+   <path class="hud-upper-leaf" d="M88 29C85 20 91 16 97 17C94 24 98 27 88 29Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
+   <path class="hud-upper-leaf" d="M117 31C115 23 121 20 127 21C124 28 125 30 117 31Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
+   <path d="M39 55C29 59 29 68 35 74C36 65 43 64 39 55Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
+   <path d="M72 55C68 61 73 67 80 67C76 61 80 57 72 55Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
+   <path class="hud-upper-leaf" d="M42 35C32 22 47 16 56 21C48 24 46 30 42 35Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
+   <path class="hud-upper-leaf" d="M55 26C61 17 72 19 79 8C82 21 70 29 55 26Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
+   <path class="hud-upper-leaf" d="M76 33C82 22 97 27 105 15C108 28 96 35 76 33Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
+   <path class="hud-upper-leaf" d="M110 32C119 24 130 32 139 22C137 32 122 36 110 32Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
+   <path class="hud-upper-leaf" d="M145 32C153 26 162 31 171 24C169 32 157 35 145 32Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
+   <path class="hud-upper-leaf" d="M177 33C189 28 199 33 208 27C203 35 189 35 177 33Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
+   <path d="M43 53C50 55 52 62 64 61C58 68 47 63 43 53Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
+   <path d="M70 54C77 60 87 58 94 71C83 71 74 64 70 54Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
    <path d="M7 40L14 34L21 40L14 47Z" fill="#948568"/>
    <path d="M31 39H213M31 49H213" stroke-width="1" opacity=".65"/>
   </g>
@@ -25,4 +68,5 @@
  <g color="#d5c9a8" stroke="#080f13" stroke-width="4"><use href="#vine"/></g>
  <g color="#d5c9a8" stroke="url(#metal)" stroke-width="1.7"><use href="#vine"/></g>
  <use href="#flower"/>
+ <g class="light-frame-glints"/>
 </svg>

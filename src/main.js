@@ -48,6 +48,8 @@ import {updateFoliagePlayer} from './foliage-response.js';
 import {warmupFirstActions} from './first-action-warmup.js';
 import {SecretLevels} from './secret-levels.js';
 import {ShardCounter} from './shard-counter.js';
+import lightFrame from './floral-frame.svg?raw';
+import lightTail from './light-bar-tail.svg?raw';
 import './gameplay-hud.css';
 import {createGemPickable,COLLECTIBLES} from './collectibles.js';
 import INTERACTABLES from './interactables.json' with {type:'json'};
@@ -395,7 +397,43 @@ await buildRunWorld();
 
 let state='intro',s=0,lane=0,height=0,velocity=0,light=RUN_UPGRADES.maxHP,collected=0,invert=0,slow=0,time=0,toastTime=0,currentVitralZone=null;
 const lightBarRecovery=new LightBarRecovery(light);
+const lightCells=document.createElement('span');lightCells.className='light-cells';lightCells.setAttribute('aria-hidden','true');
+for(let i=0;i<16;i++)lightCells.append(document.createElement('i'));
+const lightTrack=$('light-fill').parentElement;
+const hud=$('hud');
+lightTrack.append(lightCells);
+lightTrack.insertAdjacentHTML('beforeend',lightFrame);
+lightTrack.querySelector('.light-track-tail').innerHTML=lightTail;
 const shardCounter=new ShardCounter($('shards'));
+const glintTemplate=hud.querySelector('#hud-leaf-glint');
+const frameGlints=lightTrack.querySelector('.light-frame-glints');
+const glintLeaves=hud.querySelectorAll('path[fill="url(#hud-leaf-enamel)"], .hud-tail-leaves > path, .hud-counter-leaves > path');
+glintLeaves.forEach((leaf,index)=>{
+  const gradient=document.createElementNS(glintTemplate.namespaceURI,'linearGradient');
+  gradient.id=`hud-leaf-glint-${index}`;
+  gradient.setAttribute('href','#hud-leaf-glint');
+  if(leaf.classList.contains('hud-upper-leaf')){
+    gradient.setAttribute('x1','-.38');
+    gradient.setAttribute('y1','.38');
+    gradient.setAttribute('x2','.38');
+    gradient.setAttribute('y2','-.38');
+  }
+  const duration=2.2+(index%7)*.11;
+  const animation=glintTemplate.querySelector('animateTransform').cloneNode(false);
+  animation.setAttribute('dur',`${duration}s`);
+  animation.setAttribute('begin',`${(-duration*((index*.61803398875)%1)).toFixed(3)}s`);
+  gradient.append(animation);
+  glintTemplate.parentElement.append(gradient);
+  const glint=leaf.cloneNode(false);
+  glint.classList.add('hud-leaf-glint');
+  glint.setAttribute('fill',`url(#${gradient.id})`);
+  const prism=leaf.cloneNode(false);
+  prism.classList.add('hud-leaf-prism');
+  prism.setAttribute('fill','url(#hud-leaf-prism)');
+  leaf.after(prism);
+  if(leaf.classList.contains('hud-upper-leaf'))frameGlints.append(glint);
+  else prism.after(glint);
+});
 const combo=new Combo(undefined,{enabled:RUN_UPGRADES.comboEnabled}),comboHUD=new ComboHUD(document.body);
 const towerDescent=new TowerDescentHUD($('tower-descent'),FLOORS);
 function restoreLight(amount){
@@ -1017,6 +1055,11 @@ function frame(now){requestAnimationFrame(frame);if(rebuildingRun)return;perform
   $('light-sun').style.setProperty('--sun-glow-color',`hsl(${8+sunHealth*38} 85% ${24+sunHealth*43}%)`);
   $('light-sun').style.setProperty('--sun-glow',(3+sunHealth*14).toFixed(2)+'px');
   const sunRegenerating=state==='playing'&&((rabbitState.mode===RabbitMode.VITRAL&&!RUN_UPGRADES.rayEntryHeal)||rabbitState.healPulse>0);
+  const shadowThreshold=SHADOW_LIGHT_THRESHOLD/100;
+  const leafLight=(100*clamp((sunHealth-shadowThreshold)/(1-shadowThreshold),0,1)).toFixed(1)+'%';
+  if(hud.style.getPropertyValue('--leaf-light')!==leafLight)hud.style.setProperty('--leaf-light',leafLight);
+  const foliageState=sunRegenerating?'regenerating':'draining';
+  if(hud.dataset.foliage!==foliageState)hud.dataset.foliage=foliageState;
   if(sunRegenerating!==sunWasRegenerating){
     for(const particle of $('light-sun').querySelectorAll('.sun-particle')){
       const current=getComputedStyle(particle),transform=current.transform,opacity=current.opacity;

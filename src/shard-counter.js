@@ -1,12 +1,26 @@
 import {tr,onLanguageChange} from './i18n.js';
 import './shard-counter.css';
 import {Color} from 'three';
+import counterBranch from './shard-counter-flourish.svg?raw';
 
 export class ShardCounter {
   constructor(element,value=0){
     this.element=element;
     onLanguageChange(()=>element.setAttribute('aria-label',tr("Progression points: {points}",{points:this.value})));
-    element.innerHTML='<svg class="shard-counter-icon" viewBox="0 0 24 28" aria-hidden="true"><path class="gem-body" d="M5 3h14l4 8-11 16L1 11z" stroke="#171512" stroke-width="2"/><path class="gem-seams" d="M5 3l7 8 7-8M1 11h22M12 11v16" fill="none" stroke-width="1.5"/><path class="gem-light" d="M5 3l7 8H1z"/></svg><span class="shard-counter-total">0</span><span class="shard-counter-gains" aria-hidden="true"></span>';
+    element.innerHTML=`${counterBranch}
+      <svg class="shard-counter-icon" viewBox="0 0 26 30" aria-hidden="true">
+        <path d="M7 2h12l6 9-12 17L1 11Z" fill="#171512" stroke="#171512" stroke-width="2"/>
+        <path class="gem-body" d="M7 3h12l5 8-11 16L2 11Z"/>
+        <path class="gem-shade" d="M18 11h6L13 27Z"/>
+        <path class="gem-mid" d="M2 11h6l5 16Z"/>
+        <path class="gem-top" d="M7 3h12l-5 4h-3Z"/>
+        <path class="gem-light" d="m7 3 4 4-3 4H2Z"/>
+        <path class="gem-mid" d="m19 3 5 8h-6l-4-4Z"/>
+        <path class="gem-core" d="M11 7h3l4 4-5 16-5-16Z"/>
+        <path class="gem-seams" d="M2 11h22M7 3l4 4h3l5-4M11 7l-3 4 5 16 5-16-4-4" fill="none" stroke-width=".65"/>
+        <path d="M7 3h12l5 8-11 16L2 11Z" fill="none" stroke="#fff6d7" stroke-width=".85"/>
+        <path class="gem-glint" d="m7 5 .65 2.35L10 8l-2.35.65L7 11l-.65-2.35L4 8l2.35-.65Z"/>
+      </svg><span class="shard-counter-total">0</span><span class="shard-counter-gains" aria-hidden="true"></span>`;
     element.setAttribute('role','status');element.setAttribute('aria-label',tr("Glints collected: {count}",{count:0}));
     this.number=element.querySelector('.shard-counter-total');this.gains=element.querySelector('.shard-counter-gains');this.reset(value);
   }

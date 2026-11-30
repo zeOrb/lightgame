@@ -12,7 +12,7 @@
  </g>
  <g stroke="url(#fade)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M19 0C18 15 7 16 13 29C17 38 24 43 24 67M24.9 0C25.26 12 26.88 18 25.8 29C25.08 39 24 47 24 67M24 2V69M13 22C6 20 5 14 7 10M25.98 25C27.42 23 27.42 17 27.06 14M18 38C11 38 8 34 9 30M24.9 43C26.16 41 26.52 36 26.34 32"/>
-  <g fill="url(#fade)" stroke-width=".7">
+  <g class="hud-tail-leaves" fill="url(#fade)" stroke-width="1">
    <path d="M17 10C9 11 7 4 8 1C14 3 18 5 17 10Z"/>
    <path d="M25.08 12C25.08 5 26.34 5 26.88 2C26.88 9 26.16 13 25.08 12Z"/>
    <path d="M12 26C4 26 3 20 2 17C8 19 12 21 12 26Z"/>
