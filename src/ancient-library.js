@@ -1,3 +1,4 @@
+import breachConfig from '../config/levels/library-breaches.json' with {type:'json'};
 import {FLOORS} from './floor-config.js';
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -10,17 +11,95 @@ import {SPIRAL_STEP_ANGLE,WALL_BAY_ORIGIN,WALL_BAY_STEP} from './wall-layout.js'
 import {bayStream,wallTestEnabled} from './wall-bay-preview.js';
 
 const palette=['#615044','#525752','#56505b','#634e4c','#665944','#4c535d','#5c5044','#50564b'];
-// Left and right edges, sampled from sill to lintel in cabinet coordinates.
-const breachProfiles=[
-  [[-2.1,.6],[-2.2,1.2],[-1.3,1.7],[-.6,2.2],[.4,1.9]], // diagonal split
-  [[-.45,.65],[-.8,1],[-1.7,1.8],[-2.2,2.2],[-1.9,2]], // collapsed crown
-  [[-1.9,2.2],[-2.2,2],[-2,1.4],[-1.6,.2],[-1.2,-.2]], // hollow at the foot
-  [[-1.6,.1],[-2.2,1.8],[-.7,.65],[-1.1,2.2],[.2,1.8]], // pinched double cavity
-  [[-1.9,1.7],[-1.9,1.8],[-1.8,.2],[-1.7,.15],[-1.5,.7]], // stepped side collapse
-];
-function breachEdge(profile,t,side){
-  const u=t*(profile.length-1),i=Math.min(Math.floor(u),profile.length-2);
-  return THREE.MathUtils.lerp(profile[i][side],profile[i+1][side],u-i);
+// Authored in a unit square, ordered around each separate opening.
+function makeBreachContours(variant,top,rng,major){
+  const sample=([low,high])=>low+(high-low)*rng.float();
+  const width=4.9*(major ? .98 : sample(variant.width));
+  const height=top*(major ? .95 : sample(variant.height));
+  const x=(rng.float()-.5)*(5.05-width),y=.04+rng.float()*(top-height-.08);
+  const mirror=rng.chance(.5)?1:-1;
+  const shear=(rng.float()-.5)*.18;
+  return variant.outlines.map(outline=>outline.map(([u,v])=>[
+    x+mirror*width*(u-.5+shear*(v-.5))/(1+Math.abs(shear)), y+height*v
+  ]));
+}
+// Grow through adjacent spine positions. The authored outline attracts growth,
+// while a shared sideways drift and independent edge costs break up its banks.
+function growBreachRows(contours,shelves,scale,budget,rng){
+  const pitch=.19/scale,rows=[];
+  for(let k=0;k<contours.length;k++){
+    const outline=contours[k],seeds=[];
+    let drift=rng.int(-2,2),velocity=rng.int(-2,2);
+    const guides=shelves.map(({y,rise},row)=>{
+      velocity=THREE.MathUtils.clamp(velocity+rng.int(-2,2),-4,4);
+      drift=THREE.MathUtils.clamp(drift+velocity,-10,10);
+      const hits=[],sample=y+rise*.5;
+      for(let i=0;i<outline.length;i++){
+        const a=outline[i],b=outline[(i+1)%outline.length];
+        if((a[1]>sample)!==(b[1]>sample))hits.push((a[0]+(b[0]-a[0])*(sample-a[1])/(b[1]-a[1]))/pitch+drift);
+      }
+      hits.sort((a,b)=>a-b);
+      const spans=[];
+      for(let i=0;i+1<hits.length;i+=2){
+        spans.push([hits[i],hits[i+1]]);
+        seeds.push({row,x:Math.round((hits[i]+hits[i+1])/2),width:hits[i+1]-hits[i]});
+      }
+      return spans;
+    });
+    if(!seeds.length)continue;
+    const seed=seeds.reduce((a,b)=>a.width>b.width?a:b);
+    const occupied=shelves.map(()=>new Set()),frontier=new Map();
+    function offer(row,x,cost){
+      if(!occupied[row]||occupied[row].has(x))return;
+      const key=row+','+x,prior=frontier.get(key);
+      if(prior && prior.cost<=cost)return;
+      frontier.set(key,{row,x,cost,key});
+    }
+    const target=Math.min(Math.floor(budget/contours.length)+(k<budget%contours.length?1:0),Math.ceil(seeds.reduce((n,v)=>n+v.width,0)*1.45)+4);
+    // Trace two uneven runs from the break before filling around them. A run
+    // follows the grain along a shelf, then cuts across to a neighbouring row.
+    offer(seed.row,seed.x,0);
+    const lean=rng.chance(.5)?1:-1;
+    for(const side of [-1,1]){
+      let row=seed.row,x=seed.x,dx=side,dy=side*lean;
+      let run=rng.int(2,5);
+      const length=Math.floor(target*(.16+rng.float()*.13));
+      for(let step=0;step<length;step++){
+        if(run-- >0)x+=dx;
+        else{
+          if(!shelves[row+dy])dy=-dy;
+          if(shelves[row+dy])row+=dy;
+          if(rng.chance(.28))dx=-dx;
+          run=rng.int(2,6);
+        }
+        offer(row,x,.03*(step+1));
+      }
+    }
+    for(let i=0;i<target;i++){
+      let next;
+      for(const cell of frontier.values())if(!next||cell.cost<next.cost)next=cell;
+      if(!next)break;
+      const {row,x,cost,key}=next;
+      occupied[row].add(x);frontier.delete(key);
+      for(const [dy,dx] of [[0,-1],[0,1],[-1,0],[1,0]]){
+        const r=row+dy,col=x+dx;
+        if(!guides[r])continue;
+        let distance=8;
+        for(const [a,b] of guides[r])distance=Math.min(distance,Math.max(0,a-col,col-b));
+        offer(r,col,cost+(dy?2.5:.65)+rng.float()*2.8+distance*.55);
+      }
+    }
+    occupied.forEach((cells,row)=>{
+      const xs=[...cells].sort((a,b)=>a-b);
+      for(let i=0;i<xs.length;){
+        const start=xs[i++];
+        let end=start;
+        while(i<xs.length&&xs[i]===end+1)end=xs[i++];
+        rows.push({...shelves[row],left:(start-.5)*pitch,right:(end+.5)*pitch});
+      }
+    });
+  }
+  return rows;
 }
 export function libraryLayout(){
   const random=createVisualRandom('library-layout'),cases=[],books=[];
@@ -102,7 +181,9 @@ export function createAncientLibrary(scene,{minY=-Infinity,maxY=Infinity}={}){
   }
   const key=FLOORS.map(f=>f.count).join(',');if(key!==sharedLayoutKey){sharedLayout=libraryLayout();sharedLayoutKey=key;}
   const source=sharedLayout,layout=partitionLibraryLayout(source,minY,maxY),group=new THREE.Group();group.name='Ancient library';scene.add(group);
-  if(wallTestEnabled && layout.cases.some(c=>c.level===0)){
+  const damageRows=[];
+  const entries=Object.entries(breachConfig.variants).filter(([,v])=>v.weight>0);
+  if(wallTestEnabled && entries.length && layout.cases.some(c=>c.level===0)){
     const floor=FLOORS[0],previewCases=[];
     const spacing=randomManager.create('library-breach-spans');
     let nextWide=floor.start+spacing.int(2,4);
@@ -113,78 +194,74 @@ export function createAncientLibrary(scene,{minY=-Infinity,maxY=Infinity}={}){
       const previousLift=previewCases.at(-1)?.lift??0;
       const lift=spacing.pick([-2.8,-1.3,.4,2.2,3.6].filter(y=>Math.abs(y-previousLift)>=2));
       const rows=spacing.pick([5,6,8,10].filter(n=>n!==previewCases.at(-1)?.rows));
-      previewCases.push({angle:WALL_BAY_ORIGIN+middle*SPIRAL_STEP_ANGLE,base:TOWER_TOP-middle*.5-.35+lift,
+      if(entries.some(([,v])=>span>=(v.minSpan??1)))previewCases.push({angle:WALL_BAY_ORIGIN+middle*SPIRAL_STEP_ANGLE,base:TOWER_TOP-middle*.5-.35+lift,
         lift,rows,level:-3,span,halfAngle,radius:18.35*Math.cos(halfAngle),width:2*18.35*Math.sin(halfAngle)});
       step+=span;
     }
-    // Only replace overlapping scenery in the starting floor's own partition.
-    const hidden=new Set(layout.cases.filter(c=>previewCases.some(p=>{
-      const delta=c.angle-p.angle;
-      return Math.abs(Math.atan2(Math.sin(delta),Math.cos(delta))) < p.halfAngle+Math.atan((c.width??5.1)/36.7)
-        && c.base<p.base+p.rows*1.18+.8 && c.base+c.rows*1.18+.8>p.base;
-    })));
-    layout.books=layout.books.filter(book=>!hidden.has(source.cases[book.caseId]));
-    layout.cases=layout.cases.filter(c=>!hidden.has(c)).concat(previewCases);
     const ordered=[...previewCases].sort((a,b)=>a.angle-b.angle);
     const wideCases=ordered.filter(c=>c.span===2);
     const majorCollapse=wideCases.length?randomManager.create('library-major-collapse').pick(wideCases):null;
     const shapes=new Map(),rngShapes=randomManager.create('library-breach-shapes');
-    let previous,first,bag=[];
+    const recent=[];
     for(const c of ordered){
-      if(!bag.length)bag=rngShapes.shuffle(breachProfiles);
-      let i=bag.findIndex(p=>p!==previous && (c!==ordered.at(-1)||p!==first));
-      previous=bag.splice(Math.max(0,i),1)[0];first??=previous;shapes.set(c,previous);
+      const enabled=entries.filter(([,v])=>c.span>=(v.minSpan??1));
+      if(!enabled.length)continue;
+      const avoid=recent.slice(-Math.min(2,enabled.length-1));
+      const candidates=enabled.length===1?enabled:enabled.filter(([id])=>!avoid.includes(id));
+      const id=rngShapes.weightedPick(candidates.map(([id,v])=>({id,weight:v.weight})));
+      recent.push(id);shapes.set(c,breachConfig.variants[id]);
     }
 
-    layout.cases=layout.cases.map(c=>{
-      if(!shapes.has(c))return c;
-      const width=c.width,edgeShelves=[],rng=bayStream(c);
-      const broken=rng.int(0,1),sign=broken===0?-1:1;
-      const breakStart=rng.float()*.43,breakEnd=breakStart+.35+rng.float()*.15;
-      const phase=.32+rng.float()*.24;
-      const shoulder=1.35+rng.float()*.6;
-      const profile=shapes.get(c).map((pair,index,points)=>{
-        const edges=[...pair],t=index/(points.length-1);
-        // One bank has sheared away. Its long edge runs past the opposite bank's shelves.
-        edges[broken]=sign*(shoulder+.32*t+.31*Math.sin(t*3.8+phase));
-        return edges;
+    const removedBooks=new Set();
+    for(const c of ordered){
+      if(!shapes.has(c))continue;
+      const width=c.width,rng=bayStream(c);
+      const contours=makeBreachContours(shapes.get(c),c.rows*1.18,rng,c===majorCollapse);
+      const {min,max}=shapes.get(c).missingBooks??breachConfig.missingBooks;
+      if(!Number.isSafeInteger(min)||!Number.isSafeInteger(max)||min<0||max<min)
+        throw new RangeError('library-breaches.json: invalid missingBooks range');
+      const budget=rng.int(min,max);
+      if(!budget)continue;
+      const shelves=[];
+      const scale=width/5.1;
+      // Use the same shelf baselines as the cylindrical book atlas, including its UV wrap.
+      for(let repeat=Math.floor((c.base+1)/15.6)-1;repeat<=Math.ceil((c.base+c.rows*1.18+1)/15.6);repeat++){
+        for(let band=0;band<13;band++){
+          const y=(repeat+1-((band+1)*156-10)/2048)*15.6-1-c.base;
+          const rise=(band===0?176:156)*15.6/2048;
+          if(y+rise<=0||y>=c.rows*1.18)continue;
+          shelves.push({y,rise});
+        }
+      }
+      shelves.sort((a,b)=>a.y-b.y);
+      const strips=growBreachRows(contours,shelves,scale,budget,rng);
+      const rows=strips.map(({left,right,y,rise})=>{
+        const start=c.angle-Math.atan2(right*scale,c.radius);
+        const end=c.angle-Math.atan2(left*scale,c.radius);
+        return {angle:(start+end)/2,half:(end-start)/2,base:c.base+y,rise};
       });
-      for(const side of [-1,1])for(let row=rng.int(0,2);row<c.rows;row+=rng.int(1,c.span===2?3:2)){
-        const offset=side===sign?phase:0,t=(row+offset)/c.rows;
-        if(side===sign && t>breakStart && t<breakEnd)continue;
-        const edge=breachEdge(profile,t,side>0?1:0);
-        const length=THREE.MathUtils.clamp(width/2-side*edge*width/5.1+(rng.float()-.5)*.38,.16,width*.64);
-        edgeShelves.push({row:row+offset,side,length});
-        let inset=.08;
-        const occupied=length*rng.pick(c.span===2?[.15,.45,.75,1]:[.45,.7,.9,1]);
-        while(inset+.18<occupied){
-          const w=.12+rng.float()*.09,h=.48+rng.float()*.40;
-          layout.books.push({angle:c.angle,x:side*(width/2-inset-w/2),y:c.base+.18+(row+offset)*1.18+h/2,
-            z:c.radius-18.35-.18,w,h,d:.46+rng.float()*.15,tilt:side*(inset+w+.23>=occupied?.19+rng.float()*.32:(rng.float()-.5)*.09),tile:rng.int(0,31)});
-          inset+=w+.024;
+      damageRows.push(...rows);
+      // Modelled volumes have varying spine widths. Cap actual removed instances as well.
+      const candidates=[];
+      for(const book of layout.books){
+        if(removedBooks.has(book)||book.y<c.base-1.4||book.y>c.base+c.rows*1.18+1.4)continue;
+        const angle=book.angle-Math.atan2(book.x,18.35+book.z);
+        const delta=c.angle-angle;
+        if(Math.cos(delta)<=0)continue;
+        const x=Math.tan(delta)*c.radius;
+        for(const row of strips){
+          if(book.y<c.base+row.y||book.y>=c.base+row.y+row.rise)continue;
+          const distance=Math.abs(2*x/scale-row.left-row.right)/(row.right-row.left);
+          if(distance<1){
+            candidates.push({book,distance});
+            break;
+          }
         }
       }
-      const kind=breachProfiles.indexOf(shapes.get(c)),top=c.rows*1.18;
-      // Bands are in world units: a low shelf fracture stays low even on a tall case.
-      const seam=.9+rng.float()*1.6,bridge=Math.floor(c.rows*.46);
-      const bands=c===majorCollapse?[[.18,top-.30,1.08,0]]:[
-        [[seam,seam+1.45,1,.72]],                         // long diagonal slit
-        [[.25,top*.70,.50,-.65]],                         // narrow side shaft
-        [[.45,top*.46,.93,.08]],                          // squat collapse at the sill
-        [[.25,bridge*1.18-.12,.76,-.38],[bridge*1.18+1,top-.2,.63,.64]],
-        [[top*.42,top-.15,.88,-.25]],                     // missing upper corner
-      ][kind];
-      if(kind===3 && c!==majorCollapse){
-        const side=-sign;
-        edgeShelves.push({row:bridge,side,length:width});
-        for(let x=-width*.32;x<width*.20;x+=.22){
-          const h=.55+rng.float()*.32;
-          layout.books.push({angle:c.angle,x,y:c.base+.18+bridge*1.18+h/2,z:c.radius-18.55,
-            w:.19,h,d:.55,tilt:(rng.float()-.5)*.09,tile:rng.int(0,31)});
-        }
-      }
-      return {...c,width,edgeShelves,profile,bands};
-    });
+      candidates.sort((a,b)=>a.distance-b.distance);
+      for(const {book} of candidates.slice(0,budget))removedBooks.add(book);
+    }
+    layout.books=layout.books.filter(book=>!removedBooks.has(book));
   }
   const openings=libraryWindowOpenings().filter(o=>o.y+o.height/2>=minY&&o.y-o.height/2<=maxY);
   const material=color=>clipLibraryWindows(applyTowerDepth(new THREE.MeshStandardMaterial({color,roughness:.85})),openings);
@@ -222,59 +299,18 @@ export function createAncientLibrary(scene,{minY=-Infinity,maxY=Infinity}={}){
   function orient(angle,base=0,widthScale=1){parent.position.set(Math.cos(angle)*18.35,base,Math.sin(angle)*18.35);parent.rotation.y=Math.PI/2-angle;parent.scale.set(widthScale,1,1);parent.updateMatrix();}
   layout.books.forEach((b,i)=>{orient(b.angle);dummy.position.set(b.x,b.y,b.z);dummy.rotation.set(0,0,b.tilt);dummy.scale.set(b.w,b.h,b.d);dummy.updateMatrix();books.setMatrixAt(i,matrix.multiplyMatrices(parent.matrix,dummy.matrix));});books.instanceMatrix.needsUpdate=true;
   const frames=[],backs=[],fittings=[],arches=[];
+
   function piece(list,x,y,z,w,h,d){dummy.position.set(x,y,z);dummy.rotation.set(0,0,0);dummy.scale.set(w,h,d);dummy.updateMatrix();list.push(matrix.multiplyMatrices(parent.matrix,dummy.matrix).clone());}
   for(const cabinet of layout.cases){
     orient(cabinet.angle,cabinet.base,(cabinet.width??5.1)/5.1);
     const top=cabinet.rows*1.18;
-    if(cabinet.edgeShelves){
-      parent.translateZ(cabinet.radius-18.35);parent.updateMatrix();
-      // The book texture shows through outside the fractured silhouette.
-      const rng=bayStream(cabinet);
-      const tears=cabinet.bands.map(([bottom,upper,width,shift])=>{
-      const tear=new THREE.Shape(),edges=[[],[]],height=upper-bottom;
-      const foot=[rng.float()*.89,rng.float()*.89],crown=[rng.float()*.94,rng.float()*.94];
-      for(let row=0;row<=cabinet.rows;row++){
-        const t=row/cabinet.rows;
-        for(let i=0;i<2;i++){
-          const sign=i?1:-1;
-          // Break the two horizontal lips at different heights as well.
-          const endOffset=row===0?foot[i]:row===cabinet.rows?-crown[i]:0;
-          const y=bottom+(t+endOffset/top)*height;
-          const edge=breachEdge(cabinet.profile,t,i)*width+shift;
-          edges[i].push([edge+sign*rng.float()*.19,y]);
-          if(row<cabinet.rows)edges[i].push([edge-sign*rng.float()*.24,y+(.10+rng.float()*.15)*height/top]);
-        }
-      }
-      const contour=edges[0].concat(edges[1].reverse());
-      tear.moveTo(...contour[0]);for(const point of contour.slice(1))tear.lineTo(...point);
-      tear.closePath();
-      return tear;
-      });
-      const breach=new THREE.ShapeGeometry(tears);
-      // Face the staircase while keeping the asymmetric contour aligned with its shelves.
-      breach.translate(0,0,.34).applyMatrix4(parent.matrix);
-      if(breach.index){const idx=breach.index.array;for(let i=0;i<idx.length;i+=3)[idx[i+1],idx[i+2]]=[idx[i+2],idx[i+1]];}
-      breach.computeVertexNormals();
-      group.add(new THREE.Mesh(breach,recess));
-      const scale=cabinet.width/5.1;
-      for(const {row,side,length} of cabinet.edgeShelves){
-        const w=length/scale,x=side*(2.55-w/2),y=.11+row*1.18;
-        piece(frames,x,y,-.12,w,.13,.92);
-        // Three uneven board ends across the shelf depth form the splintered lip.
-        for(let j=0;j<3;j++){
-          const stub=(.07+rng.float()*.29)/scale;
-          piece(frames,x-side*(w+stub)/2,y-.018*j,-.42+j*.28,stub,.085,.22);
-        }
-      }
-      continue;
-    }else piece(backs,0,(top+.4)/2,.32,5.05,top+.4,.13);
-    for(const x of cabinet.edgeShelves?[]:[-2.55,0,2.55]){
+    piece(backs,0,(top+.4)/2,.32,5.05,top+.4,.13);
+    for(const x of [-2.55,0,2.55]){
       piece(frames,x,(top+.55)/2,-.08,x? .2:.13,top+.55,.98);
       piece(fittings,x,(top+.4)/2,-.59,.028,top+.25,.035);
       piece(frames,x,.17,-.12,.3,.25,1.08);piece(frames,x,top+.35,-.12,.32,.3,1.08);
     }
     for(let row=0;row<=cabinet.rows;row++){
-      if(cabinet.edgeShelves&&row>0&&row<cabinet.rows)continue;
       piece(frames,0,.11+row*1.18,-.14,5.25,.13,1.05);
       piece(fittings,0,.16+row*1.18,-.68,5.12,.025,.035);
     }
@@ -286,6 +322,24 @@ export function createAncientLibrary(scene,{minY=-Infinity,maxY=Infinity}={}){
   }
   for(const [list,mat,name] of [[frames,oak,'Carved oak cases'],[backs,recess,'Deep shelf recesses'],[fittings,brass,'Worn brass edges']]){
     const batch=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mat,list.length);list.forEach((m,i)=>batch.setMatrixAt(i,m));batch.instanceMatrix.needsUpdate=true;batch.name=name;group.add(batch);
+  }
+  if(damageRows.length){
+    const gaps=[];
+    const radius=18.93;
+    for(const {angle,half,base,rise} of damageRows){
+      const count=Math.ceil(half*2/.055),arc=half/count;
+      for(let i=0;i<count;i++){
+        const theta=angle-half+(2*i+1)*arc;
+        const r=radius*Math.cos(arc);
+        dummy.position.set(r*Math.cos(theta),base+(rise+.11)/2,r*Math.sin(theta));
+        dummy.rotation.set(0,Math.PI/2-theta,0);
+        dummy.scale.set(2*radius*Math.sin(arc)+.003,rise-.11,.012);
+        dummy.updateMatrix();gaps.push(dummy.matrix.clone());
+      }
+    }
+    const cavities=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),recess,gaps.length);
+    gaps.forEach((m,i)=>cavities.setMatrixAt(i,m));
+    cavities.name='Missing book rows';group.add(cavities);group.userData.cavities=[cavities];
   }
   const archMesh=new THREE.Mesh(arches.length?mergeGeometries(arches,false):new THREE.BufferGeometry(),brass);group.add(archMesh);arches.forEach(g=>g.dispose());
   // Warm lanterns are emissive geometry, without adding dozens of scene lights.

@@ -193,7 +193,8 @@ for(let level=0;level<FLOOR_COUNT;level++) {
   ring(18.6,y,.14,edgeMat).userData.floorIndex=level;
 }
 towerHierarchy=new TowerHierarchy(scene);
-for(const floor of FLOORS){await preparationStep('library');const library=createAncientLibrary(scene,{minY:floor.index===FLOORS.length-1?-Infinity:TOWER_TOP-(floor.end+1)*.5,maxY:floor.index===0?Infinity:TOWER_TOP-floor.start*.5});towerHierarchy.add(library,floor.index);freezeStaticKit(library);}
+const cavities=[];
+for(const floor of FLOORS){await preparationStep('library');const library=createAncientLibrary(scene,{minY:floor.index===FLOORS.length-1?-Infinity:TOWER_TOP-(floor.end+1)*.5,maxY:floor.index===0?Infinity:TOWER_TOP-floor.start*.5});towerHierarchy.add(library,floor.index);freezeStaticKit(library);cavities.push(...library.userData.cavities??[]);}
 // Tall jewel windows, lead lattice and sunset beyond the panes.
 glassTextures=createGlassTextures();
 glassGlowPalette=glassTextures.palette.map(color=>new THREE.Color(color));
@@ -207,9 +208,30 @@ for(const floor of FLOORS)for(const {item,section} of windowSteps(floor)){
   const window=new THREE.Group();window.position.set(Math.cos(angle)*18.1,p.y+(item.heightAboveShelf??floor.windows.heightAboveShelf??4),Math.sin(angle)*18.1);window.rotation.y=-angle+Math.PI/2;scene.add(window);
   window.userData.floorIndex=floor.index;window.userData.targetSection=section;
   const width=item.width??floor.windows.width??2.3,height=item.height??floor.windows.height??5.8,columns=item.columns??floor.windows.columns??1,rows=item.rows??floor.windows.rows??4;
-  box(width,height,.2,edgeMat,0,0,0,window);
+
   const damage=randomManager.create('window-fractures',floor.index,section);
-  const flip=damage.int(0,1)===1,impactX=flip?0:columns-1,impactY=damage.int(0,Math.floor((rows-1)/2));
+  let flip=damage.int(0,1)===1,impactY=damage.int(0,Math.floor((rows-1)/2));
+  const damaged=wallTestEnabled && floor.index===0;
+  if(damaged){
+    window.updateMatrixWorld();
+    const direction=new THREE.Vector3(Math.cos(angle),0,Math.sin(angle));
+    const ray=new THREE.Raycaster(),hits=[];
+    for(const side of [-1,1])for(let row=0;row<rows;row++){
+      const y=(row+.5)/rows*height-height/2;
+      const origin=new THREE.Vector3(side*(width/2+.10),y,-2).applyMatrix4(window.matrixWorld);
+      ray.set(origin,direction);ray.far=4;
+      if(ray.intersectObjects(cavities,false).length)hits.push({side,row});
+    }
+    if(hits.length){const hit=damage.pick(hits);flip=hit.side<0;impactY=hit.row;}
+    // Interrupt the outer jamb at the same pane that meets the torn shelf.
+    const side=flip?-1:1,gapWidth=.22,cell=height/rows;
+    const low=impactY*cell+.08*cell,high=(impactY+.88)*cell;
+    box(width-gapWidth,height,.2,edgeMat,-side*gapWidth/2,0,0,window);
+    const x=side*(width-gapWidth)/2;
+    box(gapWidth,low,.2,edgeMat,x,(low-height)/2,0,window);
+    box(gapWidth,height-high,.2,edgeMat,x,high/2,0,window);
+  }else box(width,height,.2,edgeMat,0,0,0,window);
+  const impactX=flip?0:columns-1;
   const fracturePattern=damage.int(0,3);
   for(let x=0;x<columns;x++)for(let j=0;j<rows;j++){
     let glass=glassMats[(columns>1?0:4)+(floor.index+x+j)%4];
