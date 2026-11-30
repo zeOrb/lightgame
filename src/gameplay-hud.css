@@ -42,7 +42,7 @@ body.playing #hud .shadow-band{background:linear-gradient(#99968b,#656871 32%,#3
   z-index:4;
 }
 .light-track-tail > svg{display:block;width:100%;height:100%;overflow:visible}
-.hud-tail-leaves,.hud-counter-leaves{fill:url(#hud-leaf-enamel)}
+.hud-tail-leaves{fill:url(#hud-leaf-enamel)}
 
 #hud{
   --leaf-a:#ae8049;--leaf-b:#ddba76;--leaf-c:#fff3c8;--leaf-d:#d1a361;

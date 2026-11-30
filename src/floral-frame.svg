@@ -31,35 +31,21 @@
    <feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
   <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff8df"/><stop offset=".42" stop-color="#c9bea0"/><stop offset="1" stop-color="#766b53"/></linearGradient>
-  <g id="vine" stroke-linecap="square" stroke-linejoin="bevel">
-   <path d="M34 34C20 29 18 15 25 9C13 10 7 21 13 31C17 38 27 36 26 29C25 24 19 25 20 29M34 36C32 20 48 16 56 21C45 24 42 30 42 35M45 34C55 13 70 20 79 8C81 21 69 27 61 27M72 34C80 18 96 29 105 15C108 29 96 33 88 34M105 34C118 22 130 33 139 22M140 34C151 24 162 32 171 24M175 34C188 27 197 33 208 27"/>
-   <path d="M34 53C17 51 9 63 14 77C18 67 27 68 27 62C27 57 20 57 19 62M42 53C47 66 58 67 64 61C54 62 55 55 51 54M68 53C74 67 88 60 94 71C98 59 87 56 80 54M102 53C112 64 124 55 134 64M144 53C154 60 164 55 174 61"/>
-   <path class="hud-upper-leaf" d="M35 34C29 24 31 16 38 12C37 22 45 25 39 33Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
-   <path class="hud-upper-leaf" d="M51 30C48 22 53 17 61 16C58 24 61 27 51 30Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
-   <path class="hud-upper-leaf" d="M88 29C85 20 91 16 97 17C94 24 98 27 88 29Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
-   <path class="hud-upper-leaf" d="M117 31C115 23 121 20 127 21C124 28 125 30 117 31Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
-   <path d="M39 55C29 59 29 68 35 74C36 65 43 64 39 55Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
-   <path d="M72 55C68 61 73 67 80 67C76 61 80 57 72 55Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
-   <path class="hud-upper-leaf" d="M42 35C32 22 47 16 56 21C48 24 46 30 42 35Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
-   <path class="hud-upper-leaf" d="M55 26C61 17 72 19 79 8C82 21 70 29 55 26Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
-   <path class="hud-upper-leaf" d="M76 33C82 22 97 27 105 15C108 28 96 35 76 33Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
-   <path class="hud-upper-leaf" d="M110 32C119 24 130 32 139 22C137 32 122 36 110 32Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
-   <path class="hud-upper-leaf" d="M145 32C153 26 162 31 171 24C169 32 157 35 145 32Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
-   <path class="hud-upper-leaf" d="M177 33C189 28 199 33 208 27C203 35 189 35 177 33Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
-   <path d="M43 53C50 55 52 62 64 61C58 68 47 63 43 53Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
-   <path d="M70 54C77 60 87 58 94 71C83 71 74 64 70 54Z" fill="url(#hud-leaf-enamel)" stroke-width="1.1"/>
-   <path d="M7 40L14 34L21 40L14 47Z" fill="#948568"/>
-   <path d="M31 39H213M31 49H213" stroke-width="1" opacity=".65"/>
-  </g>
-  <g id="right-vine" stroke-linecap="square" stroke-linejoin="bevel">
-   <path d="M432 32C466 32 488 25 514 27C545 30 566 24 590 27C611 30 627 34 639 37M468 34C494 31 516 37 541 28M538 33C559 29 583 34 603 30M589 33C613 32 629 35 639 37"/>
-   <path d="M492 52C523 54 552 56 578 55C600 54 622 45 639 37M527 53C548 59 574 59 588 55M569 52C588 51 609 46 625 41"/>
-   <path d="M487 29C477 27 474 20 468 18C482 17 491 21 487 29ZM520 27C510 23 509 16 504 12C518 13 524 19 520 27ZM553 24C546 17 548 11 545 7C557 12 560 17 553 24ZM582 21C576 15 581 9 580 5C590 12 589 17 582 21ZM611 21C608 13 615 9 617 4C621 14 618 19 611 21ZM546 55C552 51 558 52 564 56C555 58 550 59 546 55ZM578 54C586 48 594 48 600 49C592 55 585 57 578 54Z" fill="currentColor" stroke-width=".8"/>
-   <path d="M432 39H609M461 49H604" stroke-width="1" opacity=".65"/>
-  </g>
-  <g id="flower">
-   <path d="M30 44C17 33 19 24 26 26C31 28 30 35 30 36C30 26 35 23 39 27C43 32 36 39 30 44C41 40 46 44 42 49C39 53 33 48 30 44C32 54 27 59 23 54C19 49 24 46 30 44Z" fill="#a99a79" stroke="#f0e5c4" stroke-width="1"/>
-   <path d="M30 39L34 44L30 49L26 44Z" fill="#d0c69a" stroke="#4a4231"/>
+  <g id="vine" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M68 8C41 12 22 30 17 57C11 86 24 102 43 111Q49 115 49 123M30 44Q22 44 17 56M19 67Q25 53 30 52M21 89Q23 102 43 111" stroke-width="2.4"/>
+   <path d="M17 60C18 37 30 23 46 18M21 78C21 97 30 104 43 111" stroke-width=".9"/>
+   <g fill="url(#hud-leaf-enamel)" stroke-width="1.4">
+    <path class="hud-upper-leaf" d="M33 29C38 17 53 14 66 12C78 10 85 8 92 2C87 14 76 19 64 19C50 19 40 22 33 29Z"/>
+    <path class="hud-upper-leaf" d="M24 42C23 34 17 29 22 19C13 28 15 38 24 42Z"/>
+    <path class="hud-upper-leaf" d="M28 37C33 28 42 30 48 24C45 33 36 35 28 37Z"/>
+    <path d="M17 65C6 62 4 52 10 42C8 53 16 54 17 65Z"/>
+    <path d="M17 76C19 64 30 63 36 53C36 64 28 69 17 76Z"/>
+    <path d="M23 93C17 84 10 89 6 78C4 89 13 94 23 93Z"/>
+    <path d="M30 104C24 96 29 90 24 83C35 89 30 97 30 104Z"/>
+    <path d="M37 108C47 105 56 112 50 123C50 114 42 116 37 108Z"/>
+   </g>
+   <path d="M37 25C52 14 75 18 87 7M54 17Q66 13 74 13M18 74Q27 66 32 60M21 91Q13 89 9 84M39 109Q47 111 50 117"
+    stroke="#f6e4b2" opacity=".56" stroke-width=".8"/>
   </g>
  </defs>
  <path d="M30 35H610V53H30Z" stroke="#080e12" stroke-width="8"/>
@@ -67,6 +53,6 @@
  <path d="M32 37H608M32 51H608" stroke="#62583f"/>
  <g color="#d5c9a8" stroke="#080f13" stroke-width="4"><use href="#vine"/></g>
  <g color="#d5c9a8" stroke="url(#metal)" stroke-width="1.7"><use href="#vine"/></g>
- <use href="#flower"/>
+ <path d="M30 30Q34 39 43 44Q34 48 30 58Q27 48 18 44Q27 40 30 30Z" fill="#b89053" stroke="#141516" stroke-width="3"/><path d="M30 34L39 44L30 54L21 44Z" fill="#7d6342" stroke="#f5dfac" stroke-width="1.8"/><path d="M30 39L34 44L30 49L26 44Z" fill="#fff1c7"/>
  <g class="light-frame-glints"/>
 </svg>

@@ -407,7 +407,7 @@ lightTrack.querySelector('.light-track-tail').innerHTML=lightTail;
 const shardCounter=new ShardCounter($('shards'));
 const glintTemplate=hud.querySelector('#hud-leaf-glint');
 const frameGlints=lightTrack.querySelector('.light-frame-glints');
-const glintLeaves=hud.querySelectorAll('path[fill="url(#hud-leaf-enamel)"], .hud-tail-leaves > path, .hud-counter-leaves > path');
+const glintLeaves=hud.querySelectorAll('#vine g[fill="url(#hud-leaf-enamel)"] > path, .hud-tail-leaves > path');
 glintLeaves.forEach((leaf,index)=>{
   const gradient=document.createElementNS(glintTemplate.namespaceURI,'linearGradient');
   gradient.id=`hud-leaf-glint-${index}`;
@@ -431,7 +431,7 @@ glintLeaves.forEach((leaf,index)=>{
   prism.classList.add('hud-leaf-prism');
   prism.setAttribute('fill','url(#hud-leaf-prism)');
   leaf.after(prism);
-  if(leaf.classList.contains('hud-upper-leaf'))frameGlints.append(glint);
+  if(leaf.closest('.light-frame-art'))frameGlints.append(glint);
   else prism.after(glint);
 });
 const combo=new Combo(undefined,{enabled:RUN_UPGRADES.comboEnabled}),comboHUD=new ComboHUD(document.body);

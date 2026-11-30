@@ -3,15 +3,6 @@
 #shards .shard-counter-total{display:inline-block;min-width:24px;text-align:center;transform-origin:center;color:color-mix(in srgb,var(--counter-color,#fff0be),white 25%);text-shadow:2px 2px #100e0d,0 0 calc(var(--pickup-pulse,0)*9px) var(--counter-color,#fff0be)}
 #shards .shard-counter-icon,#shards .shard-counter-total{transform:scale(calc(1 + var(--pickup-pulse,0)*.13));transform-origin:center}
 #shards .shard-counter-icon,#shards .shard-counter-total{position:relative;z-index:2}
-#shards .shard-counter-branch{
-  position:absolute;
-  left:-14px;
-  top:-15px;
-  width:calc(100% + 40px);
-  height:50px;
-  pointer-events:none;
-  z-index:1;
-}
 #shards .shard-counter-gains{position:absolute;inset:0 0 0 auto;width:58px;pointer-events:none}
 #shards .shard-counter-gain{position:absolute;right:0;top:5px;min-width:34px;color:var(--gain-color,#fff7d7);font:11px/1.4 TowerPixel,monospace;text-align:center;text-shadow:1px 2px #16100b,0 0 6px var(--gain-color,#ffe29b);opacity:0;will-change:transform,opacity}
 @media(max-width:760px){#hud #shards{font-size:10px;gap:5px}#shards .shard-counter-icon{width:18px;height:22px}#shards .shard-counter-gain{font-size:9px}}

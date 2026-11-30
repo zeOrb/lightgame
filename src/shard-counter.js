@@ -1,13 +1,12 @@
 import {tr,onLanguageChange} from './i18n.js';
 import './shard-counter.css';
 import {Color} from 'three';
-import counterBranch from './shard-counter-flourish.svg?raw';
 
 export class ShardCounter {
   constructor(element,value=0){
     this.element=element;
     onLanguageChange(()=>element.setAttribute('aria-label',tr("Progression points: {points}",{points:this.value})));
-    element.innerHTML=`${counterBranch}
+    element.innerHTML=`
       <svg class="shard-counter-icon" viewBox="0 0 26 30" aria-hidden="true">
         <path d="M7 2h12l6 9-12 17L1 11Z" fill="#171512" stroke="#171512" stroke-width="2"/>
         <path class="gem-body" d="M7 3h12l5 8-11 16L2 11Z"/>
