@@ -2,13 +2,26 @@ import {FLOORS} from './floor-config.js';
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {applyTowerDepth} from './tower-depth.js';
-import {createVisualRandom} from './random-manager.js';
+import {randomManager,createVisualRandom} from './random-manager.js';
 import {FLOOR_COUNT,TOWER_TOP} from './game.js';
 import {lanternSurfaces,lanternGlow,registerLanternGlow} from './lantern-surfaces.js';
 import {libraryWindowOpenings,clipLibraryWindows} from './library-window-openings.js';
-import {WALL_BAY_ORIGIN,WALL_BAY_STEP} from './wall-layout.js';
+import {SPIRAL_STEP_ANGLE,WALL_BAY_ORIGIN,WALL_BAY_STEP} from './wall-layout.js';
+import {bayStream,wallTestEnabled} from './wall-bay-preview.js';
 
 const palette=['#615044','#525752','#56505b','#634e4c','#665944','#4c535d','#5c5044','#50564b'];
+// Left and right edges, sampled from sill to lintel in cabinet coordinates.
+const breachProfiles=[
+  [[-2.1,.6],[-2.2,1.2],[-1.3,1.7],[-.6,2.2],[.4,1.9]], // diagonal split
+  [[-.45,.65],[-.8,1],[-1.7,1.8],[-2.2,2.2],[-1.9,2]], // collapsed crown
+  [[-1.9,2.2],[-2.2,2],[-2,1.4],[-1.6,.2],[-1.2,-.2]], // hollow at the foot
+  [[-1.6,.1],[-2.2,1.8],[-.7,.65],[-1.1,2.2],[.2,1.8]], // pinched double cavity
+  [[-1.9,1.7],[-1.9,1.8],[-1.8,.2],[-1.7,.15],[-1.5,.7]], // stepped side collapse
+];
+function breachEdge(profile,t,side){
+  const u=t*(profile.length-1),i=Math.min(Math.floor(u),profile.length-2);
+  return THREE.MathUtils.lerp(profile[i][side],profile[i+1][side],u-i);
+}
 export function libraryLayout(){
   const random=createVisualRandom('library-layout'),cases=[],books=[];
   for(const floor of FLOORS)for(let bay=0;bay<8;bay++){
@@ -77,7 +90,7 @@ export function spineAtlas(){
   const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;sharedSpineAtlas=texture;return texture;
 }
 export function createAncientLibrary(scene,{minY=-Infinity,maxY=Infinity}={}){
-  const libraryKey=TOWER_TOP+':'+FLOORS.map(f=>f.count).join(',');
+  const libraryKey=(wallTestEnabled?randomManager.seed:'')+':'+TOWER_TOP+':'+FLOORS.map(f=>f.count).join(',');
   if(libraryKey!==cachedLibraryKey){cachedLibraries.clear();cachedLibraryKey=libraryKey;}
   const partitionKey=minY+':'+maxY,cached=cachedLibraries.get(partitionKey);
   if(cached){
@@ -89,6 +102,90 @@ export function createAncientLibrary(scene,{minY=-Infinity,maxY=Infinity}={}){
   }
   const key=FLOORS.map(f=>f.count).join(',');if(key!==sharedLayoutKey){sharedLayout=libraryLayout();sharedLayoutKey=key;}
   const source=sharedLayout,layout=partitionLibraryLayout(source,minY,maxY),group=new THREE.Group();group.name='Ancient library';scene.add(group);
+  if(wallTestEnabled && layout.cases.some(c=>c.level===0)){
+    const floor=FLOORS[0],previewCases=[];
+    const spacing=randomManager.create('library-breach-spans');
+    let nextWide=floor.start+spacing.int(2,4);
+    for(let step=floor.start;step<=floor.end;){
+      const span=step===nextWide && step<floor.end ? 2 : 1;
+      if(span===2)nextWide=step+spacing.int(6,8);
+      const middle=step+(span-1)/2,halfAngle=span*SPIRAL_STEP_ANGLE/2;
+      const previousLift=previewCases.at(-1)?.lift??0;
+      const lift=spacing.pick([-2.8,-1.3,.4,2.2,3.6].filter(y=>Math.abs(y-previousLift)>=2));
+      const rows=spacing.pick([5,6,8,10].filter(n=>n!==previewCases.at(-1)?.rows));
+      previewCases.push({angle:WALL_BAY_ORIGIN+middle*SPIRAL_STEP_ANGLE,base:TOWER_TOP-middle*.5-.35+lift,
+        lift,rows,level:-3,span,halfAngle,radius:18.35*Math.cos(halfAngle),width:2*18.35*Math.sin(halfAngle)});
+      step+=span;
+    }
+    // Only replace overlapping scenery in the starting floor's own partition.
+    const hidden=new Set(layout.cases.filter(c=>previewCases.some(p=>{
+      const delta=c.angle-p.angle;
+      return Math.abs(Math.atan2(Math.sin(delta),Math.cos(delta))) < p.halfAngle+Math.atan((c.width??5.1)/36.7)
+        && c.base<p.base+p.rows*1.18+.8 && c.base+c.rows*1.18+.8>p.base;
+    })));
+    layout.books=layout.books.filter(book=>!hidden.has(source.cases[book.caseId]));
+    layout.cases=layout.cases.filter(c=>!hidden.has(c)).concat(previewCases);
+    const ordered=[...previewCases].sort((a,b)=>a.angle-b.angle);
+    const wideCases=ordered.filter(c=>c.span===2);
+    const majorCollapse=wideCases.length?randomManager.create('library-major-collapse').pick(wideCases):null;
+    const shapes=new Map(),rngShapes=randomManager.create('library-breach-shapes');
+    let previous,first,bag=[];
+    for(const c of ordered){
+      if(!bag.length)bag=rngShapes.shuffle(breachProfiles);
+      let i=bag.findIndex(p=>p!==previous && (c!==ordered.at(-1)||p!==first));
+      previous=bag.splice(Math.max(0,i),1)[0];first??=previous;shapes.set(c,previous);
+    }
+
+    layout.cases=layout.cases.map(c=>{
+      if(!shapes.has(c))return c;
+      const width=c.width,edgeShelves=[],rng=bayStream(c);
+      const broken=rng.int(0,1),sign=broken===0?-1:1;
+      const breakStart=rng.float()*.43,breakEnd=breakStart+.35+rng.float()*.15;
+      const phase=.32+rng.float()*.24;
+      const shoulder=1.35+rng.float()*.6;
+      const profile=shapes.get(c).map((pair,index,points)=>{
+        const edges=[...pair],t=index/(points.length-1);
+        // One bank has sheared away. Its long edge runs past the opposite bank's shelves.
+        edges[broken]=sign*(shoulder+.32*t+.31*Math.sin(t*3.8+phase));
+        return edges;
+      });
+      for(const side of [-1,1])for(let row=rng.int(0,2);row<c.rows;row+=rng.int(1,c.span===2?3:2)){
+        const offset=side===sign?phase:0,t=(row+offset)/c.rows;
+        if(side===sign && t>breakStart && t<breakEnd)continue;
+        const edge=breachEdge(profile,t,side>0?1:0);
+        const length=THREE.MathUtils.clamp(width/2-side*edge*width/5.1+(rng.float()-.5)*.38,.16,width*.64);
+        edgeShelves.push({row:row+offset,side,length});
+        let inset=.08;
+        const occupied=length*rng.pick(c.span===2?[.15,.45,.75,1]:[.45,.7,.9,1]);
+        while(inset+.18<occupied){
+          const w=.12+rng.float()*.09,h=.48+rng.float()*.40;
+          layout.books.push({angle:c.angle,x:side*(width/2-inset-w/2),y:c.base+.18+(row+offset)*1.18+h/2,
+            z:c.radius-18.35-.18,w,h,d:.46+rng.float()*.15,tilt:side*(inset+w+.23>=occupied?.19+rng.float()*.32:(rng.float()-.5)*.09),tile:rng.int(0,31)});
+          inset+=w+.024;
+        }
+      }
+      const kind=breachProfiles.indexOf(shapes.get(c)),top=c.rows*1.18;
+      // Bands are in world units: a low shelf fracture stays low even on a tall case.
+      const seam=.9+rng.float()*1.6,bridge=Math.floor(c.rows*.46);
+      const bands=c===majorCollapse?[[.18,top-.30,1.08,0]]:[
+        [[seam,seam+1.45,1,.72]],                         // long diagonal slit
+        [[.25,top*.70,.50,-.65]],                         // narrow side shaft
+        [[.45,top*.46,.93,.08]],                          // squat collapse at the sill
+        [[.25,bridge*1.18-.12,.76,-.38],[bridge*1.18+1,top-.2,.63,.64]],
+        [[top*.42,top-.15,.88,-.25]],                     // missing upper corner
+      ][kind];
+      if(kind===3 && c!==majorCollapse){
+        const side=-sign;
+        edgeShelves.push({row:bridge,side,length:width});
+        for(let x=-width*.32;x<width*.20;x+=.22){
+          const h=.55+rng.float()*.32;
+          layout.books.push({angle:c.angle,x,y:c.base+.18+bridge*1.18+h/2,z:c.radius-18.55,
+            w:.19,h,d:.55,tilt:(rng.float()-.5)*.09,tile:rng.int(0,31)});
+        }
+      }
+      return {...c,width,edgeShelves,profile,bands};
+    });
+  }
   const openings=libraryWindowOpenings().filter(o=>o.y+o.height/2>=minY&&o.y-o.height/2<=maxY);
   const material=color=>clipLibraryWindows(applyTowerDepth(new THREE.MeshStandardMaterial({color,roughness:.85})),openings);
   const oak=material('#493a30'),recess=material('#231f1d'),brass=material('#8d7854');brass.metalness=.45;
@@ -129,13 +226,55 @@ export function createAncientLibrary(scene,{minY=-Infinity,maxY=Infinity}={}){
   for(const cabinet of layout.cases){
     orient(cabinet.angle,cabinet.base,(cabinet.width??5.1)/5.1);
     const top=cabinet.rows*1.18;
-    piece(backs,0,(top+.4)/2,.32,5.05,top+.4,.13);
-    for(const x of [-2.55,0,2.55]){
+    if(cabinet.edgeShelves){
+      parent.translateZ(cabinet.radius-18.35);parent.updateMatrix();
+      // The book texture shows through outside the fractured silhouette.
+      const rng=bayStream(cabinet);
+      const tears=cabinet.bands.map(([bottom,upper,width,shift])=>{
+      const tear=new THREE.Shape(),edges=[[],[]],height=upper-bottom;
+      const foot=[rng.float()*.89,rng.float()*.89],crown=[rng.float()*.94,rng.float()*.94];
+      for(let row=0;row<=cabinet.rows;row++){
+        const t=row/cabinet.rows;
+        for(let i=0;i<2;i++){
+          const sign=i?1:-1;
+          // Break the two horizontal lips at different heights as well.
+          const endOffset=row===0?foot[i]:row===cabinet.rows?-crown[i]:0;
+          const y=bottom+(t+endOffset/top)*height;
+          const edge=breachEdge(cabinet.profile,t,i)*width+shift;
+          edges[i].push([edge+sign*rng.float()*.19,y]);
+          if(row<cabinet.rows)edges[i].push([edge-sign*rng.float()*.24,y+(.10+rng.float()*.15)*height/top]);
+        }
+      }
+      const contour=edges[0].concat(edges[1].reverse());
+      tear.moveTo(...contour[0]);for(const point of contour.slice(1))tear.lineTo(...point);
+      tear.closePath();
+      return tear;
+      });
+      const breach=new THREE.ShapeGeometry(tears);
+      // Face the staircase while keeping the asymmetric contour aligned with its shelves.
+      breach.translate(0,0,.34).applyMatrix4(parent.matrix);
+      if(breach.index){const idx=breach.index.array;for(let i=0;i<idx.length;i+=3)[idx[i+1],idx[i+2]]=[idx[i+2],idx[i+1]];}
+      breach.computeVertexNormals();
+      group.add(new THREE.Mesh(breach,recess));
+      const scale=cabinet.width/5.1;
+      for(const {row,side,length} of cabinet.edgeShelves){
+        const w=length/scale,x=side*(2.55-w/2),y=.11+row*1.18;
+        piece(frames,x,y,-.12,w,.13,.92);
+        // Three uneven board ends across the shelf depth form the splintered lip.
+        for(let j=0;j<3;j++){
+          const stub=(.07+rng.float()*.29)/scale;
+          piece(frames,x-side*(w+stub)/2,y-.018*j,-.42+j*.28,stub,.085,.22);
+        }
+      }
+      continue;
+    }else piece(backs,0,(top+.4)/2,.32,5.05,top+.4,.13);
+    for(const x of cabinet.edgeShelves?[]:[-2.55,0,2.55]){
       piece(frames,x,(top+.55)/2,-.08,x? .2:.13,top+.55,.98);
       piece(fittings,x,(top+.4)/2,-.59,.028,top+.25,.035);
       piece(frames,x,.17,-.12,.3,.25,1.08);piece(frames,x,top+.35,-.12,.32,.3,1.08);
     }
     for(let row=0;row<=cabinet.rows;row++){
+      if(cabinet.edgeShelves&&row>0&&row<cabinet.rows)continue;
       piece(frames,0,.11+row*1.18,-.14,5.25,.13,1.05);
       piece(fittings,0,.16+row*1.18,-.68,5.12,.025,.035);
     }

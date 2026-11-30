@@ -86,7 +86,8 @@ import { PickupEffects } from './pickup-effects.js';
 import { ShadowEffects } from './shadow-effects.js';
 import { animateShadowBeast, resetShadowBeast, animateBeastDeath } from './shadow-beast.js';
 import { createWindowLight, SUN_RAY_DIRECTION } from './window-light.js';
-import { createGlassTextures } from './stained-glass.js';
+import { createGlassTextures, fracturedGlass } from './stained-glass.js';
+import {wallTestEnabled} from './wall-bay-preview.js';
 import { softShadowMaterial, contactShadowMaterial, GroundShadowSmoke } from './ground-shadows.js';
 import { TowerMist } from './tower-mist.js';
 import { applyTowerDepth } from './tower-depth.js';
@@ -200,13 +201,29 @@ glassMats=[...glassTextures.mosaics,...glassTextures.wideMosaics].map((texture,i
 roseMat=new THREE.MeshBasicMaterial({map:glassTextures.rose,transparent:true,side:THREE.DoubleSide,depthWrite:false});
 for(const glass of glassMats)glass.userData.glowPalette=glassGlowPalette;
 windowPanes=[];
+const chippedMaterials=new Map();
 for(const floor of FLOORS)for(const {item,section} of windowSteps(floor)){
   const p=route(section),angle=wallBayCenter(item.angleDegrees===undefined?p.theta:item.angleDegrees*Math.PI/180);
   const window=new THREE.Group();window.position.set(Math.cos(angle)*18.1,p.y+(item.heightAboveShelf??floor.windows.heightAboveShelf??4),Math.sin(angle)*18.1);window.rotation.y=-angle+Math.PI/2;scene.add(window);
   window.userData.floorIndex=floor.index;window.userData.targetSection=section;
   const width=item.width??floor.windows.width??2.3,height=item.height??floor.windows.height??5.8,columns=item.columns??floor.windows.columns??1,rows=item.rows??floor.windows.rows??4;
   box(width,height,.2,edgeMat,0,0,0,window);
-  for(let x=0;x<columns;x++)for(let j=0;j<rows;j++)windowPanes.push(box((width-.3)/columns-.1,height/rows-.13,.24,glassMats[(columns>1?0:4)+(floor.index+x+j)%4],(x-(columns-1)/2)*(width-.3)/columns,(j-(rows-1)/2)*height/rows,-.1,window));
+  const damage=randomManager.create('window-fractures',floor.index,section);
+  const flip=damage.int(0,1)===1,impactX=flip?0:columns-1,impactY=damage.int(0,Math.floor((rows-1)/2));
+  const fracturePattern=damage.int(0,3);
+  for(let x=0;x<columns;x++)for(let j=0;j<rows;j++){
+    let glass=glassMats[(columns>1?0:4)+(floor.index+x+j)%4];
+    if(wallTestEnabled && floor.index===0 && x===impactX && (j===impactY || j===impactY+1)){
+      const texture=fracturedGlass(glass.map,flip,fracturePattern,j>impactY);
+      if(!chippedMaterials.has(texture)){
+        const chipped=glass.clone();chipped.userData={...glass.userData};
+        chipped.map=chipped.emissiveMap=texture;
+        chippedMaterials.set(texture,chipped);glassMats.push(chipped);
+      }
+      glass=chippedMaterials.get(texture);
+    }
+    windowPanes.push(box((width-.3)/columns-.1,height/rows-.13,.24,glass,(x-(columns-1)/2)*(width-.3)/columns,(j-(rows-1)/2)*height/rows,-.1,window));
+  }
   if(columns>1){mesh(new THREE.TorusGeometry(width*.49,.13,6,24,Math.PI),edgeMat,0,height*.5,0,window);mesh(new THREE.CircleGeometry(width*.44,48),roseMat,0,height*.5+.6,-.18,window);}
 }
 catcher=new THREE.Group();catcher.position.set(12,TOWER_TOP+7,0);scene.add(catcher);
