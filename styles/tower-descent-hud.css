@@ -1,10 +1,11 @@
 #tower-descent{
-  --descent-height:clamp(126px,43vh,340px);
+  --descent-height:clamp(50.4px,17.2vh,136px);
   --descent-progress:0%;
+  --descent-start-gap:14px;
   display:none;
   /* The first diamond joins the lower left bend of the light bar. */
   position:absolute;
-  top:44px;
+  top:calc(44px + var(--descent-start-gap));
   left:-14px;
   width:8px;
   height:var(--descent-height);
@@ -18,47 +19,79 @@ body.playing #hud #tower-descent{display:block}
   position:absolute;
   inset:0;
 }
-.tower-descent__rail{background:#12151a}
+.tower-descent__rail{isolation:isolate}
+.tower-descent__rail::after{
+  content:'';
+  position:absolute;
+  inset:0 2px;
+  border-inline:1px solid #6c5739;
+  background:linear-gradient(90deg,#18150f,#5d4a31 45%,#282016);
+  box-shadow:-1px -1px 1px #1411138c;
+}
 .tower-descent__marks::after{
   content:'';
   position:absolute;
   top:calc(100% - 4px);
   left:50%;
-  width:30px;
-  height:54px;
+  width:19px;
+  height:28px;
   translate:-50% 0;
   background:url('../assets/descent/tower-descent-tail.svg') center/100% 100% no-repeat;
+  mask-image:linear-gradient(#000 0 48%,#000b 69%,transparent 100%);
+  filter:drop-shadow(-1px -1px 1px #14111373);
 }
 .tower-descent__rail::before{
   content:'';
   position:absolute;
-  inset:0 0 auto;
+  inset:0 2px auto;
   height:var(--descent-progress);
   background:linear-gradient(90deg,#fff2b6 0 17%,#f4ce63 17% 70%,#aa772d 70%);
   box-shadow:0 0 7px #edba5160;
   transition:height .65s ease-in-out;
-}
-.tower-descent__rail::after{
-  content:'';
-  position:absolute;
-  top:50%;
-  left:50%;
-  width:var(--descent-height);
-  height:34px;
-  transform:translate(-50%,-50%) rotate(90deg);
-  background:url('../assets/descent/tower-descent-frame.svg') center/100% 100% no-repeat;
+  z-index:1;
 }
 .tower-descent__tick{
   position:absolute;
-  left:50%;
-  width:12px;
-  height:2px;
+  left:calc(50% + var(--step-offset,0px));
+  width:var(--step-width,10px);
+  height:4px;
   translate:-50% -50%;
-  background:#b0a382;
-  box-shadow:0 1px #160f0e;
 }
-.tower-descent__tick.is-current-floor{background:#fff3bd;box-shadow:0 0 6px #f5ba5c}
+
+/* The tread tips alternate around the center post as the spiral turns. */
+.tower-descent__tick:not(.tower-descent__stage){
+  rotate:var(--step-angle,0deg);
+  border-radius:1px 4px 2px 1px;
+  background:linear-gradient(#d3b881 0 27%,#756044 27% 58%,#33271c 58%);
+  box-shadow:-1px -1px 1px #100d0b8c;
+}
+.tower-descent__tick:nth-child(4n+2){--step-offset:3.5px;--step-width:12px;--step-angle:13deg}
+.tower-descent__tick:nth-child(4n+3){--step-offset:2px;--step-width:10px;--step-angle:-7deg}
+.tower-descent__tick:nth-child(4n+4){--step-offset:-3px;--step-width:12px;--step-angle:-13deg}
+.tower-descent__tick:nth-child(4n+5){--step-offset:-1.5px;--step-width:9px;--step-angle:7deg}
+.tower-descent__tick::before,.tower-descent__tick::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  opacity:0;
+  transition:opacity .45s ease-out;
+}
+.tower-descent__tick::before{
+  background:linear-gradient(#ffe7a3 0 32%,#bd8c40 32% 66%,#69481f 66%);
+  box-shadow:0 0 3px #edba5170;
+}
+/* Keep the gold fill in place when a tread switches from current to completed. */
+.tower-descent__tick:is(.is-current-floor,.is-completed-floor)::before{opacity:1}
+.tower-descent__tick::after{
+  background:linear-gradient(#fff4bf 0 35%,#e7b754 35% 66%,#7e4e1f 66%);
+  box-shadow:0 0 5px #f5ba5cbb;
+}
+.tower-descent__tick.is-current-floor::after{opacity:1}
 .tower-descent__stage{
+  position:absolute;
+  top:calc(-1 * var(--descent-start-gap));
+  left:50%;
   width:20px;
   height:20px;
   background:none;
@@ -82,8 +115,6 @@ body.playing #hud #tower-descent{display:block}
   z-index:1;
 }
 .tower-descent__stage-number{position:relative;z-index:3}
-.tower-descent__stage.is-current-stage{color:#fff2d0}
-.tower-descent__stage.is-current-floor{background:none;box-shadow:none}
 .tower-descent__marker{
   position:absolute;
   top:0;
@@ -117,7 +148,9 @@ body.playing #hud #tower-descent{display:block}
   background:linear-gradient(#cabc98,#766a4a);
 }
 .tower-descent__current-floor{color:#f1e5c5;font-size:1.05em}
-@media(prefers-reduced-motion:reduce){.tower-descent__rail::before{transition:none}}
+@media(prefers-reduced-motion:reduce){
+  .tower-descent__rail::before,.tower-descent__tick::before,.tower-descent__tick::after{transition:none}
+}
 .tower-descent__current-stage{color:#c6b48b;font-size:.8em;letter-spacing:.7px}
 @media(max-width:760px){
   #tower-descent{font-size:13px}

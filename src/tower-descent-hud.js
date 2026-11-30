@@ -18,19 +18,19 @@ export class TowerDescentHUD {
     this.stageFloors=this.floors.filter(floor=>floor.stageIndex===stageIndex);
     this.marks.replaceChildren();
     this.floorMarks=new Map();
-    for(let index=0;index<=this.stageFloors.length;index++){
+    for(const [index,floor] of this.stageFloors.entries()){
       const mark=document.createElement('span');
       mark.className='tower-descent__tick';
       mark.style.top=index/this.stageFloors.length*100+'%';
-      if(index===0){
-        mark.classList.add('tower-descent__stage','is-current-stage');
-        this.numberMark=document.createElement('span');
-        this.numberMark.className='tower-descent__stage-number';
-        mark.append(this.numberMark);
-      }
       this.marks.append(mark);
-      if(index<this.stageFloors.length)this.floorMarks.set(this.stageFloors[index].index,mark);
+      this.floorMarks.set(floor.index,mark);
     }
+    const badge=document.createElement('span');
+    badge.className='tower-descent__stage';
+    this.numberMark=document.createElement('span');
+    this.numberMark.className='tower-descent__stage-number';
+    badge.append(this.numberMark);
+    this.marks.append(badge);
     this.setProgress();
   }
 
@@ -50,6 +50,9 @@ export class TowerDescentHUD {
   setProgress(){
     const completed=this.completed-this.stageFloors[0].index;
     const percent=Math.min(100,Math.max(0,completed/this.stageFloors.length*100));
+    for(const [floorIndex,mark] of this.floorMarks){
+      mark.classList.toggle('is-completed-floor',floorIndex<this.completed);
+    }
     this.element.style.setProperty('--descent-progress',percent+'%');
     this.element.setAttribute('aria-valuenow',Math.floor(percent));
   }
