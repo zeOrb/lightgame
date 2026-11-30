@@ -17,6 +17,9 @@
 #settings .settings-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px 0;border-bottom:1px solid #ffffff0c}
 #settings select{max-width:58%;padding:7px 12px;background:#181715;border:1px solid #bcb8b145;color:#e3e0d9;font:16px Georgia,serif}
 #settings input[type=range]{appearance:none;-webkit-appearance:none;width:52%;height:48px;margin:0;background:transparent;cursor:pointer}
+#settings .settings-scale{display:flex;align-items:center;gap:14px;width:min(320px,58%)}
+#settings .settings-scale input[type=range]{flex:1;width:auto}
+#settings .settings-scale output{flex:0 0 4.2ch;color:#e3e0d9;font-variant-numeric:tabular-nums;text-align:right}
 #settings input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,#c6bca4 var(--volume-progress,100%),#39362f var(--volume-progress,100%));border-radius:2px}
 #settings input[type=range]::-moz-range-track{height:3px;background:linear-gradient(to right,#c6bca4 var(--volume-progress,100%),#39362f var(--volume-progress,100%));border-radius:2px}
 #settings input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:23.8px;height:33.6px;margin-top:-11.5px;border:0;border-radius:0;background:transparent url('../assets/menu/suncatcher-icon.svg') center/contain no-repeat;filter:drop-shadow(0 0 4px #d5aa4840);transition:filter .28s ease-in-out}

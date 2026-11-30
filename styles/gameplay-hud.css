@@ -1,6 +1,6 @@
 /* Top-left gameplay HUD for light and current-run points. */
 body.playing :is(body>header,footer,#touch,#toast){display:none!important}
-body.playing #hud{inset:42px auto auto 36px;width:320px;transform:scale(var(--hud-scale,1));transform-origin:top left;display:flex;flex-direction:column;align-items:stretch;gap:6px}
+body.playing #hud{inset:auto;top:calc(var(--ui-edge) + var(--hud-overhang-top) * var(--hud-scale,1));left:calc(var(--ui-edge) + var(--hud-overhang-left) * var(--hud-scale,1));width:320px;transform:scale(var(--hud-scale,1));transform-origin:top left;display:flex;flex-direction:column;align-items:stretch;gap:6px}
 body.playing #hud{filter:none}
 body.playing #hud :is(.light-stat,.objective){filter:drop-shadow(3px 3px 0 #080c12)}
 body.playing #hud .objective{display:block;position:relative;inset:auto;width:100%;min-width:0;padding:0;margin:0}
@@ -8,4 +8,4 @@ body.playing #hud #shards{justify-content:flex-start;text-align:left;width:max-c
 body.playing #shards .shard-counter-total{text-align:left}
 body.playing #shards .shard-counter-gains{left:30px;right:auto}
 body.playing #shards .shard-counter-gain{left:0;right:auto;text-align:left}
-@media(max-width:760px){body.playing #hud{inset:36px auto auto 28px;width:320px}body.playing #shards .shard-counter-gains{left:23px}}
+@media(max-width:760px){body.playing #hud{width:320px}body.playing #shards .shard-counter-gains{left:23px}}

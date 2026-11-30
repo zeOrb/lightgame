@@ -113,7 +113,8 @@ export class SkillTree {
     const delta=treeKeyboardDelta(this.navKeys,dt);if(!delta.x&&!delta.y)return false;
     this.interruptCamera();
     if(this.hovered){this.hovered=null;this.renderDetail();}
-    this.panTail.record(delta.x,delta.y,dt);this.panView(delta.x,delta.y);return true;
+    const zoom=Number(getComputedStyle(this.element).zoom)||1;
+    this.panTail.record(delta.x/zoom,delta.y/zoom,dt);this.panView(delta.x/zoom,delta.y/zoom);return true;
   }
   positionDetail(){
     const id=this.selected??this.hovered,button=this.buttons.get(id);if(!button||!this.detail.classList.contains('is-visible'))return;
@@ -140,7 +141,7 @@ export class SkillTree {
       if(!drag||event.pointerId!==drag.id)return;
       if(!drag.moved&&Math.hypot(event.clientX-drag.startX,event.clientY-drag.startY)<5)return;
       if(!drag.moved){drag.moved=true;this.dragging=true;this.hovered=null;this.renderDetail();this.viewport.setPointerCapture(event.pointerId);this.viewport.classList.add('is-dragging');}
-      const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+      const zoom=Number(getComputedStyle(this.element).zoom)||1,dx=(event.clientX-drag.x)/zoom,dy=(event.clientY-drag.y)/zoom;
       this.panTail.record(dx,dy,(event.timeStamp-drag.time)/1000);drag.time=event.timeStamp;this.camera.pan(dx,dy);this.sky.drag(dx,dy);
       drag.x=event.clientX;drag.y=event.clientY;this.applyCamera();event.preventDefault();
     });
@@ -149,7 +150,7 @@ export class SkillTree {
     this.viewport.addEventListener('click',event=>{if(suppressClick){event.preventDefault();event.stopPropagation();suppressClick=false;}},true);
     this.viewport.addEventListener('click',event=>{if(event.button===0&&!event.target.closest('.skill-node')){this.element.querySelector('.skill-node:focus')?.blur();this.selected=null;this.hovered=null;this.render();}});
     this.map.addEventListener('transitionend',()=>this.positionDetail());
-    this.viewport.addEventListener('wheel',event=>{event.preventDefault();this.panTail.clear();this.interruptCamera();const rect=this.viewport.getBoundingClientRect(),delta=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?this.viewport.clientHeight:1);this.smoothZoom.queue(this.camera,event.clientX-rect.left,event.clientY-rect.top,Math.exp(-delta*.0015));},{passive:false});
+    this.viewport.addEventListener('wheel',event=>{event.preventDefault();this.panTail.clear();this.interruptCamera();const rect=this.viewport.getBoundingClientRect(),zoom=Number(getComputedStyle(this.element).zoom)||1,delta=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?this.viewport.clientHeight:1);this.smoothZoom.queue(this.camera,event.clientX/zoom-rect.left,event.clientY/zoom-rect.top,Math.exp(-delta*.0015));},{passive:false});
     this.observer=new ResizeObserver(()=>{const w=this.viewport.clientWidth,h=this.viewport.clientHeight;if(!w||!h)return;if(lastWidth&&lastHeight)this.camera.pan((w-lastWidth)/2,(h-lastHeight)/2);else this.camera.center(w,h);lastWidth=w;lastHeight=h;this.applyCamera();});this.observer.observe(this.viewport);
   }
   open(won,collected,victoryBonus=0){

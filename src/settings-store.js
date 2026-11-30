@@ -2,9 +2,16 @@ import {normalizePadBindings} from './gamepad-input.js';
 export const DEFAULT_BINDINGS={left:['KeyA','ArrowLeft'],right:['KeyD','ArrowRight'],forward:['KeyW','ArrowUp'],back:['KeyS','ArrowDown'],jump:['Space'],dash:['ShiftLeft','ShiftRight'],flare:['KeyE'],pause:['Escape']};
 export const ACTION_CODES={left:'KeyA',right:'KeyD',forward:'KeyW',back:'KeyS',jump:'Space',dash:'ShiftLeft',flare:'KeyE',pause:'Escape'};
 export const RESOLUTIONS=['auto','1280x720','1600x900','1920x1080','2560x1440','3840x2160'];
+export const UI_SCALE_MIN=.5,UI_SCALE_MAX=2,UI_SCALE_STEP=.05;
+export function normalizeUiScale(value){
+  const number=Number(value);
+  if(!Number.isFinite(number)||number<=0)return 1;
+  const percent=Math.min(UI_SCALE_MAX*100,Math.max(UI_SCALE_MIN*100,Math.round(Math.round(number*100)/5)*5));
+  return percent/100;
+}
 export function normalizeSettings(raw={}){
   if(!raw||typeof raw!=='object')raw={};
-  const result={vsync:raw.vsync!==false,language:raw.language==='en'?'en':'ru',mode:['windowed','borderless','fullscreen'].includes(raw.mode)?raw.mode:'windowed',resolution:RESOLUTIONS.includes(raw.resolution)?raw.resolution:'auto',volume:Number.isFinite(raw.volume)?Math.min(1,Math.max(0,raw.volume)):0,bindings:{}};
+  const result={vsync:raw.vsync!==false,language:raw.language==='en'?'en':'ru',mode:['windowed','borderless','fullscreen'].includes(raw.mode)?raw.mode:'windowed',resolution:RESOLUTIONS.includes(raw.resolution)?raw.resolution:'auto',uiScale:normalizeUiScale(raw.uiScale),volume:Number.isFinite(raw.volume)?Math.min(1,Math.max(0,raw.volume)):0,bindings:{}};
   const used=new Set();
   for(const [action,defaults] of Object.entries(DEFAULT_BINDINGS)){
     const list=Array.isArray(raw.bindings?.[action])?raw.bindings[action]:defaults;

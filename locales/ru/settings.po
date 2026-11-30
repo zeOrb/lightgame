@@ -188,6 +188,12 @@ msgid "Resolution"
 msgstr "Разрешение"
 
 #: src/settings.js
+#. Stable UI key: uiScale
+msgctxt "uiScale"
+msgid "UI Scale"
+msgstr "Масштаб интерфейса"
+
+#: src/settings.js
 #. Stable UI key: right
 msgctxt "right"
 msgid "Right"

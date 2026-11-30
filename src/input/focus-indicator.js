@@ -1,4 +1,5 @@
 import '../../styles/input/focus-indicator.css';
+import {visualRect} from '../ui-scale.js';
 // Presentation adapter only: selection and input routing remain immediate.
 export class FocusIndicator{
   constructor(){
@@ -17,7 +18,7 @@ export class FocusIndicator{
     if(!eligible){this.element.classList.remove('is-visible');this.visible=false;this.previousRect='';return;}
     this.target=target;target.classList.add('has-input-focus');
     if(selfRendered){this.element.classList.remove('is-visible');this.visible=false;this.previousRect='';return;}
-    const rect=target.getBoundingClientRect(),key=[rect.left,rect.top,rect.width,rect.height].join(':');
+    const rect=visualRect(target),key=[rect.left,rect.top,rect.width,rect.height].join(':');
     if(key===this.previousRect&&this.visible)return;
     this.previousRect=key;
     // Initial appearance fades in at the target instead of flying in from (0,0).

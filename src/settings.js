@@ -1,13 +1,16 @@
 import {PAD_DEFAULTS} from './gamepad-input.js';
 import {gamepadIcon} from './gamepad-icons.js';
-import {normalizeSettings,assignBinding,canonicalKey,DEFAULT_BINDINGS,RESOLUTIONS} from './settings-store.js';
+import {normalizeSettings,assignBinding,canonicalKey,DEFAULT_BINDINGS,RESOLUTIONS,UI_SCALE_MIN,UI_SCALE_MAX,UI_SCALE_STEP} from './settings-store.js';
 import {translate,setLanguage,localizeDOM,tr} from './i18n.js';
+import {applyUiScale,visualRect} from './ui-scale.js';
 import '../styles/settings.css';
+import '../styles/ui-scale.css';
 import '../styles/gold-controls.css';
 const STORAGE='sunny.settings.v1';
 let raw;try{raw=JSON.parse(localStorage.getItem(STORAGE)||'{}');}catch{}
 export const preferences=normalizeSettings(raw);
 setLanguage(preferences.language);
+applyUiScale(preferences.uiScale);
 export const mapGameKey=code=>canonicalKey(preferences,code);
 export const t=key=>translate(preferences.language,key);
 export function initializeSettings({onOpen,onClose,onChange}){
@@ -20,7 +23,7 @@ export function initializeSettings({onOpen,onClose,onChange}){
     bar.children[1].onclick=()=>window.sunnyDesktop.minimize();bar.children[2].onclick=()=>window.sunnyDesktop.close();document.body.append(bar);
     const updateBar=()=>{bar.hidden=preferences.mode!=='windowed'||!!document.fullscreenElement;};updateBar();addEventListener('resize',updateBar);
   }
-  const persist=()=>{try{localStorage.setItem(STORAGE,JSON.stringify(preferences));}catch{}onChange?.(preferences);};
+  const persist=()=>{try{localStorage.setItem(STORAGE,JSON.stringify(preferences));}catch{}applyUiScale(preferences.uiScale);onChange?.(preferences);};
   const button=(id,label,parent)=>{const b=document.createElement('button');b.id=id;b.textContent=t(label);b.type='button';parent.append(b);return b;};
   const introButton=document.getElementById('intro-settings')??button('intro-settings','settings',document.querySelector('#intro .menu-actions'));
   document.getElementById('start').after(introButton);
@@ -53,7 +56,7 @@ export function initializeSettings({onOpen,onClose,onChange}){
       for(const [v,label] of options)s.add(new Option(label,v));
       s.value=value;
       // A label may forward CSS :hover to its select even outside its bounds.
-      s.onpointerenter=e=>{const r=s.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<r.right&&e.clientY>=r.top&&e.clientY<r.bottom)s.dataset.pointerHover='';};
+      s.onpointerenter=e=>{const r=visualRect(s);if(e.clientX>=r.left&&e.clientX<r.left+r.width&&e.clientY>=r.top&&e.clientY<r.top+r.height)s.dataset.pointerHover='';};
       s.onpointerleave=()=>delete s.dataset.pointerHover;
       return s;
     };
@@ -68,6 +71,13 @@ export function initializeSettings({onOpen,onClose,onChange}){
       const resolution=select(RESOLUTIONS.map(v=>[v,v==='auto'?t('auto'):v.replace('x',' × ')]),preferences.resolution);
       row('mode',mode);row('resolution',resolution);if(!native)note(t('browser'));
       mode.onchange=()=>{displayMode=mode.value;};resolution.onchange=()=>{displayResolution=resolution.value;};
+      const uiScale=document.createElement('input');uiScale.type='range';uiScale.min=String(UI_SCALE_MIN*100);uiScale.max=String(UI_SCALE_MAX*100);uiScale.step=String(UI_SCALE_STEP*100);uiScale.value=String(Math.round(preferences.uiScale*100));
+      const paintScale=()=>uiScale.style.setProperty('--volume-progress',`${(uiScale.value-UI_SCALE_MIN*100)/((UI_SCALE_MAX-UI_SCALE_MIN)*100)*100}%`);
+      paintScale();
+      row('uiScale',uiScale);
+      const uiScaleValue=document.createElement('output');uiScaleValue.textContent=uiScale.value+'%';
+      const uiScaleGroup=document.createElement('span');uiScaleGroup.className='settings-scale';uiScale.replaceWith(uiScaleGroup);uiScaleGroup.append(uiScale,uiScaleValue);
+      uiScale.oninput=()=>{preferences.uiScale=Number(uiScale.value)/100;uiScaleValue.textContent=uiScale.value+'%';uiScale.setAttribute('aria-valuetext',uiScale.value+'%');paintScale();persist();};
       const vsync=select([['on',tr('On')],['off',tr('Off')]],native?(preferences.vsync?'on':'off'):'on');
       vsync.disabled=!native||!nativeGraphics;row('VSync',vsync);
       vsync.onchange=()=>{displayVsync=vsync.value==='on';};

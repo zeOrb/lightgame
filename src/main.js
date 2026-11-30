@@ -588,12 +588,18 @@ const settingsUI=initializeSettings({onOpen:()=>{keys.clear();inputDevices?.clea
   applyRenderSettings();
   const codes=['left','right','left','right','jump','dash','flare','pause'];
   document.querySelectorAll('body>footer kbd').forEach((el,i)=>{const action=codes[i];if(action)el.textContent=keyName(preferences.bindings[action][i===2||i===3?1:0]);});
+  updateHUD();
 }});
 
 onLanguageChange(()=>{localizeDOM();if(state==='paused')$('modal-title').textContent=t('pause');updateHUD();});
 
 function updateHUD(dt=0){
-  $('hud').style.setProperty('--hud-scale',Math.min(1,Math.max(.35,(innerWidth-56)/320))); 
+  const hudWidth=320,hudDepth=210,hudStyle=getComputedStyle(document.documentElement);
+  const hudPad=parseFloat(hudStyle.getPropertyValue('--ui-edge'))||0;
+  const hudHangTop=parseFloat(hudStyle.getPropertyValue('--hud-overhang-top'))||0,hudHangLeft=parseFloat(hudStyle.getPropertyValue('--hud-overhang-left'))||0;
+  const hudFit=Math.min(1,Math.max(.35,(innerWidth-56)/hudWidth));
+  const hudLimit=Math.min((innerWidth-hudPad*2)/(hudHangLeft+hudWidth+60),(innerHeight-hudPad*2)/(hudHangTop+hudDepth));
+  $('hud').style.setProperty('--hud-scale',Math.min(hudFit*preferences.uiScale,hudLimit)); 
   const marker=document.querySelector('.shadow-threshold');marker.parentElement.style.setProperty('--shadow-threshold',SHADOW_LIGHT_THRESHOLD+'%');marker.title=tr("Shadow begins below {threshold}% Light",{threshold:SHADOW_LIGHT_THRESHOLD});marker.setAttribute('aria-label',marker.title);
   lightBarRecovery.update(light,RUN_UPGRADES.maxHP,dt);
   $('arena-controls').hidden=!arenas.active;$('movement-mode').textContent=arenas.active?tr("around the arena"):tr("along the spiral");

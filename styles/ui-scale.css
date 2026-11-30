@@ -1,0 +1,8 @@
+:root{--ui-scale:1;--ui-edge:8px;--hud-overhang-top:29px;--hud-overhang-left:24px} /* --ui-edge: gap from the screen edge */
+:is(#intro,#modal,#settings,#bestiary,#skill-tree,#run-item-choice,#run-summary,#run-statistics,#run-history-detail,#game-preparation){zoom:var(--ui-scale)}
+#settings .settings-card{max-height:calc(100% - 40px)}
+body>footer{transform:scale(var(--ui-scale));transform-origin:center bottom}
+#toast{transform:translateX(-50%) scale(var(--ui-scale));transform-origin:center bottom}
+#touch{transform:scale(var(--ui-scale));transform-origin:center bottom}
+#combo-hud{top:var(--ui-edge);right:max(var(--ui-edge),env(safe-area-inset-right));transform:scale(var(--ui-scale));transform-origin:top right}
+.level-diagnostics{right:var(--ui-edge);bottom:var(--ui-edge);transform:scale(var(--ui-scale));transform-origin:right bottom}
