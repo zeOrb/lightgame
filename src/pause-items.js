@@ -1,7 +1,7 @@
 import {renderItemTooltip} from './item-tooltip.js';
 import {tr,onLanguageChange} from './i18n.js';
 import {renderLocalized} from './localized-text.js';
-import './pause-items.css';
+import '../styles/pause-items.css';
 
 export class PauseItems {
   constructor(items,surface){

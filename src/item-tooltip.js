@@ -1,7 +1,7 @@
 import {tr} from './i18n.js';
 import {renderLocalized} from './localized-text.js';
 import {RunItemBranch} from './run-item-branch.js';
-import './item-tooltip.css';
+import '../styles/item-tooltip.css';
 const branches=new WeakMap();
 export function renderItemTooltip(element,item,rarity,count){
  element.classList.add('item-tooltip');element.style.setProperty('--item-color',rarity.color);element.style.setProperty('--rarity-color',rarity.color);

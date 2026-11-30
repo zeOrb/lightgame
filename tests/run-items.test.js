@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import config from '../src/run-items.json' with {type:'json'};
+import config from '../config/items/run-items.json' with {type:'json'};
 import {RunItems} from '../src/run-items.js';
 import {RandomManager} from '../src/random-manager.js';
 import {BASE_STATS,RUN_UPGRADES,skillStats,progression,SKILLS,SkillProgression} from '../src/progression.js';

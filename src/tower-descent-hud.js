@@ -1,5 +1,5 @@
 import {tr,getLanguage} from './i18n.js';
-import './tower-descent-hud.css';
+import '../styles/tower-descent-hud.css';
 
 export class TowerDescentHUD {
   constructor(element,floors){
@@ -24,7 +24,9 @@ export class TowerDescentHUD {
       mark.style.top=index/this.stageFloors.length*100+'%';
       if(index===0){
         mark.classList.add('tower-descent__stage','is-current-stage');
-        this.numberMark=mark;
+        this.numberMark=document.createElement('span');
+        this.numberMark.className='tower-descent__stage-number';
+        mark.append(this.numberMark);
       }
       this.marks.append(mark);
       if(index<this.stageFloors.length)this.floorMarks.set(this.stageFloors[index].index,mark);

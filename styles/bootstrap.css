@@ -4,4 +4,4 @@ body:not(.playing)>#world,body:not(.playing)>#vignette,body:not(.playing)>#shado
 #game-preparation[hidden]{display:none}
 #game-preparation button{font:16px Georgia,serif;color:#dfcf9c;border:1px solid #8e7a51;background:#17130b;padding:10px 22px}
 html.boot-run::after{z-index:9999}
-body:not(.playing)>#tower-descent,body:not(.playing)>footer,body:not(.playing)>#touch{display:none}
+body:not(.playing)>footer,body:not(.playing)>#touch{display:none}

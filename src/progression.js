@@ -1,5 +1,5 @@
-import config from './skill-tree.json' with {type:'json'};
-import treasuryConfig from './treasury-tree.json' with {type:'json'};
+import config from '../config/progression/skill-tree.json' with {type:'json'};
+import treasuryConfig from '../config/progression/treasury-tree.json' with {type:'json'};
 import {compileSkillTree,evaluateSkillEffects} from './skill-tree-config.js';
 const tree=compileSkillTree(config);
 const treasury=compileSkillTree({...treasuryConfig,baseStats:config.baseStats});

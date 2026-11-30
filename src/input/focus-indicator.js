@@ -1,4 +1,4 @@
-import './focus-indicator.css';
+import '../../styles/input/focus-indicator.css';
 // Presentation adapter only: selection and input routing remain immediate.
 export class FocusIndicator{
   constructor(){

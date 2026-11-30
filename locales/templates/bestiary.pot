@@ -67,23 +67,23 @@ msgstr ""
 msgid "Scale"
 msgstr ""
 
-#: src/enemies.json
+#: config/enemies/enemies.json
 msgid "Shadow"
 msgstr ""
 
-#: src/enemies.json
+#: config/enemies/enemies.json
 msgid "Shadow Cat"
 msgstr ""
 
-#: src/enemies.json
+#: config/enemies/enemies.json
 msgid "Shadow Fox"
 msgstr ""
 
-#: src/enemies.json
+#: config/enemies/enemies.json
 msgid "Shadow Hare"
 msgstr ""
 
-#: src/enemies.json
+#: config/enemies/enemies.json
 msgid "Shadow Reaper"
 msgstr ""
 

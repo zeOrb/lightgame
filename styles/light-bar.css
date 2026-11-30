@@ -1,0 +1,218 @@
+/* Base dimensions and labels */
+.light-stat{width:165px}
+.light-stat strong{display:block;font:42px Georgia;margin:9px 0}
+.light-stat strong small{font:14px Arial;color:#aaad9e;margin-left:4px}
+.light-track{height:3px;background:#ffffff20}
+.light-track div{height:100%;background:#ffdc92;box-shadow:0 0 15px #ffca83;transition:width .2s}
+#effect{font-size:10px;display:block;color:#c3b99f;margin-top:10px}
+@media(max-width:760px){.light-stat{width:115px}}
+
+/* Base frame and styling before gameplay overrides */
+.light-stat{position:relative;width:min(36vw,440px);padding:17px 24px 0 28px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.light-stat>.eyebrow{order:0;font-size:10px;letter-spacing:2px;color:#c4c8bc}
+.light-stat strong{order:1;font:16px Georgia;margin:0 0 0 auto;color:#e0dfd3}
+.light-stat strong small{font:10px Georgia;margin-left:3px;color:#a6aaa5}
+.light-track{order:2;position:relative;width:100%;height:17px;background:#090b0e;border:1px solid #060708;box-shadow:inset 0 2px 5px #000,0 1px #94968a}
+.light-track::after{content:'';position:absolute;inset:-26px -27px;background:url('../assets/frames/ui-frame.svg') center/100% 100% no-repeat;pointer-events:none}
+.light-track div{max-width:100%;height:100%;background:linear-gradient(0deg,#741d32,#b6334a 48%,#db5263 60%,#9c293e);box-shadow:inset 0 1px #f0a0a080,inset 0 -2px #310915;transition:width .2s linear}
+#effect{order:3;width:100%;margin-top:9px;color:#a7aaa7;font:11px Georgia;text-shadow:0 1px 3px #000}
+@media(max-width:760px){.light-stat{width:52vw;padding:16px 15px 0 17px}.light-stat>.eyebrow{font-size:8px;letter-spacing:1px}.light-stat strong{font-size:14px}.light-track{height:13px}.light-track::after{inset:-21px -19px}#effect{font-size:9px;max-width:190px;line-height:1.4}}
+
+/* Shadow segment and threshold marker */
+.light-track .shadow-band{position:absolute;left:0;top:0;bottom:0;width:min(var(--shadow-threshold,30%),var(--sun-position,100%));z-index:1;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 17px,#14151980 17px 20px),linear-gradient(#626367 0 20%,#36373c 20% 75%,#222329 75%);box-shadow:inset 0 1px #85817a,inset 0 -1px #17181d}
+.light-track .shadow-threshold{position:absolute;left:var(--shadow-threshold,30%);top:50%;width:22px;height:36px;transform:translate(-50%,-50%);z-index:12;background:url('../assets/lightbar/shadow-divider.svg') center/contain no-repeat;pointer-events:none;image-rendering:pixelated}
+
+/* Pixel font and bar dimensions */
+.light-stat strong,.light-stat strong small,#effect{font-family:TowerPixel,monospace;font-weight:400}
+.light-stat{width:min(48vw,600px);padding:16px 30px 0;gap:12px}
+.light-stat>.eyebrow{font-size:9px;letter-spacing:1px}
+.light-stat strong{font-size:16px}
+.light-stat strong small{font-size:8px}
+.light-track{height:28px;border:3px solid #0b1118;background:#111820;box-shadow:inset 0 3px #05090d,0 3px #536663}
+.light-track::after{inset:-44px -35px;background-image:url('../assets/lightbar/floral-frame.svg');image-rendering:auto}
+
+/* Gold fill and light flow inside the bar */
+#light-fill{position:relative;width:100%;background:linear-gradient(#fff5a6 0 20%,#f4ce49 20% 75%,#b58a24 75%);box-shadow:inset 0 3px #fffbd2,inset 0 -3px #795a18;transition:none}
+#light-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,#ed8a4933 30%,#d95f444d 60%,#bf433b66 100%) right center/min(77px,100%) 100% no-repeat,linear-gradient(90deg,transparent calc(100% - 62px),#fff6b34d calc(100% - 30px),#ffffdce6 100%),repeating-linear-gradient(90deg,transparent 0 17px,#59421450 17px 20px);pointer-events:none}
+#light-fill{overflow:hidden}
+#light-fill .solar-flow{position:absolute;inset:3px 0;overflow:hidden;pointer-events:none;mask:repeating-linear-gradient(90deg,#000 0 17px,transparent 17px 20px);opacity:.48}
+.solar-flow::before{content:'';position:absolute;inset:-8px -30px;background:url('../assets/lightbar/solar-flow.svg') 0 center/192px 32px repeat-x;animation:solar-drift 5s linear infinite,solar-warp 3.4s ease-in-out infinite alternate}
+@keyframes solar-drift{from{background-position-x:0}to{background-position-x:192px}}
+@keyframes solar-warp{from{transform:skewX(-9deg) scaleY(.88) translateY(-1px)}to{transform:skewX(9deg) scaleY(1.12) translateY(1px)}}
+@media(prefers-reduced-motion:reduce){.solar-flow::before{animation:none}}
+#light-fill::before{display:none}
+
+/* Frame glow around the current light level */
+.light-track{isolation:isolate;overflow:visible}
+.light-track::before{content:'';position:absolute;inset:-44px -35px;z-index:2;pointer-events:none;background:radial-gradient(ellipse 115px 65px at var(--sun-position,100%) 50%,#ffda91df 0%,#e5b86385 30%,#ae9b4730 65%,transparent 100%);mask:url('../assets/lightbar/floral-frame.svg') center/100% 100% no-repeat;mix-blend-mode:color-dodge;opacity:var(--sun-power,1)}
+@media(max-width:760px){.light-track::before{inset:-23px -20px}}
+
+/* Sun marker and rainbow effect during regeneration */
+#light-sun{position:absolute;display:block;z-index:10;left:100%;top:50%;width:38px;height:38px;transform:translate(-50%,-50%);background:url('../assets/lightbar/hud-sun.svg') center/contain no-repeat;filter:drop-shadow(0 0 3px #fff6bb) drop-shadow(0 0 9px #ffd95c) drop-shadow(0 0 20px #f7c848b3);pointer-events:none}
+#light-sun{transform:translate(calc(-50% + var(--sun-x,0px)),-50%) scale(var(--pickup-scale,1))}
+#light-sun .sun-disc{isolation:isolate;filter:drop-shadow(0 0 2px var(--sun-glow-color,#ffe6a0)) drop-shadow(0 0 var(--sun-glow,17px) var(--sun-glow-color,#ffb842));transition:filter .25s linear}
+#light-sun .sun-disc::after{content:'';position:absolute;inset:11px;border-radius:50%;background:conic-gradient(#ff75c8,#ad84ff,#69d9ff,#85ffc6,#fff296,#ff987b,#ff75c8);opacity:0;transition:opacity .4s;pointer-events:none;box-shadow:inset 0 0 4px 2px #fff8d6}
+#light-sun.vitral-sun .sun-disc::after{opacity:.9;animation:sun-rainbow-turn 4s linear infinite}
+#light-sun .sun-disc::before{content:'';position:absolute;inset:0;background:url('../assets/lightbar/hud-sun-sunset.svg') center/contain no-repeat;opacity:var(--sun-sunset,0);transition:opacity .25s linear;pointer-events:none}
+#light-sun.vitral-sun .sun-disc::before{display:block}
+
+/* Sun particles and their animation */
+#light-sun .sun-particle{position:absolute;left:calc(50% - 2.5px);top:calc(50% - 2.5px);width:5px;height:5px;background:#fff;box-shadow:0 0 0 1px var(--particle-color),0 0 5px 2px var(--particle-color),0 0 11px var(--particle-color);opacity:0;pointer-events:none;z-index:2}
+#light-sun .sun-particle{animation:none}
+#light-sun .sun-particle{background:none;box-shadow:none;filter:drop-shadow(0 0 2px var(--particle-color)) drop-shadow(0 0 4px var(--particle-color))}
+#light-sun .sun-particle::before{content:'';position:absolute;inset:0;background:var(--particle-color);clip-path:polygon(50% 0,63% 35%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 35%)}
+#light-sun .sun-particle::after{content:'';position:absolute;left:37%;top:37%;width:26%;height:26%;background:#fff9ed}
+@keyframes solar-particle-out{0%{transform:translate(0,0) scale(.7);animation-timing-function:ease-out}86%{transform:translate(var(--particle-x),var(--particle-y)) scale(.65);animation-timing-function:cubic-bezier(.8,0,1,.15)}100%{transform:translate(0,0) scale(.05)}}
+@keyframes solar-particle-flash{0%{opacity:0;animation-timing-function:cubic-bezier(.65,0,.9,.3)}22%{opacity:var(--particle-strength,0)}94%{opacity:var(--particle-strength,0);animation-timing-function:ease-in}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#light-sun.vitral-sun .sun-particle{animation:none}}
+@keyframes sun-rainbow-motes{0%{opacity:0;transform:translateY(3px) scale(.65)}25%{opacity:.9}100%{opacity:0;transform:translateY(-10px) scale(1.1)}}
+@keyframes sun-rainbow-turn{to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){#light-sun{transform:translate(-50%,-50%)}}
+@media(prefers-reduced-motion:reduce){#light-sun.vitral-sun .sun-disc::after{animation:none}}
+
+/* Bar layout and labels on standard and narrow screens */
+#effect{margin-top:14px;font-size:8px;line-height:2;text-shadow:2px 2px #080d14}
+@media(max-width:760px){.light-stat{width:55vw;padding:12px 16px 0;gap:10px}.light-stat>.eyebrow{font-size:7px;letter-spacing:0}.light-stat strong{font-size:12px}.light-track{height:22px}.light-track::after{inset:-23px -20px}#effect{font-size:7px;margin-top:10px;line-height:1.8}}
+.light-stat{display:grid;grid-template-columns:1fr auto;grid-template-rows:26px 28px auto;gap:12px;align-items:center}
+.light-stat>.eyebrow{grid-area:1/1}
+.light-stat strong{grid-area:1/2;margin:0}
+.light-track{grid-area:2/1/3/3}
+#effect{grid-area:3/1/4/3;margin-top:0}
+@media(max-width:760px){.light-stat{grid-template-rows:22px 22px auto;gap:10px}}
+.light-stat{position:relative;top:auto;right:auto;width:auto;min-width:0;padding:0;grid-row:1/4;grid-template-rows:subgrid;row-gap:12px}
+.light-stat{grid-column:1}
+.light-stat strong{font-size:14px}
+.light-track{height:18px;align-self:center}
+.light-track::after,.light-track::before{inset:-32px -22px;image-rendering:pixelated}
+#light-sun{width:28px;height:28px;image-rendering:pixelated}
+#light-sun .sun-disc::after{inset:9px}
+.light-stat>.eyebrow,.light-stat strong{color:#f0ead4}
+#effect{color:#c6bea8}
+@media(max-width:760px){.light-stat{padding:0;grid-template-rows:subgrid;row-gap:10px}.light-stat strong{font-size:10px;line-height:22px}.light-track{height:16px}.light-track::after,.light-track::before{inset:-27px -18px}}
+
+/* Final sun glow and shadow tint */
+#light-sun{background:none;filter:none}
+#light-sun .sun-disc{position:absolute;inset:0;display:block;background:url('../assets/lightbar/hud-sun.svg') center/contain no-repeat;pointer-events:none}
+#light-sun .sun-disc{filter:drop-shadow(0 0 2px var(--sun-glow-color,#ffe6a0)) drop-shadow(0 0 var(--sun-glow,17px) var(--sun-glow-color,#ffb842))}
+#light-sun .sun-disc{transition:filter .3s ease-out}
+#light-sun.is-shadow .sun-disc{filter:grayscale(1) drop-shadow(0 0 2px #d4d0c5) drop-shadow(0 0 var(--sun-glow,17px) #aaa7a0);transition:filter .3s ease-out}
+
+/* Separate frame glow for lit and shadow segments */
+.light-track::before,#light-fill::after{transition:filter .3s ease-out}
+.light-track.is-shadow #light-fill::after{filter:grayscale(1) brightness(.3)}
+.light-track{--frame-overhang:22px;--frame-height:32px}
+.light-track::before,.light-track .shadow-frame-glow{inset:calc(-1 * var(--frame-height)) calc(-1 * var(--frame-overhang));background:radial-gradient(ellipse 80.5px 65px at calc(var(--sun-px,0px) + var(--frame-overhang)) 50%,#ffda91df 0%,#e5b86385 30%,#ae9b4730 65%,transparent 100%)}
+.light-track::before{clip-path:inset(0 0 0 calc(var(--shadow-cut,0px) + var(--frame-overhang)))}
+.light-track .shadow-frame-glow{position:absolute;z-index:2;pointer-events:none;mask:url('../assets/lightbar/floral-frame.svg') center/100% 100% no-repeat;image-rendering:pixelated;clip-path:inset(0 calc(100% - var(--shadow-cut,0px) - var(--frame-overhang)) 0 0);filter:grayscale(1) brightness(.3);opacity:var(--sun-power,1)}
+@media(max-width:760px){.light-track{--frame-overhang:18px;--frame-height:27px}}
+
+/* Label colors over the base styling */
+.light-stat>.eyebrow,.light-stat strong,#effect{color:#c18465;text-shadow:0 0 4px #ff9c8545}
+
+/* Leaf palette: full-light gold and glint colors */
+#hud{
+  --leaf-a:#ae8049;--leaf-b:#ddba76;--leaf-c:#fff3c8;--leaf-d:#d1a361;
+  --glint-a:#c99152;--glint-b:#edbb73;--glint-c:#fff8d9;--glint-d:#ffe29c;--glint-e:#e7ab64;
+}
+
+/* Gameplay layout: visible elements and frame placement */
+body.playing #hud :is(.eyebrow,#light-value,#effect){display:none!important}
+body.playing #hud .light-stat{display:block;position:relative;z-index:2;inset:auto;width:100%;min-width:0;padding:0;margin:0}
+body.playing #hud .light-track{grid-area:auto;width:100%;min-width:0;max-width:100%;height:8px;margin:0;border:0;box-shadow:none;background:#111820;--frame-overhang:22px;--frame-height:21px}
+body.playing #hud .light-track::after{content:none}
+.light-frame-art{
+  position:absolute;
+  inset:calc(-1 * var(--frame-height)) calc(-1 * var(--frame-overhang));
+  width:calc(100% + 2 * var(--frame-overhang));
+  height:calc(100% + 2 * var(--frame-height));
+  z-index:3;
+  pointer-events:none;
+}
+
+/* Gameplay colors for the track, fill, and shadow segment */
+body.playing #hud .shadow-band{height:100%;max-height:100%;overflow:hidden;clip-path:inset(0);z-index:1}
+body.playing #hud #light-fill{height:100%;box-shadow:none}
+body.playing #hud .light-track{height:10px;background:linear-gradient(#05080b,#182026 48%,#080b10);box-shadow:inset 0 1px 2px #000,0 1px #fff2ce30}
+body.playing #hud #light-fill{background:linear-gradient(120deg,#fff5c4 0%,#ffe99a 22%,#e8bd4d 49%,#d6a23a 76%,#9e6b20 100%);box-shadow:inset 0 1px #fffbe6b3,inset 0 -1px #67440d}
+body.playing #hud #light-fill::after{background:linear-gradient(90deg,transparent 65%,#fff1b43d 90%,#fff9dcb3);opacity:.7}
+body.playing #hud #light-fill .solar-flow{inset:1px 0;mask:none;opacity:.18}
+body.playing #hud .shadow-band{background:linear-gradient(#99968b,#656871 32%,#393d48 76%,#242832);box-shadow:inset 0 1px #e2dbbd70,inset 0 -1px #080b12}
+
+/* Bar cells: count and divider contrast */
+.light-cells{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:repeat(16,minmax(0,1fr));pointer-events:none}
+.light-cells>i{position:relative;display:block;min-width:0;border-right:1px solid #221b11;box-shadow:inset -1px 0 #e6cd966b;background:linear-gradient(135deg,#fff9da33,transparent 42%,#fff4cb10 44%,transparent 68%)}
+.light-cells>i:last-child{border-right:0;box-shadow:none}
+.light-cells>i:nth-child(4n):not(:last-child){border-right-color:#100e0a;box-shadow:inset -1px 0 #fff0baad,1px 0 #100e0a80}
+
+/* Decorative tail and leaf fill */
+.light-track-tail{
+  position:absolute;
+  left:calc(100% - 12px);
+  top:50%;
+  width:64px;
+  height:32px;
+  translate:0 calc(-50% - 4px);
+  pointer-events:none;
+  z-index:4;
+}
+.light-track-tail > svg{display:block;width:100%;height:100%;overflow:visible}
+.hud-tail-leaves{fill:url(#hud-leaf-enamel)}
+
+/* Pale leaf edges for contrast against the colored fill */
+.hud-frame-leaf:not(.hud-leaf-prism,.hud-leaf-glint),
+.hud-tail-leaves > path:not(.hud-leaf-prism,.hud-leaf-glint){
+  stroke:#fffce1;
+  stroke-width:1.85;
+}
+
+/* Regeneration: glint colors and rainbow fill cycle */
+#hud[data-foliage="regenerating"]{
+  --glint-a:#63f3d2;--glint-b:#70b3ff;--glint-c:#e8e9ff;--glint-d:#d79cff;--glint-e:#ffabca;
+}
+#hud #hud-leaf-prism stop{
+  animation:hud-prism-colors 4s linear infinite;
+  animation-delay:var(--prism-phase,0s);
+}
+#hud-leaf-prism stop:nth-child(2){--prism-phase:-.5s}
+#hud-leaf-prism stop:nth-child(3){--prism-phase:-.78s}
+#hud-leaf-prism stop:nth-child(4){--prism-phase:-1.4s}
+#hud-leaf-prism stop:nth-child(5){--prism-phase:-2s}
+#hud-leaf-prism stop:nth-child(6){--prism-phase:-2.55s}
+#hud-leaf-prism stop:nth-child(7){--prism-phase:-3.05s}
+#hud-leaf-prism stop:nth-child(8){--prism-phase:-3.42s}
+@keyframes hud-prism-colors{
+  0%,100%{stop-color:#438bd7}
+  14%{stop-color:#26cbb1}
+  23%{stop-color:#80eed7}
+  36%{stop-color:#64a5ff}
+  50%{stop-color:#b174eb}
+  64%{stop-color:#fa83bd}
+  78%{stop-color:#ffca6e}
+  88%{stop-color:#fff0b5}
+}
+
+/* Light loss: leaf fill fades from gold to shadow */
+#hud :is(#hud-leaf-enamel,.hud-leaf-enamel) stop:nth-child(1){stop-color:color-mix(in srgb,var(--leaf-a) var(--leaf-light,100%),#100f16)}
+#hud :is(#hud-leaf-enamel,.hud-leaf-enamel) stop:nth-child(2){stop-color:color-mix(in srgb,var(--leaf-b) var(--leaf-light,100%),#272230)}
+#hud :is(#hud-leaf-enamel,.hud-leaf-enamel) stop:nth-child(3){stop-color:color-mix(in srgb,var(--leaf-c) var(--leaf-light,100%),#453e50)}
+#hud :is(#hud-leaf-enamel,.hud-leaf-enamel) stop:nth-child(4){stop-color:color-mix(in srgb,var(--leaf-d) var(--leaf-light,100%),#1d1c25)}
+
+/* Moving glints: colors, brightness, and fade-in */
+#hud #hud-leaf-glint stop{transition:stop-color .45s ease-in-out}
+#hud #hud-leaf-glint stop:nth-child(-n+2){stop-color:var(--glint-a)}
+#hud #hud-leaf-glint stop:nth-child(3){stop-color:var(--glint-b)}
+#hud #hud-leaf-glint stop:nth-child(4){stop-color:var(--glint-c)}
+#hud #hud-leaf-glint stop:nth-child(5){stop-color:var(--glint-d)}
+#hud #hud-leaf-glint stop:nth-child(n+6){stop-color:var(--glint-e)}
+.hud-leaf-prism,.hud-leaf-glint{stroke:none;transition:opacity .45s ease-in-out}
+.hud-leaf-prism{opacity:0}
+.hud-leaf-glint{opacity:0;filter:url(#hud-leaf-glow)}
+#hud[data-foliage="regenerating"] .hud-leaf-prism{opacity:.82}
+#hud[data-foliage="regenerating"] .hud-leaf-glint{opacity:.76}
+#hud[data-foliage="regenerating"] .light-frame-glints .hud-leaf-glint{opacity:1}
+
+/* Reduced motion: static fill without moving glints */
+@media(prefers-reduced-motion:reduce){
+  .hud-leaf-glint{display:none}
+  #hud #hud-leaf-prism stop{animation:none}
+}

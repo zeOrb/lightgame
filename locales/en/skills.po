@@ -9,113 +9,113 @@ msgstr ""
 "X-Sunny-Category: Навыки: названия и описания\n"
 "X-Source-Language: en\n"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Source"
 msgstr "Source"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Unlocks the six branches of the Light tree."
 msgstr "Unlocks the six branches of the Light tree."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Life"
 msgstr "Life"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Warm Heart"
 msgstr "Warm Heart"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "{MaximumLight} +25 HP."
 msgstr "{MaximumLight} +25 HP."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Sun Core"
 msgstr "Sun Core"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Another +25 maximum HP."
 msgstr "Another +25 maximum HP."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Long Sunset"
 msgstr "Long Sunset"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "{PassiveLightLoss} −18%."
 msgstr "{PassiveLightLoss} −18%."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Amber Skin"
 msgstr "Amber Skin"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Shadows and hits drain 25% less Light."
 msgstr "Shadows and hits drain 25% less Light."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Movement"
 msgstr "Movement"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Quick Paws"
 msgstr "Quick Paws"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "{MovementSpeed} along the spiral +15%."
 msgstr "{MovementSpeed} along the spiral +15%."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "High Jump"
 msgstr "High Jump"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "{JumpStrength} +15%."
 msgstr "{JumpStrength} +15%."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Through the Grass"
 msgstr "Through the Grass"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid ""
 "Allows you to pass through secret grassy paths from below and leap onto them."
 msgstr ""
 "Allows you to pass through secret grassy paths from below and leap onto them."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Double Jump"
 msgstr "Double Jump"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Press {Jump} in midair for one extra jump."
 msgstr "Press {Jump} in midair for one extra jump."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Clear Ray"
 msgstr "Clear Ray"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Slow and reversed controls from bottles last half as long."
 msgstr "Slow and reversed controls from bottles last half as long."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Phasing"
 msgstr "Phasing"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Dash"
 msgstr "Dash"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Unlocks a short directional dash on the ground and in the air."
 msgstr "Unlocks a short directional dash on the ground and in the air."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Gleam Dash"
 msgstr "Gleam Dash"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid ""
 "Cross stained-glass light to charge your dash with Gleam for 1.5 seconds. "
 "Charged dashes leave a colored trail and shatter defeated enemies into "
@@ -125,108 +125,108 @@ msgstr ""
 "Charged dashes leave a colored trail and shatter defeated enemies into "
 "stained-glass light."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Short Shadow"
 msgstr "Short Shadow"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "{DashCooldown} −25%."
 msgstr "{DashCooldown} −25%."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Long Ray"
 msgstr "Long Ray"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "{DashDistance} +20%."
 msgstr "{DashDistance} +20%."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Light from Shadow"
 msgstr "Light from Shadow"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Dash kills restore 10 HP."
 msgstr "Dash kills restore 10 HP."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Resonance"
 msgstr "Resonance"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Each dash kill reduces its cooldown by 0.5 s."
 msgstr "Each dash kill reduces its cooldown by 0.5 s."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Light"
 msgstr "Light"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Light Reserve"
 msgstr "Light Reserve"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "{MaximumLight} +12."
 msgstr "{MaximumLight} +12."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Attraction"
 msgstr "Attraction"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Increases shard pickup range."
 msgstr "Increases shard pickup range."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Light Bloom"
 msgstr "Light Bloom"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "{StainedGlassHealing} +30%."
 msgstr "{StainedGlassHealing} +30%."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Solar Flare"
 msgstr "Solar Flare"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "New Flare ability: destroys shadows within 3 m. Cooldown: 8 s."
 msgstr "New Flare ability: destroys shadows within 3 m. Cooldown: 8 s."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Sun Rays"
 msgstr "Sun Rays"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Warm Rays"
 msgstr "Warm Rays"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Healing in stained-glass rays is 50% faster."
 msgstr "Healing in stained-glass rays is 50% faster."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Soft Dawn"
 msgstr "Soft Dawn"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Passive stained-glass healing is another 50% faster."
 msgstr "Passive stained-glass healing is another 50% faster."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Noon Light"
 msgstr "Noon Light"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgctxt "skill.rayPassivePlus.description"
 msgid "Passive stained-glass healing is another 50% faster."
 msgstr "Passive stained-glass healing is another 50% faster."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Sip of Sunlight"
 msgstr "Sip of Sunlight"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid ""
 "Replaces passive healing: crossing stained glass restores 25% of maximum "
 "Light. Each window triggers once per run and fades over 0.5 s."
@@ -234,11 +234,11 @@ msgstr ""
 "Replaces passive healing: crossing stained glass restores 25% of maximum "
 "Light. Each window triggers once per run and fades over 0.5 s."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Solar Hop"
 msgstr "Solar Hop"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid ""
 "Jumping through unused stained glass restores an extra 25% of maximum Light, "
 "for 50% total. The window goes dark."
@@ -246,11 +246,11 @@ msgstr ""
 "Jumping through unused stained glass restores an extra 25% of maximum Light, "
 "for 50% total. The window goes dark."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Solar Breakthrough"
 msgstr "Solar Breakthrough"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid ""
 "Dashing through unused stained glass restores an extra 25% of maximum Light. "
 "With crossing: 50%; with a jump: up to 75%. The window goes dark."
@@ -258,139 +258,139 @@ msgstr ""
 "Dashing through unused stained glass restores an extra 25% of maximum Light. "
 "With crossing: 50%; with a jump: up to 75%. The window goes dark."
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Treasury"
 msgstr "Treasury"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Unlocks gem loot upgrades."
 msgstr "Unlocks gem loot upgrades."
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Shard Value"
 msgstr "Shard Value"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Facets of Light 1"
 msgstr "Facets of Light 1"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Points from gems and boss shards: ×2."
 msgstr "Points from gems and boss shards: ×2."
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Facets of Light 2"
 msgstr "Facets of Light 2"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Points from gems and boss shards: ×4."
 msgstr "Points from gems and boss shards: ×4."
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Facets of Light 3"
 msgstr "Facets of Light 3"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Points from gems and boss shards: ×8."
 msgstr "Points from gems and boss shards: ×8."
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Facets of Light 4"
 msgstr "Facets of Light 4"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Points from gems and boss shards: ×16."
 msgstr "Points from gems and boss shards: ×16."
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Facets of Light 5"
 msgstr "Facets of Light 5"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Points from gems and boss shards: ×32."
 msgstr "Points from gems and boss shards: ×32."
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Gem Scatter"
 msgstr "Gem Scatter"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Gem Scatter 2"
 msgstr "Gem Scatter 2"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Up to 2 gems can appear on a tile."
 msgstr "Up to 2 gems can appear on a tile."
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Gem Scatter 3"
 msgstr "Gem Scatter 3"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Up to 3 gems can appear on a tile."
 msgstr "Up to 3 gems can appear on a tile."
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Gem Scatter 4"
 msgstr "Gem Scatter 4"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Up to 4 gems can appear on a tile."
 msgstr "Up to 4 gems can appear on a tile."
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Gem Scatter 5"
 msgstr "Gem Scatter 5"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Up to 5 gems can appear on a tile."
 msgstr "Up to 5 gems can appear on a tile."
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Gems"
 msgstr "Gems"
 
-#: src/collectibles.json
+#: config/items/collectibles.json
 msgid "Emerald"
 msgstr "Emerald"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Adds emeralds to the gem pool."
 msgstr "Adds emeralds to the gem pool."
 
-#: src/collectibles.json
+#: config/items/collectibles.json
 msgid "Sapphire"
 msgstr "Sapphire"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Adds sapphires to the gem pool."
 msgstr "Adds sapphires to the gem pool."
 
-#: src/collectibles.json
+#: config/items/collectibles.json
 msgid "Topaz"
 msgstr "Topaz"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Adds topazes to the gem pool."
 msgstr "Adds topazes to the gem pool."
 
-#: src/collectibles.json
+#: config/items/collectibles.json
 msgid "Amethyst"
 msgstr "Amethyst"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Adds amethysts to the gem pool."
 msgstr "Adds amethysts to the gem pool."
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Combo"
 msgstr "Combo"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Solar Rhythm"
 msgstr "Solar Rhythm"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid ""
 "Unlocks combos: chain varied actions to earn up to ×3 points from gems. "
 "Repeated actions give less; damage, falling or a long pause breaks the chain."
@@ -398,88 +398,88 @@ msgstr ""
 "Unlocks combos: chain varied actions to earn up to ×3 points from gems. "
 "Repeated actions give less; damage, falling or a long pause breaks the chain."
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Magic Find"
 msgstr "Magic Find"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Lucky Charm 1"
 msgstr "Lucky Charm 1"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "{Luck} +20."
 msgstr "{Luck} +20."
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Lucky Charm 2"
 msgstr "Lucky Charm 2"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgctxt "skill.treasuryLuck2.description"
 msgid "{Luck} +20."
 msgstr "{Luck} +20."
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Lucky Charm 3"
 msgstr "Lucky Charm 3"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgctxt "skill.treasuryLuck3.description"
 msgid "{Luck} +20."
 msgstr "{Luck} +20."
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Lucky Charm 4"
 msgstr "Lucky Charm 4"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgctxt "skill.treasuryLuck4.description"
 msgid "{Luck} +20."
 msgstr "{Luck} +20."
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Lucky Charm 5"
 msgstr "Lucky Charm 5"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgctxt "skill.treasuryLuck5.description"
 msgid "{Luck} +20."
 msgstr "{Luck} +20."
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Tower"
 msgstr "Tower"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Taller Tower"
 msgstr "Taller Tower"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Next run: 1 more stage (10 floors)."
 msgstr "Next run: 1 more stage (10 floors)."
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Endless Spiral"
 msgstr "Endless Spiral"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgctxt "skill.floors2.description"
 msgid "Next run: 1 more stage (10 floors)."
 msgstr "Next run: 1 more stage (10 floors)."
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Glint Constellation"
 msgstr "Glint Constellation"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Shards appear more often: every 4 sections instead of 5."
 msgstr "Shards appear more often: every 4 sections instead of 5."
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid "Last Spark"
 msgstr "Last Spark"
 
-#: src/treasury-tree.json
+#: config/progression/treasury-tree.json
 msgid ""
 "Once per run, restores 30% Light when HP runs out. Does not prevent falls."
 msgstr ""

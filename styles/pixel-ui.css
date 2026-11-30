@@ -1,0 +1,44 @@
+@font-face{font-family:TowerPixel;src:url('../src/assets/PressStart2P-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+:root{font-family:TowerPixel,monospace;font-synthesis:none}
+body,button,.brand,.brand small,.header-right,.header-right button,.eyebrow,.panel p,.primary,.intro-note,.legend,.objective strong,.objective small,#toast,.modal h2,.modal p,.text-button,.controls,kbd,.chapter{font-family:TowerPixel,monospace;font-weight:400}
+h1{font-family:TowerPixel,monospace;font-size:clamp(28px,3.2vw,48px);line-height:1.5;letter-spacing:-1px;text-shadow:4px 4px #080e15}
+.panel{max-width:650px;top:23%}.panel p{font-size:12px;line-height:2.2}.panel .eyebrow{font-size:8px;line-height:2}.brand{font-size:10px;line-height:1.8}.brand small{font-size:7px;line-height:2}.sun-mark{font-family:monospace;font-size:40px}
+.primary,.header-right button,#touch button{border:0;border-radius:0;background:#202d33;box-shadow:inset 3px 3px #5e706f,inset -3px -3px #10171f,0 0 0 3px #0b1118,0 0 0 5px #445352;clip-path:polygon(6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,100% 3px,100% calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),0 calc(100% - 3px),0 3px,6px 3px)}
+.primary{font-size:12px;min-width:310px;min-height:62px;letter-spacing:0;padding:20px 26px}.primary::before,.primary::after{display:none}.primary:hover{background:#344a4f;transform:none}.primary span{font-family:monospace;font-size:22px}.intro-note{font-size:7px;line-height:2}.legend{font-size:8px;line-height:2;gap:22px}.legend i{width:8px;height:8px;transform:none}.header-right button{font-size:8px;padding:14px 16px}.header-right{font-size:8px}
+#hud{inset:28px 32px auto;filter:drop-shadow(3px 3px 0 #080c12)}
+.objective{width:270px;top:13px;right:8px;padding:0 12px}.objective>.eyebrow{font-size:8px;letter-spacing:0}.objective strong{font-size:14px;line-height:1.7;margin:10px 0 14px}.objective small{font-size:9px;margin-top:17px}.progress-track{height:12px;border:2px solid #090f17;box-shadow:0 0 0 2px #657871,0 0 0 5px #152128}.progress-track div{background:linear-gradient(#8dc5be 0 25%,#4c898c 25% 75%,#305b68 75%);box-shadow:none}
+body.playing .header-right{top:151px;right:41px}.controls{font-size:7px;line-height:2;gap:15px}kbd{font-size:8px;min-width:24px;height:24px;border:2px solid #65736b;box-shadow:2px 2px #090e15;background:#1d2b31}.chapter{font-size:8px;line-height:2}.chapter i{font-family:monospace}.chapter span{margin-right:10px}
+#toast{font-size:10px;line-height:2;border:3px solid #52665f;background:#101b24ed;box-shadow:inset 3px 3px #273b40,4px 4px #070d14;text-shadow:2px 2px #050b12;max-width:75%;padding:16px 26px}
+.modal{backdrop-filter:none;background:#080e18d9}.modal-card{max-width:650px;border-top:3px solid #6e8174;border-bottom:3px solid #6e8174;background:#17242c;padding:40px;box-shadow:inset 0 6px #0b151e,inset 0 -6px #0b151e,6px 6px #050c13}.modal-card::before{font-family:monospace;background:#17242c}.modal h2{font-size:27px;line-height:1.7;text-shadow:3px 3px #050d16}.modal p{font-size:11px;line-height:2.3}.modal .eyebrow{font-size:8px;line-height:2}.text-button{font-size:9px;padding:16px}#touch button{width:52px;height:52px;font:24px monospace}
+@media(max-width:760px){.brand{font-size:8px}.brand small{font-size:6px}.panel{top:22%;max-width:88%}h1{font-size:27px;line-height:1.65}.panel p{font-size:10px;line-height:2.1}.primary{min-width:260px;font-size:10px}.intro-note{font-size:6px}.legend{font-size:7px;gap:10px;flex-wrap:wrap}#hud{inset:20px 14px auto}.objective{width:37vw;padding:0 8px;top:10px}.objective>.eyebrow{font-size:6px;line-height:2}.objective strong{font-size:10px;line-height:1.8;margin:8px 0 12px}.objective small{font-size:7px}.header-right button{font-size:7px;padding:12px}body.playing .header-right{top:145px;right:21px}.modal-card{padding:28px 18px;max-width:92%}.modal h2{font-size:21px}.modal p{font-size:9px}#toast{font-size:8px;max-width:90%;padding:12px 16px}.chapter{font-size:7px}}
+.objective{top:0;padding-top:16px;display:grid;grid-template-rows:26px 28px auto;gap:12px;align-items:center}
+.objective>.eyebrow{position:absolute;top:-1px;right:12px}.objective strong{grid-row:1;margin:0;line-height:26px}.objective .progress-track{grid-row:2;align-self:center}.objective small{grid-row:3;margin-top:0;line-height:16px}
+@media(max-width:760px){.objective{top:0;padding-top:12px;grid-template-rows:22px 22px auto;gap:10px}.objective>.eyebrow{right:8px;top:-5px}.objective strong{line-height:22px}.objective small{line-height:13px}}
+/* Both cards share the same three rows, including the centre of each bar. */
+#hud{display:grid;grid-template-columns:minmax(0,320px) minmax(0,270px);grid-template-rows:24px 20px auto;justify-content:space-between;gap:12px 40px}
+.objective{position:relative;top:auto;right:auto;width:auto;min-width:0;padding:0;grid-row:1/4;grid-template-rows:subgrid;row-gap:12px}.objective{grid-column:2}
+.objective>.eyebrow{display:none}.objective strong{font-size:14px;line-height:24px}.progress-track{height:12px}
+:root{--silver:#eee8ce;--rim:#bdb396}
+.brand,.objective strong,.objective small{color:#f0ead4}
+.progress-track{border-color:#15130f;box-shadow:0 0 0 2px #c9bea0,0 0 0 4px #302c24}
+.progress-track div{background:linear-gradient(#fff9e7 0 25%,#dfd5b7 25% 75%,#a79a78 75%)}
+.primary,.header-right button,#touch button{color:#f1ead4;background:#302d26;box-shadow:inset 3px 3px #b2a68a,inset -3px -3px #15130f,0 0 0 3px #0b0c0e,0 0 0 5px #776e58}
+.primary:hover{background:#494337}.primary span,.sun-mark{color:#eee4c5}
+.controls,.chapter,.intro-note,.legend,.text-button{color:#c6bea8}
+kbd{border-color:#b6ab8e;background:#302c25;color:#f3ecd7;box-shadow:2px 2px #090b0e}
+#toast,.modal-card{border-color:#b6aa8a;background:#24221e;color:#efe7ce}
+.modal p,.panel p{color:#d0c8b0}.eyebrow,.chapter i{color:#e8dec0}
+@media(max-width:760px){#hud{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:22px 18px auto;gap:10px 28px}.objective{padding:0;grid-template-rows:subgrid;row-gap:10px}.objective strong{font-size:10px;line-height:22px}.objective small{font-size:7px}}
+
+
+
+
+
+
+
+
+
+
+
+
+

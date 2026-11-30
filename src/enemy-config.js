@@ -1,6 +1,6 @@
 import {ENEMY_STATE_TREES} from './enemy-behavior.js';
 import {FLOORS,placementAt} from './floor-config.js';
-import config from './enemies.json' with {type:'json'};
+import config from '../config/enemies/enemies.json' with {type:'json'};
 const models=new Set(['cat','wolf','fox','hare','reaper']),definitions=new Map();
 for(const enemy of config.enemies){
   if(!enemy.id||definitions.has(enemy.id)||!models.has(enemy.model)||!config.profiles[enemy.profile])throw new Error('enemies.json: неверный тип '+enemy.id);

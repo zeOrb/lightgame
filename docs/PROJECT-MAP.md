@@ -40,7 +40,7 @@
 
 ## 4. Текущее состояние (21.11.2026)
 
-- `floors.json`: 10 базовых этажей по 14 секций = 140 секций, `END = 139`, 5 провалов, 42 навыка в двух деревьях.
+- `config/levels/floors.json`: 10 базовых этажей по 14 секций = 140 секций, `END = 139`, 5 провалов, 42 навыка в двух деревьях.
 - `npm test`: 204 теста, все проходят. Сборка `npm run build` проходит.
 - Рабочее дерево git: изменены `AGENTS.md` и `src/secret-levels.js`, не отслеживается `start-sunny.bat`.
 - Границы рефакторинга `main.js` и открытые вопросы: `todo/main-gameplay-audit.md`, `todo/GDD-gameplay-skeleton.md`.
@@ -52,9 +52,10 @@
 ```
 index.html              разметка меню, HUD, модалок, сенсорных кнопок
 src/main.js             композиция сцены, состояние забега, ввод, update/frame (975 строк)
-src/*.json              контент и баланс (этажи, враги, камни, навыки)
+assets/                 SVG по назначению: lightbar, items, menu, descent, frames
+config/                 JSON: уровни, враги, угрозы, предметы, прогрессия, свет, ввод, локализация и комбо
 src/*.js                системы: логика, мир, сущности, VFX, UI
-src/*.css               оформление; часть CSS импортируется из JS
+styles/*.css               оформление; часть CSS импортируется из JS
 tests/*.test.js         node:test, 59 файлов
 docs/                   floors.md, RNG.md, skill-tree.md, architecture.html (устарел)
 scripts/                balance-report.mjs, generate-paper.mjs
@@ -67,12 +68,12 @@ todo/                   GDD и аудит main.js
 | --- | --- |
 | Вход и UI | `main.js`, `main-menu.js`, `skill-tree.js`, `pixel-skill-art.js`, `tree-viewport.js`, `shard-counter.js`, `light-bar-recovery.js`, `run-transition.js`, `level-diagnostics.js`, `bestiary*.js` |
 | Чистая математика | `game.js` (маршрут, прыжок, свет, камера-якорь), `camera.js`, `platformer-motion.js`, `shelf-travel.js`, `abilities.js`, `rabbit-state.js`, `threats.js`, `arena-state.js` |
-| Этажи и генерация | `floors.json`, `floor-config.js`, `placement-rules.js`, `random-manager.js`, `run-loot.js` |
+| Этажи и генерация | `config/levels/floors.json`, `floor-config.js`, `placement-rules.js`, `random-manager.js`, `run-loot.js` |
 | Мир и архитектура | `tower-hierarchy.js`, `enchanted-stairs.js`, `ancient-library.js`, `floor-gates.js`, `shelf-decorations.js`, `under-shelf-relics.js`, `window-light.js`, `stained-glass.js`, `tower-mist.js`, `tower-depth.js`, `atmospheric-focus.js`, `foreground-ruins.js`, `star-parallax.js`, `lantern-surfaces.js`, `old-wood.js`, `wood-pom.js` |
 | Секретки | `secret-road*.js`, `secret-levels.js`, `secret-transition.js`, `secret-grass.js`, `secret-vines.js`, `secret-arena-ground.js`, `secret-dirt-particles.js`, `grass-exit-particles.js` |
-| Враги и боссы | `enemies.json`, `enemy-config.js`, `enemy-factory.js`, `shadow-beast.js`, `shadow-cat.js`, `beast-knockback.js`, `beast-vitral-burst.js`, `floor-arenas.js`, `boss-flash.js`, `boss-hit-effects.js`, `arena-*.js` |
-| Предметы и угрозы | `collectibles.js` + `collectibles.json`, `interactables.json`, `springboards.js`, `falling-shadows.js`, `threat-visuals.js`, `run-loot.js` |
-| Прогрессия | `progression.js`, `skill-tree-config.js`, `skill-tree.json`, `treasury-tree.json`, `progression-balance.js` + `.json`, `skill-icons.js`, `skill-*.js` |
+| Враги и боссы | `config/enemies/enemies.json`, `enemy-config.js`, `enemy-factory.js`, `shadow-beast.js`, `shadow-cat.js`, `beast-knockback.js`, `beast-vitral-burst.js`, `floor-arenas.js`, `boss-flash.js`, `boss-hit-effects.js`, `arena-*.js` |
+| Предметы и угрозы | `collectibles.js` + `config/items/collectibles.json`, `config/items/interactables.json`, `springboards.js`, `falling-shadows.js`, `threat-visuals.js`, `run-loot.js` |
+| Прогрессия | `progression.js`, `skill-tree-config.js`, `config/progression/skill-tree.json`, `config/progression/treasury-tree.json`, `progression-balance.js` + `.json`, `skill-icons.js`, `skill-*.js` |
 | Эффекты и звук | `pickup-effects.js`, `shadow-effects.js`, `ground-shadows.js`, `vitral-*.js`, `phase-trail.js`, `orb-*.js`, `landing-effects.js`, `rabbit-*.js`, `impact-audio.js`, `catcher-*.js`, `floating-parchment.js` |
 
 Остальные `src/*.js` — небольшие VFX/декоративные модули; их роль читается по имени и по вызову из `main.js`.
@@ -117,7 +118,7 @@ z = sin(theta) * radius
 
 | Константа | Значение | Смысл |
 | --- | --- | --- |
-| `TOTAL_SECTIONS` / `END` | 140 / 139 | вычисляется из `floors.json` |
+| `TOTAL_SECTIONS` / `END` | 140 / 139 | вычисляется из `config/levels/floors.json` |
 | `ROUTE_RADIUS` | 15 | центральная дорожка |
 | `SHELF_INNER_RADIUS` / `SHELF_OUTER_RADIUS` | 13.1 / 17.0 | полка |
 | `LANE_LIMIT` | 1.2 | безопасная центральная полоса |
@@ -130,7 +131,7 @@ z = sin(theta) * radius
 - Свет — здоровье и яркость. `lightStep()`: пассивный расход 12/с, теневой урон 48/с, лечение в витраже через `vitralRecovery()`; всё масштабируется навыками (`drainScale`, `damageScale`, `maxHP`, `regen`).
 - `hpBrightness()` использует порог тени, а не 100.
 - `shelfInnerRadius(s)` — детерминированный хеш от секции; крайние полки уже центральных.
-- Провалы: `gaps` собирается из `floors.json`; `isGap(s)` и `GAP_HALF_WIDTH` используются и коллизией, и расстановкой.
+- Провалы: `gaps` собирается из `config/levels/floors.json`; `isGap(s)` и `GAP_HALF_WIDTH` используются и коллизией, и расстановкой.
 - Прыжок на врага: `canStomp(...)` требует перекрытия, движения вниз и пересечения верха цели.
 - Высота/этаж: `floorAt(s)`, `depthLight(s)`; этажи идут сверху вниз.
 
@@ -138,16 +139,16 @@ z = sin(theta) * radius
 
 | Файл | Что задаёт | Документация |
 | --- | --- | --- |
-| `src/floors.json` | этажи, секции, провалы, окна, лут, враги, тени, сундуки, бутылки, книги, пружины, угрозы, секретки, арены, свет, поворот | `docs/floors.md` |
-| `src/enemies.json` | обычные враги, боссы, профили, спавн на спирали и в аренах | `ENEMIES.md` |
-| `src/collectibles.json` | виды камней: свет, очки, цвет, размер | — |
-| `src/interactables.json` | параметры интерактивных объектов (сейчас — диапазон награды сундука) | — |
-| `src/skill-tree.json` | основное древо: `baseStats`, ветки, ноды, цены, `requires`, эффекты | `docs/skill-tree.md` |
-| `src/treasury-tree.json` | второе дерево «Сокровищница» (доход с камней) | в `docs/skill-tree.md` не описано |
-| `src/progression-balance.json` | бонус за победу | `BALANCE.md` |
-| `src/floors.json` → `seed` | сид планировки этажей | `docs/RNG.md` |
+| `config/levels/floors.json` | этажи, секции, провалы, окна, лут, враги, тени, сундуки, бутылки, книги, пружины, угрозы, секретки, арены, свет, поворот | `docs/floors.md` |
+| `config/enemies/enemies.json` | обычные враги, боссы, профили, спавн на спирали и в аренах | `ENEMIES.md` |
+| `config/items/collectibles.json` | виды камней: свет, очки, цвет, размер | — |
+| `config/items/interactables.json` | параметры интерактивных объектов (сейчас — диапазон награды сундука) | — |
+| `config/progression/skill-tree.json` | основное древо: `baseStats`, ветки, ноды, цены, `requires`, эффекты | `docs/skill-tree.md` |
+| `config/progression/treasury-tree.json` | второе дерево «Сокровищница» (доход с камней) | в `docs/skill-tree.md` не описано |
+| `config/progression/progression-balance.json` | бонус за победу | `BALANCE.md` |
+| `config/levels/floors.json` → `seed` | сид планировки этажей | `docs/RNG.md` |
 
-Правила `floors.json`: `floors` идут сверху вниз; `id` стабилен; `mode: generated | explicit`; `count` — число или `[min,max]`; `items` — точные секции; `placementRules` ограничивают соседство; ручные конфликты чинятся с `placementWarnings`. Финальная секция этажа обязательна — на ней ворота. Этажи от навыков добавляются после `baseFloors`.
+Правила `config/levels/floors.json`: `floors` идут сверху вниз; `id` стабилен; `mode: generated | explicit`; `count` — число или `[min,max]`; `items` — точные секции; `placementRules` ограничивают соседство; ручные конфликты чинятся с `placementWarnings`. Финальная секция этажа обязательна — на ней ворота. Этажи от навыков добавляются после `baseFloors`.
 
 Скилл-дерево: `baseStats` — допустимые параметры эффектов; операция ровно одна (`add`, `multiply`, `set`); `requires` задаёт зависимость; `icon` — имя из `skill-icons.js`; циклы запрещены; `progression.js` компилирует оба дерева и считает `RUN_UPGRADES` один раз на забег.
 
@@ -155,20 +156,20 @@ z = sin(theta) * radius
 
 | Задача | Куда смотреть |
 | --- | --- |
-| Добавить/изменить навык | `skill-tree.json` или `treasury-tree.json`, затем `node --test tests/progression.test.js tests/skill-tree-config.test.js` |
-| Изменить состав этажа | `floors.json`; проверить, что объекты помещаются; смотреть `LEVEL_DIAGNOSTICS` и панель «Ошибки размещения исправлены» |
-| Добавить врага | `enemies.json`: новый `id`, `model`, `profile`, `stats`; добавить в `spiral.cycle` или `arenas.bossCycle`. Новая модель/поведение — код в `enemy-factory.js` / `floor-arenas.js` |
-| Добавить угрозу | реестр в `threats.js`, модель/предупреждение в `threat-visuals.js`, затем `threats.pool` в `floors.json` |
-| Поправить экономику | `scripts/balance-report.mjs`, `BALANCE.md`, `progression-balance.json`, цены в деревьях |
+| Добавить/изменить навык | `config/progression/skill-tree.json` или `config/progression/treasury-tree.json`, затем `node --test tests/progression.test.js tests/skill-tree-config.test.js` |
+| Изменить состав этажа | `config/levels/floors.json`; проверить, что объекты помещаются; смотреть `LEVEL_DIAGNOSTICS` и панель «Ошибки размещения исправлены» |
+| Добавить врага | `config/enemies/enemies.json`: новый `id`, `model`, `profile`, `stats`; добавить в `spiral.cycle` или `arenas.bossCycle`. Новая модель/поведение — код в `enemy-factory.js` / `floor-arenas.js` |
+| Добавить угрозу | реестр в `threats.js`, модель/предупреждение в `threat-visuals.js`, затем `threats.pool` в `config/levels/floors.json` |
+| Поправить экономику | `scripts/balance-report.mjs`, `BALANCE.md`, `config/progression/progression-balance.json`, цены в деревьях |
 | Добавить эффект | класс в отдельном модуле, обновление из `frame()` или `update()`, сброс в `reset()` |
 | Поменять HUD/меню | `index.html` + соответствующий CSS; обработчики — в `main.js` / `main-menu.js` |
 | Изменить камеру | `camera.js`, ветки камеры в `frame()` (`arena`, `intro`, `won`, падение, обычный маршрут) |
 
 ## 11. Расхождения и технический долг
 
-- `README.md` описывает 12 этажей и 168 секций. Фактически в `floors.json` 10 базовых этажей, 140 секций; число может вырасти от навыка `extraFloors`.
+- `README.md` описывает 12 этажей и 168 секций. Фактически в `config/levels/floors.json` 10 базовых этажей, 140 секций; число может вырасти от навыка `extraFloors`.
 - `docs/architecture.html` — срез старой версии: 15 модулей, `style.css`, другие радиусы и константы. Для текущего кода не источник правды.
-- `docs/skill-tree.md` не перечисляет все актуальные `baseStats` (`secretRoadSlip`, `maxAirDashes`, `damageDashCancel`, `damageDashCancelWindow`, `rayJumpHeal`, `gemPoolTier`, `maxGemsPerTile`, `shardPointsMultiplier`) и не описывает `treasury-tree.json`.
+- `docs/skill-tree.md` не перечисляет все актуальные `baseStats` (`secretRoadSlip`, `maxAirDashes`, `damageDashCancel`, `damageDashCancelWindow`, `rayJumpHeal`, `gemPoolTier`, `maxGemsPerTile`, `shardPointsMultiplier`) и не описывает `config/progression/treasury-tree.json`.
 - `BALANCE.md` говорит о 27 узлах и 415 очках; сейчас `SKILLS` — 42 узла в двух деревьях. Пересчитывать через `balance-report.mjs`.
 - `main.js` остаётся монолитом: сессия, правила урона/награды, сборка мира и камера частично в нём. План развязки — `todo/main-gameplay-audit.md`.
 - Тесты на 21.11.2026 красные (27 падений). Перед выводами о регрессии сначала смотреть, падал ли конкретный тест до правки.

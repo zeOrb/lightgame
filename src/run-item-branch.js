@@ -1,4 +1,4 @@
-import branchSource from './run-item-hover-leaves.svg?raw';
+import branchSource from '../assets/items/run-item-hover-leaves.svg?raw';
 import {addLeafGlint} from './ui-leaf-glints.js';
 
 const GROW_MS=900,RETRACT_MS=160;

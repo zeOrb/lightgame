@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import {setObjectAura} from '../src/object-aura.js';
 import {createChestModel} from '../src/chest-model.js';
-import config from '../src/interactables.json' with {type:'json'};
+import config from '../config/items/interactables.json' with {type:'json'};
 
 test('any object can opt in, update and disable its aura without changing its materials',()=>{
   const material=new THREE.MeshStandardMaterial(),owner=new THREE.Mesh(new THREE.BoxGeometry(),material);

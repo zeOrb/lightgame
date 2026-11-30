@@ -2,8 +2,10 @@
   --descent-height:clamp(126px,43vh,340px);
   --descent-progress:0%;
   display:none;
-  position:fixed;
-  inset:104px auto auto max(32px,env(safe-area-inset-left));
+  /* The first diamond joins the lower left bend of the light bar. */
+  position:absolute;
+  top:44px;
+  left:-14px;
   width:8px;
   height:var(--descent-height);
   color:#f7e8bd;
@@ -11,7 +13,7 @@
   text-shadow:0 2px 2px #120d09,0 0 5px #120d09;
   pointer-events:none;
 }
-body.playing #hud:not([hidden]) + #tower-descent{display:block}
+body.playing #hud #tower-descent{display:block}
 .tower-descent__rail,.tower-descent__marks{
   position:absolute;
   inset:0;
@@ -25,7 +27,7 @@ body.playing #hud:not([hidden]) + #tower-descent{display:block}
   width:30px;
   height:54px;
   translate:-50% 0;
-  background:url('./tower-descent-tail.svg') center/100% 100% no-repeat;
+  background:url('../assets/descent/tower-descent-tail.svg') center/100% 100% no-repeat;
 }
 .tower-descent__rail::before{
   content:'';
@@ -44,7 +46,7 @@ body.playing #hud:not([hidden]) + #tower-descent{display:block}
   width:var(--descent-height);
   height:34px;
   transform:translate(-50%,-50%) rotate(90deg);
-  background:url('./tower-descent-frame.svg') center/100% 100% no-repeat;
+  background:url('../assets/descent/tower-descent-frame.svg') center/100% 100% no-repeat;
 }
 .tower-descent__tick{
   position:absolute;
@@ -63,8 +65,8 @@ body.playing #hud:not([hidden]) + #tower-descent{display:block}
   color:#fff0c7;
   font: bold 11px/20px Georgia,'Times New Roman',serif;
   text-align:center;
-  isolation:isolate;
-  z-index:2;
+  translate:none;
+  margin:-10px 0 0 -10px;
 }
 .tower-descent__stage::before{
   content:'';
@@ -77,8 +79,9 @@ body.playing #hud:not([hidden]) + #tower-descent{display:block}
   background:#211e18;
   border:1px solid #f3dfad;
   box-shadow:0 0 4px #ffe1a5,0 0 9px #dfb65b99,inset 0 0 4px #f4cf7866;
-  z-index:-1;
+  z-index:1;
 }
+.tower-descent__stage-number{position:relative;z-index:3}
 .tower-descent__stage.is-current-stage{color:#fff2d0}
 .tower-descent__stage.is-current-floor{background:none;box-shadow:none}
 .tower-descent__marker{
@@ -117,7 +120,7 @@ body.playing #hud:not([hidden]) + #tower-descent{display:block}
 @media(prefers-reduced-motion:reduce){.tower-descent__rail::before{transition:none}}
 .tower-descent__current-stage{color:#c6b48b;font-size:.8em;letter-spacing:.7px}
 @media(max-width:760px){
-  #tower-descent{top:92px;left:max(24px,env(safe-area-inset-left));font-size:13px}
+  #tower-descent{font-size:13px}
   .tower-descent__readout{min-width:130px;padding:9px 16px}
   .tower-descent__marker{width:23px;height:23px}
 }

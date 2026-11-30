@@ -69,23 +69,23 @@ msgstr "Red outline: contact damage area"
 msgid "Scale"
 msgstr "Scale"
 
-#: src/enemies.json
+#: config/enemies/enemies.json
 msgid "Shadow"
 msgstr "Shadow"
 
-#: src/enemies.json
+#: config/enemies/enemies.json
 msgid "Shadow Cat"
 msgstr "Shadow Cat"
 
-#: src/enemies.json
+#: config/enemies/enemies.json
 msgid "Shadow Fox"
 msgstr "Shadow Fox"
 
-#: src/enemies.json
+#: config/enemies/enemies.json
 msgid "Shadow Hare"
 msgstr "Shadow Hare"
 
-#: src/enemies.json
+#: config/enemies/enemies.json
 msgid "Shadow Reaper"
 msgstr "Shadow Reaper"
 

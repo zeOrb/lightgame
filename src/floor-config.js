@@ -1,6 +1,6 @@
 import {readPlacementRules,repairAuthoredPlacements,solveFloorPlacements} from './placement-rules.js';
 import {RandomManager,randomManager} from './random-manager.js';
-import config from './floors.json' with {type:'json'};
+import config from '../config/levels/floors.json' with {type:'json'};
 import {RUN_UPGRADES} from './progression.js';
 import {STEPS_PER_WALL_BAY} from './wall-layout.js';
 import {ThreatType,THREAT_TYPES} from './threat-types.js';

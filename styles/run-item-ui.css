@@ -1,7 +1,7 @@
 #run-item-choice[hidden]{display:none}
 #run-item-choice{position:fixed;inset:0;z-index:85;display:flex;align-items:flex-start;justify-content:center;padding:30px 4vw;box-sizing:border-box;overflow:auto;color:#e3e0d9;font:18px/1.5 Georgia,'Times New Roman',serif;background:linear-gradient(90deg,#08070608 15%,#08070628 45%,#08070666);backdrop-filter:blur(2px) brightness(.82)}
 #run-item-choice .run-item-panel{position:relative;box-sizing:border-box;width:min(640px,53vw);margin:auto 0;padding:26px 24px 22px;text-align:center;border:3px solid transparent;border-radius:25px 9px 25px 9px;isolation:isolate}
-#run-item-choice .run-item-panel:before{content:'';position:absolute;left:50%;top:-38px;transform:translateX(-50%);width:min(330px,80%);height:76px;background:url('./run-item-flourish.svg') center/contain no-repeat;pointer-events:none}
+#run-item-choice .run-item-panel:before{content:'';position:absolute;left:50%;top:-38px;transform:translateX(-50%);width:min(330px,80%);height:76px;background:url('../assets/items/run-item-flourish.svg') center/contain no-repeat;pointer-events:none}
 #run-item-choice .run-item-panel:after{content:none}
 #run-item-choice h2{font:400 clamp(25px,2.5vw,35px)/1.2 Georgia,serif;letter-spacing:.05em;margin:15px 0 15px;color:#f0ede6}
 #run-item-choice .run-item-ornament,#run-item-choice .run-item-note{display:none}
@@ -21,7 +21,7 @@
 @keyframes run-item-diamond-awaken{0%{transform:rotate(45deg) scale(1)}45%{transform:rotate(51deg) scale(1.13)}100%{transform:rotate(45deg) scale(1.06)}}
 @keyframes run-item-diamond-glint{0%{opacity:0;background-position:100% 0}35%{opacity:.8}100%{opacity:0;background-position:0% 0}}
 
-#run-item-choice .run-item-effect{grid-area:effect;align-self:start;text-align:right;font-size:15px;line-height:1.4;color:#d4d0c5}
+#run-item-choice .run-item-effect{grid-area:effect;align-self:start;text-align:left;font-size:15px;line-height:1.4;color:#d4d0c5}
 #run-item-choice .run-item-reroll{margin-top:21px;padding:8px 23px;font-size:16px;background:#0f0d09b0;border-width:2px;border-radius:12px 4px 12px 4px}
 #run-item-choice button:disabled{opacity:.35;cursor:default;box-shadow:none}
 @media(max-width:1000px){#run-item-choice{padding:25px 3vw}#run-item-choice .run-item-panel{width:min(590px,65vw);padding:24px 18px}#run-item-choice .run-item-option{grid-template-columns:62px minmax(0,1fr);grid-template-areas:'icon name' 'icon effect';gap:2px 12px;padding:14px}#run-item-choice .run-item-name{font-size:19px}}
@@ -54,45 +54,29 @@
 #run-item-choice .run-item-option[data-leaves="4"] .run-item-icon:before{mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M8%2018C6%2029%208%2039%2016%2045C22%2049%2026%2047%2024%2044C22%2042%2020%2045%2022%2046M29%2056C41%2059%2052%2053%2056%2042C58%2036%2057%2029%2054%2030C51%2031%2053%2035%2055%2034%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M8%2025Q0%2021%204%2015Q11%2018%208%2025M10%2036Q2%2035%205%2042Q12%2044%2010%2036M16%2044Q12%2052%2020%2051Q24%2047%2016%2044M37%2056Q39%2064%2045%2058Q44%2052%2037%2056M49%2051Q55%2058%2058%2050Q56%2044%2049%2051M56%2042Q64%2040%2060%2034Q54%2034%2056%2042%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;transform:rotate(0deg)}
 
 
-#run-item-choice .run-item-frame{position:absolute;inset:-15px;z-index:-1;pointer-events:none;mask:url('./run-item-frame-fade.svg') center/100% 100% no-repeat}
+#run-item-choice .run-item-frame{position:absolute;inset:-15px;z-index:-1;pointer-events:none;mask:url('../assets/items/run-item-frame-fade.svg') center/100% 100% no-repeat}
 #run-item-choice .run-item-frame:before{content:'';position:absolute;inset:12px;border:3px solid #baa16c90;border-radius:25px 9px 25px 9px;background:linear-gradient(180deg,#272014ef,#100f0af2 50%,#050504fa);box-shadow:0 12px 65px #0009,inset 0 0 0 2px #100d09,inset 0 0 0 3px #baa16c35}
-#run-item-choice .run-item-frame-corner{position:absolute;width:108px;height:108px;background:url('./run-item-frame-corner.svg') center/contain no-repeat;filter:drop-shadow(0 0 3px #d4b57622)}
+#run-item-choice .run-item-frame-corner{position:absolute;width:108px;height:108px;background:url('../assets/items/run-item-frame-corner.svg') center/contain no-repeat;filter:drop-shadow(0 0 3px #d4b57622)}
 #run-item-choice .run-item-frame-corner.top-left{top:3px;left:3px}
 #run-item-choice .run-item-frame-corner.top-right{top:3px;right:3px;transform:rotate(90deg)}
 #run-item-choice .run-item-frame-corner.bottom-right{bottom:53px;right:3px;transform:rotate(180deg)}
 #run-item-choice .run-item-frame-corner.bottom-left{bottom:53px;left:3px;transform:rotate(-90deg)}
-#run-item-choice .run-item-frame:after{content:'';position:absolute;bottom:49px;left:50%;transform:translateX(-50%);width:min(200px,45%);height:40px;background:url('./run-item-frame-base.svg') center/contain no-repeat;filter:drop-shadow(0 0 3px #d4b57633)}
-#run-item-choice .run-item-frame-side{position:absolute;width:28px;height:96px;background:url('./run-item-frame-side.svg') center/contain no-repeat;pointer-events:none}
+#run-item-choice .run-item-frame-side{position:absolute;width:28px;height:96px;background:url('../assets/items/run-item-frame-side.svg') center/contain no-repeat;pointer-events:none}
 #run-item-choice .run-item-frame-side.left{left:2px;top:34%}
 #run-item-choice .run-item-frame-side.right{right:2px;top:48%;transform:scaleX(-1)}
 
 /* Rarity-tinted metalwork, attached to the card's existing frame. */
 #run-item-choice .run-item-option{--card-metal:var(--rarity-color,#d8bd7e);border-radius:22px;border-color:color-mix(in srgb,var(--card-metal) 62%,transparent);background:radial-gradient(ellipse at 6% 50%,color-mix(in srgb,var(--card-metal) 10%,transparent),transparent 62%),#100f0cf2;box-shadow:inset 0 0 18px #0003}
 #run-item-choice .run-item-option:after{inset:5px;border:1px solid color-mix(in srgb,var(--card-metal) 22%,transparent);border-radius:15px;background:none}
-#run-item-choice .run-item-card-trim{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;color:var(--card-metal)}
-#run-item-choice .run-item-card-trim:before{content:'';position:absolute;inset:0;box-sizing:border-box;border:5px solid color-mix(in srgb,var(--card-metal) 35%,transparent);border-radius:20px}
-#run-item-choice .run-item-card-trim>i{position:absolute;width:160px;height:64px;background:currentColor;mask:url('./run-item-card-filigree.svg') center/contain no-repeat;opacity:.8;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--card-metal) 25%,transparent));transition:opacity .3s ease-in-out,filter .3s ease-in-out}
-#run-item-choice .run-item-card-trim>.upper{top:-17px;right:-13px}
-#run-item-choice .run-item-card-trim>.lower{bottom:-17px;left:-13px;transform:rotate(180deg)}
 #run-item-choice .run-item-option .run-item-icon{background:linear-gradient(135deg,color-mix(in srgb,var(--card-metal) 22%,#17140d),#17140d);border-color:color-mix(in srgb,var(--card-metal) 80%,#fff2ce)}
 #run-item-choice .run-item-option[data-active]{border-color:var(--card-metal);outline-color:color-mix(in srgb,var(--card-metal) 60%,transparent);background:radial-gradient(ellipse at 6% 50%,color-mix(in srgb,var(--card-metal) 17%,transparent),transparent 68%),#17140ef5;box-shadow:0 0 17px color-mix(in srgb,var(--card-metal) 22%,transparent),inset 0 0 20px color-mix(in srgb,var(--card-metal) 5%,transparent)}
-#run-item-choice .run-item-option[data-active] .run-item-card-trim>i{opacity:1;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--card-metal) 55%,transparent))}
-@media(prefers-reduced-motion:reduce){#run-item-choice .run-item-card-trim>i{transition:none}}
-
-/* Different leaf silhouettes on each card; upper and lower branches also differ. */
-#run-item-choice .run-item-option[data-trim="0"] .run-item-card-trim>.lower,
-#run-item-choice .run-item-option[data-trim="1"] .run-item-card-trim>.upper{mask-image:url('./run-item-card-filigree-wide.svg')}
-#run-item-choice .run-item-option[data-trim="1"] .run-item-card-trim>.lower,
-#run-item-choice .run-item-option[data-trim="2"] .run-item-card-trim>.upper{mask-image:url('./run-item-card-filigree-sprigs.svg')}
 /* Borderless item cards. */
 #run-item-choice .run-item-option,
 #run-item-choice .run-item-option:not([data-rarity=common]),
 #run-item-choice .run-item-option[data-active],
 #run-item-choice .run-item-option:not([data-rarity=common])[data-active]{border-color:transparent;outline:none;box-shadow:none}
 #run-item-choice .run-item-option:after,
-#run-item-choice .run-item-card-trim:before,
 #run-item-choice .run-item-rim-sweep{display:none}
-#run-item-choice .run-item-card-trim{display:none}
 /* Item choices sit directly on the shared panel background. */
 #run-item-choice .run-item-option,
 #run-item-choice .run-item-option:not([data-rarity=common]),
@@ -100,7 +84,7 @@
 #run-item-choice .run-item-option:not([data-rarity=common])[data-active]{background:transparent;box-shadow:none}
 #run-item-choice .run-item-option:before{display:none}
 /* A leaf underline and a soft local glow identify the active choice. */
-#run-item-choice .run-item-option:after{content:'';display:block;inset:auto 18px 3px 101px;height:28px;border:0;border-radius:0;background:var(--card-metal);mask:url('./run-item-hover-leaves.svg') left center/100% 100% no-repeat;opacity:0;transform:translateY(3px) scaleX(.94);transform-origin:left center;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--card-metal) 40%,transparent));transition:opacity .28s ease-in-out,transform .32s ease-in-out}
+#run-item-choice .run-item-option:after{content:'';display:block;inset:auto 18px 3px 101px;height:28px;border:0;border-radius:0;background:var(--card-metal);mask:url('../assets/items/run-item-hover-leaves.svg') left center/100% 100% no-repeat;opacity:0;transform:translateY(3px) scaleX(.94);transform-origin:left center;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--card-metal) 40%,transparent));transition:opacity .28s ease-in-out,transform .32s ease-in-out}
 #run-item-choice .run-item-option[data-active],
 #run-item-choice .run-item-option:not([data-rarity=common])[data-active]{background:radial-gradient(ellipse at 22% 55%,color-mix(in srgb,var(--card-metal) 9%,transparent),transparent 72%);box-shadow:none;outline:none}
 #run-item-choice .run-item-option[data-active]:after{opacity:.85;transform:translateY(0) scaleX(1)}
@@ -127,16 +111,14 @@
 
 #run-item-choice .run-item-option:not([data-active]):before,#run-item-choice .run-item-option:not([data-active]):after{opacity:0;transition:none}
 #run-item-choice .run-item-frame:before{border-bottom-color:transparent}
-#run-item-choice .run-item-frame-corner.bottom-left,#run-item-choice .run-item-frame-corner.bottom-right{background-image:url('./run-item-frame-lower.svg');opacity:.65}
-#run-item-choice .run-item-frame:after{opacity:.55;mask:linear-gradient(to bottom,#000 10%,#0009 55%,transparent 100%)}
+#run-item-choice .run-item-frame-corner.bottom-left,#run-item-choice .run-item-frame-corner.bottom-right{background-image:url('../assets/items/run-item-frame-lower.svg');opacity:.65}
 /* Native hover/focus must never resurrect the old rectangular button presentation. */
 #run-item-choice button.run-item-option:is(:hover,:focus,:focus-visible,.has-input-focus),
 #run-item-choice button.run-item-option:not([data-rarity=common]):is(:hover,:focus,:focus-visible,.has-input-focus){border-color:transparent;background:transparent;outline:none;box-shadow:none}
 /* End the side rails at the raised lower corner ornaments. */
 #run-item-choice .run-item-frame:before{mask:linear-gradient(#000 0 0) center/calc(100% - 12px) 100% no-repeat,linear-gradient(to bottom,#000 0 calc(100% - 52px),transparent calc(100% - 52px)) center/100% 100% no-repeat}
-#run-item-choice .run-item-frame:after{content:none;display:none}
 /* Quiet prismatic seams separate choices without competing with selection foliage. */
-#run-item-choice .run-item-divider{flex-shrink:0;height:10px;width:72%;margin:-5px auto;pointer-events:none;background:url('./run-item-divider.svg') center/100% 100% no-repeat}
+#run-item-choice .run-item-divider{flex-shrink:0;height:10px;width:72%;margin:-5px auto;pointer-events:none;background:url('../assets/items/run-item-divider.svg') center/100% 100% no-repeat}
 body:has(#run-item-choice:not([hidden])) #modal{visibility:hidden;pointer-events:none}
 /* Balance the separator between the content, compensating for the hover foliage space. */
 #run-item-choice .run-item-divider{transform:translateY(-7px);height:12px}
@@ -153,11 +135,11 @@ body:has(#run-item-choice:not([hidden])) #modal{visibility:hidden;pointer-events
 #run-item-choice .run-item-divider:nth-of-type(even){background-position:center;transform:translateY(-5px) scaleX(-1)}
 #run-item-choice h2{margin-bottom:5px}
 #run-item-choice .run-item-divider{height:20px}
-#run-item-choice .run-item-divider:nth-of-type(even){background-image:url('./run-item-divider-alt.svg');transform:translateY(-5px)}
+#run-item-choice .run-item-divider:nth-of-type(even){background-image:url('../assets/items/run-item-divider-alt.svg');transform:translateY(-5px)}
 /* Open, fading cartouche for reroll; the label stays fully readable. */
 #run-item-choice .run-item-reroll{position:relative;isolation:isolate;display:block;width:min(340px,100%);min-height:76px;margin:15px auto 0;padding:24px 42px;border:0;border-radius:0;background:none;color:#dfc994;box-shadow:none;outline:none;transition:color .25s ease-in-out,text-shadow .25s ease-in-out}
 #run-item-choice .run-item-reroll:before{content:'';position:absolute;inset:6px -10px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,#cfaf7020,transparent 68%);opacity:.35;transition:opacity .3s ease-in-out}
-#run-item-choice .run-item-reroll:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('./run-item-reroll-ornament.svg') center/100% 100% no-repeat;opacity:.7;filter:drop-shadow(0 0 3px #d9b87322);transition:opacity .3s ease-in-out,filter .3s ease-in-out}
+#run-item-choice .run-item-reroll:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('../assets/items/run-item-reroll-ornament.svg') center/100% 100% no-repeat;opacity:.7;filter:drop-shadow(0 0 3px #d9b87322);transition:opacity .3s ease-in-out,filter .3s ease-in-out}
 #run-item-choice .run-item-reroll:is(:hover,:focus,:focus-visible,.has-input-focus){border:0;background:none;outline:none;box-shadow:none}
 #run-item-choice .run-item-reroll:not(:disabled):is(:hover,:focus-visible,.has-input-focus){color:#fff0c9;text-shadow:0 0 10px #e5c37d55}
 #run-item-choice .run-item-reroll:not(:disabled):is(:hover,:focus-visible,.has-input-focus):before{opacity:1}
@@ -209,7 +191,7 @@ body:has(#run-item-choice:not([hidden])) #modal{visibility:hidden;pointer-events
 @media(max-width:1000px){#run-item-choice .run-item-branch{left:39px;width:min(360px,calc(100% - 60px))}}
 /* Hand-shaped side rails: tiny clean bends, with fixed-width geometry at every height. */
 #run-item-choice .run-item-frame:before{border-left-color:transparent;border-right-color:transparent;box-shadow:0 12px 65px #0009;mask:none}
-#run-item-choice .run-item-frame-rail{position:absolute;top:90px;bottom:65px;width:28px;background:url('./run-item-frame-rail.svg') center/100% 100% no-repeat;pointer-events:none}
+#run-item-choice .run-item-frame-rail{position:absolute;top:90px;bottom:65px;width:28px;background:url('../assets/items/run-item-frame-rail.svg') center/100% 100% no-repeat;pointer-events:none}
 #run-item-choice .run-item-frame-rail.left{left:0}
 #run-item-choice .run-item-frame-rail.right{right:0;transform:scaleX(-1)}
 /* Avoid stacking the final choice's foliage allowance with another footer gap. */

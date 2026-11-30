@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import config from '../src/skill-tree.json' with {type:'json'};
+import config from '../config/progression/skill-tree.json' with {type:'json'};
 import {compileSkillTree,evaluateSkillEffects} from '../src/skill-tree-config.js';
 import {cleanProgress,skillStats} from '../src/progression.js';
 

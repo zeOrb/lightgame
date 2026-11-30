@@ -1,7 +1,7 @@
 import {route,ROUTE_RADIUS, END, GAP_HALF_WIDTH, ROUTE_ANGLE, SHELF_HALF_ANGLE, SHELF_OUTER_RADIUS, shelfInnerRadius, clamp } from './game.js';
 
 import {ThreatType} from './threat-types.js';
-import threatSettings from './threat-settings.json' with {type:'json'};
+import threatSettings from '../config/threats/threat-settings.json' with {type:'json'};
 export {ThreatType} from './threat-types.js';
 export const ThreatInfo=Object.freeze({
   [ThreatType.VINE_TRAP]:{name:"Vine Trap",damage:threatSettings.types['vine-trap'].damage,hint:"Venom Vines · wait for them to retract, jump over, or use Phasing."},

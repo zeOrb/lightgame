@@ -1,5 +1,5 @@
-import catalogs from './locales.generated.json' with {type:'json'};
-import terms from './game-terms.json' with {type:'json'};
+import catalogs from '../config/localization/locales.generated.json' with {type:'json'};
+import terms from '../config/localization/game-terms.json' with {type:'json'};
 export const messages=catalogs;
 export const GAME_TERMS=terms;
 const termIds=new Map(Object.keys(terms).flatMap(id=>[[id,id],[id.toLowerCase(),id]]));

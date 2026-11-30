@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {RandomManager} from '../src/random-manager.js';
 import {rollChestRewards,registerChestReward,chooseChestTier} from '../src/chest-rewards.js';
-import config from '../src/interactables.json' with {type:'json'};
+import config from '../config/items/interactables.json' with {type:'json'};
 test('tiers roll reproducible rewards within their configured ranges',()=>{
   const rng=new RandomManager('test');
   for(const tier of Object.values(config.chest.tiers)){

@@ -1,6 +1,6 @@
 # Враги и боссы
 
-Настройки находятся в `src/enemies.json`.
+Настройки находятся в `config/enemies/enemies.json`.
 
 - `appearance`: общий цвет тела и глаз.
 - `profiles`: общие характеристики обычных врагов (`animal`) и боссов (`boss`).

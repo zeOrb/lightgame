@@ -1,6 +1,6 @@
 # Игровые термины
 
-Список терминов, привязка к статам и цвета: `src/game-terms.json`. Переводы: `locales/en/terms.po`, `locales/ru/terms.po`; шаблон: `locales/templates/terms.pot`. У каждого термина контекст `term.ID`, поэтому название характеристики не конфликтует с одноимённым навыком или кнопкой.
+Список терминов, привязка к статам и цвета: `config/localization/game-terms.json`. Переводы: `locales/en/terms.po`, `locales/ru/terms.po`; шаблон: `locales/templates/terms.pot`. У каждого термина контекст `term.ID`, поэтому название характеристики не конфликтует с одноимённым навыком или кнопкой.
 
 ## Использование
 

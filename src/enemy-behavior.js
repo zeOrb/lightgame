@@ -1,5 +1,5 @@
 import {JumpAction} from './monster.js';
-import config from './enemy-state-trees.json' with {type:'json'};
+import config from '../config/enemies/enemy-state-trees.json' with {type:'json'};
 import {StateTree,validateStateTree} from './state-tree.js';
 const conditions={
  'player-near':(c,n)=>Math.abs(c.playerS-c.enemy.s)<=n.sections&&Math.hypot(c.dx,c.dz)<=n.radius&&Math.abs(c.dy)<=n.verticalRange

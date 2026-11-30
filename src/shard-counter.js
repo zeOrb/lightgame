@@ -1,5 +1,5 @@
 import {tr,onLanguageChange} from './i18n.js';
-import './shard-counter.css';
+import '../styles/shard-counter.css';
 import {Color} from 'three';
 
 export class ShardCounter {

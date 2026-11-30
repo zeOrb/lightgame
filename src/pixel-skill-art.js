@@ -3,7 +3,7 @@ import {createPixelSun,SUN_SPRITE_GRID,SUN_PIXEL} from './pixel-sun.js';
 import {skillIcon} from './skill-icons.js';
 import {SKILLS,ROOT_SKILL,SKILL_BRANCH_COUNT,SKILL_MAP_SIZE} from './progression.js';
 import {FrameClock} from './frame-clock.js';
-import gemsConfig from './collectibles.json' with {type:'json'};
+import gemsConfig from '../config/items/collectibles.json' with {type:'json'};
 // U wraps once around the four edges; this keeps the shine attached to the rim.
 const SOLID_UNAFFORDABLE_BRANCH=true;
 export function diamondUV(u,radius){

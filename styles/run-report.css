@@ -4,7 +4,7 @@
 .run-report .run-summary-panel{box-sizing:border-box;width:min(100%,1060px);margin:auto;padding:28px 40px;text-align:center;border:3px solid #b9a06a99;border-radius:26px 8px;background:linear-gradient(130deg,#302619f5,#100f0df7 60%);box-shadow:0 20px 80px #000b,inset 0 0 0 5px #100d0999;animation:summary-enter .45s ease-in-out both}
 .run-report h2{margin:0;color:#ede1be;font:400 clamp(26px,3vw,38px) Georgia,serif;letter-spacing:.04em}
 .run-report h3{margin:18px 0 7px;color:#cdb989;font:400 19px Georgia,serif;text-align:left}
-.summary-ornament{height:29px;margin:6px auto;background:url('./menu-flourish.svg') center/contain no-repeat;width:min(370px,90%)}
+.summary-ornament{height:29px;margin:6px auto;background:url('../assets/menu/menu-flourish.svg') center/contain no-repeat;width:min(370px,90%)}
 .summary-outcome{color:#a99c80;font-size:14px;margin:2px 0 19px}
 .summary-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:14px 0;border-block:1px solid #b9a06a33}
 .summary-metrics strong{display:block;color:#e1c77f;font-size:27px;font-weight:400;font-variant-numeric:tabular-nums}.summary-metrics span{font-size:13px;color:#b4aa96}

@@ -2,8 +2,8 @@ import {PAD_DEFAULTS} from './gamepad-input.js';
 import {gamepadIcon} from './gamepad-icons.js';
 import {normalizeSettings,assignBinding,canonicalKey,DEFAULT_BINDINGS,RESOLUTIONS} from './settings-store.js';
 import {translate,setLanguage,localizeDOM,tr} from './i18n.js';
-import './settings.css';
-import './gold-controls.css';
+import '../styles/settings.css';
+import '../styles/gold-controls.css';
 const STORAGE='sunny.settings.v1';
 let raw;try{raw=JSON.parse(localStorage.getItem(STORAGE)||'{}');}catch{}
 export const preferences=normalizeSettings(raw);

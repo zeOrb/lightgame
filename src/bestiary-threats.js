@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import settings from './threat-settings.json' with {type:'json'};
+import settings from '../config/threats/threat-settings.json' with {type:'json'};
 import {ThreatType,ThreatInfo,threatState,platformMotion} from './threats.js';
 import {ThreatVisuals} from './threat-visuals.js';
 

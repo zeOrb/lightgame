@@ -1,4 +1,4 @@
-import catalog from './threat-presets.json' with {type:'json'};
+import catalog from '../config/threats/threat-presets.json' with {type:'json'};
 import {THREAT_TYPES} from './threat-types.js';
 
 function checkPool(pool,valid,label,allowEmpty=false){

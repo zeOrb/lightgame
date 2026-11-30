@@ -7,7 +7,7 @@ import {ROUTE_RADIUS,ROUTE_ANGLE} from './game.js';
 import {createBestiaryPedestal,addBestiaryShaft} from './bestiary-pedestal.js';
 import {createBestiaryBackdrop} from './bestiary-backdrop.js';
 import {bestiaryFog} from './bestiary-fog.js';
-import './bestiary.css';
+import '../styles/bestiary.css';
 import {BESTIARY_THREATS,createThreatExhibit} from './bestiary-threats.js';
 
 export function initializeBestiary(){

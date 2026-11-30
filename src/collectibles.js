@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import config from './collectibles.json' with {type:'json'};
+import config from '../config/items/collectibles.json' with {type:'json'};
 import {createVisualRandom} from './random-manager.js';
 
 const random=createVisualRandom('gem-idle'),clock={value:0},assets=new Map();

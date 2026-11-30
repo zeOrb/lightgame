@@ -3,7 +3,7 @@ import {RandomManager} from './random-manager.js';
 import {summarySeries,summaryCurve} from './run-summary-chart.js';
 import {tr,onLanguageChange} from './i18n.js';
 import {renderLocalized} from './localized-text.js';
-import './run-report.css';
+import '../styles/run-report.css';
 const NS='http://www.w3.org/2000/svg';
 const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const svgNode=(tag,attrs={})=>{const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};

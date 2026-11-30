@@ -1,5 +1,5 @@
 import {tr} from './i18n.js';
-import './combo-hud.css';
+import '../styles/combo-hud.css';
 export class ComboHUD {
   constructor(parent){
     this.element=document.createElement('div');this.element.id='combo-hud';this.element.hidden=true;

@@ -1,5 +1,5 @@
 import {readFileSync,writeFileSync} from 'node:fs';
-const file=new URL('../src/torn-paper.svg',import.meta.url);
+const file=new URL('../assets/frames/torn-paper.svg',import.meta.url);
 const hash=(x,y)=>{let h=Math.imul(x+17,374761393)^Math.imul(y+71,668265263);h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967296;};
 function noise(x,y){const ix=Math.floor(x),iy=Math.floor(y);let u=x-ix,v=y-iy;u=u*u*(3-2*u);v=v*v*(3-2*v);const mix=(a,b,t)=>a+(b-a)*t;return mix(mix(hash(ix,iy),hash(ix+1,iy),u),mix(hash(ix,iy+1),hash(ix+1,iy+1),u),v);}
 let tiles='<g shape-rendering="crispEdges" mask="url(#texture-interior)">';

@@ -5,7 +5,7 @@ import gettext from 'gettext-parser';
 import {readCatalogGroup} from './locale-categories.mjs';
 
 export const localesDirectory=fileURLToPath(new URL('../locales/',import.meta.url));
-const destination=new URL('../src/locales.generated.json',import.meta.url);
+const destination=new URL('../config/localization/locales.generated.json',import.meta.url);
 export function parseCatalog(source){
   const po=gettext.po.parse(source,{validation:true}),entries=new Map();
   for(const [context,translations] of Object.entries(po.translations)){

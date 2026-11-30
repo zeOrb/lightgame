@@ -11,7 +11,7 @@ export const CATALOG_CATEGORIES=Object.freeze({
 const names=new Set(),descriptions=new Set(),skillOrder=new Map(),sharedDescriptions=new Map();
 let nextSkillOrder=0;
 for(const file of ['skill-tree.json','treasury-tree.json']){
-  const config=JSON.parse(readFileSync(new URL('../src/'+file,import.meta.url),'utf8'));
+  const config=JSON.parse(readFileSync(new URL('../config/progression/'+file,import.meta.url),'utf8'));
   for(const node of [config.root,...config.branches.flatMap(branch=>[branch,...branch.nodes])]){
     if(node.name)names.add(node.name);if(node.description)descriptions.add(node.description);
     if(node.name&&!skillOrder.has(node.name))skillOrder.set(node.name,nextSkillOrder++);
@@ -35,7 +35,7 @@ export function categoryForEntry(entry){
   if(entry.msgctxt?.startsWith('hud.'))return 'gameplay';
   if(entry.msgctxt)return 'settings';
   if(entry.comments?.reference?.includes('src/settings.js'))return 'settings';
-  if(entry.comments?.reference?.includes('src/bestiary.js')||entry.comments?.reference?.includes('src/enemies.json'))return 'bestiary';
+  if(entry.comments?.reference?.includes('src/bestiary.js')||entry.comments?.reference?.includes('config/enemies/enemies.json'))return 'bestiary';
   return 'gameplay';
 }
 export function readCatalogGroup(directory,extension){

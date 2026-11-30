@@ -1,7 +1,7 @@
 import {Preparation} from './preparation.js';
 import {localizeDOM,tr} from './i18n.js';
 import {preferences,t} from './settings.js';
-import './bootstrap.css';
+import '../styles/bootstrap.css';
 import {initializeMenuBackground} from './menu-background.js';
 initializeMenuBackground();
 localizeDOM();document.getElementById('intro-settings').textContent=t('settings');

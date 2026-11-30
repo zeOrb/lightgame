@@ -5,9 +5,9 @@ import {fileURLToPath} from 'node:url';
 const root=new URL('../',import.meta.url),read=file=>readFileSync(new URL(file,root),'utf8');
 const template=readCatalogGroup(fileURLToPath(new URL('locales/templates/',root)),'pot');
 template.translations['']??={};
-for(const [id,term] of Object.entries(JSON.parse(read('src/game-terms.json')))){
+for(const [id,term] of Object.entries(JSON.parse(read('config/localization/game-terms.json')))){
   const context='term.'+id;template.translations[context]??={};
-  template.translations[context][term.source]={msgctxt:context,msgid:term.source,msgstr:[''],comments:{reference:'src/game-terms.json',extracted:'Use {'+id+'} in messages. Lowercase aliases are also supported; explicit runtime values take precedence.'}};
+  template.translations[context][term.source]={msgctxt:context,msgid:term.source,msgstr:[''],comments:{reference:'config/localization/game-terms.json',extracted:'Use {'+id+'} in messages. Lowercase aliases are also supported; explicit runtime values take precedence.'}};
 }
 function add(text,reference){
   if(!text||/[<>]/.test(text))return;
@@ -34,7 +34,7 @@ for(const file of files){
   visit(ast);
 }
 for(const file of ['index.html',...files])for(const match of read(file).matchAll(/data-i18n(?:-(?:aria-label|title|content))?="([^"]+)"/g))add(match[1],file);
-for(const file of ['src/run-items.json','src/skill-tree.json','src/treasury-tree.json','src/enemies.json','src/collectibles.json','src/floors.json']){
+for(const file of ['config/items/run-items.json','config/progression/skill-tree.json','config/progression/treasury-tree.json','config/enemies/enemies.json','config/items/collectibles.json','config/levels/floors.json']){
   function visit(value){if(!value||typeof value!=='object')return;for(const [key,item] of Object.entries(value)){if(['name','description'].includes(key)&&typeof item==='string')add(item,file);else if(typeof item==='object')visit(item);}}
   visit(JSON.parse(read(file)));
 }

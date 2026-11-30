@@ -1,4 +1,4 @@
-import defaults from './combo.json' with {type:'json'};
+import defaults from '../config/gameplay/combo.json' with {type:'json'};
 
 const groundActions=new Set(['gem','vitral']);
 

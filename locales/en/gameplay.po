@@ -9,7 +9,7 @@ msgstr ""
 "X-Sunny-Category: Игровые сообщения и HUD\n"
 "X-Source-Language: en\n"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "2 more floors: 16 in total."
 msgstr "2 more floors: 16 in total."
 
@@ -25,7 +25,7 @@ msgstr "A gap in the staircase. Falling into it ends the run."
 msgid "All runs"
 msgstr "All runs"
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Amber Magnet"
 msgstr "Amber Magnet"
 
@@ -41,7 +41,7 @@ msgstr "Arena cleared"
 msgid "Automatic level corrections"
 msgstr "Automatic level corrections"
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Azure Feather"
 msgstr "Azure Feather"
 
@@ -49,7 +49,7 @@ msgstr "Azure Feather"
 msgid "Back"
 msgstr "Back"
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Bright Dew"
 msgstr "Bright Dew"
 
@@ -81,7 +81,7 @@ msgstr "Choose an item"
 msgid "Collected items"
 msgstr "Collected items"
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Common"
 msgstr "Common"
 
@@ -105,15 +105,15 @@ msgstr "Controls reversed"
 msgid "Crystal awakened"
 msgstr "Crystal awakened"
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Damage taken −10%."
 msgstr "Damage taken −10%."
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Dash cooldown −10%."
 msgstr "Dash cooldown −10%."
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Dash distance +15%."
 msgstr "Dash distance +15%."
 
@@ -213,11 +213,11 @@ msgstr "For this run · effects stack"
 msgid "Forward"
 msgstr "Forward"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Full Shards"
 msgstr "Full Shards"
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Gem collection range +0.35."
 msgstr "Gem collection range +0.35."
 
@@ -249,11 +249,11 @@ msgstr "Glints: 0"
 msgid "Guardian · {hp} / {maxHP} · Enemies: {count}"
 msgstr "Guardian · {hp} / {maxHP} · Enemies: {count}"
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Healing in stained-glass light +20%."
 msgstr "Healing in stained-glass light +20%."
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Honey Shard"
 msgstr "Honey Shard"
 
@@ -261,7 +261,7 @@ msgstr "Honey Shard"
 msgid "In the sunset light"
 msgstr "In the sunset light"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Initial jump force +15%."
 msgstr "Initial jump force +15%."
 
@@ -281,7 +281,7 @@ msgstr "Item acquired"
 msgid "Jump"
 msgstr "Jump"
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Jump strength +8%."
 msgstr "Jump strength +8%."
 
@@ -305,19 +305,19 @@ msgstr "Learn “{skill}”"
 msgid "Left"
 msgstr "Left"
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Legendary"
 msgstr "Legendary"
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Light restored by each gem +5."
 msgstr "Light restored by each gem +5."
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Maximum Light +20. Restore 20 Light."
 msgstr "Maximum Light +20. Restore 20 Light."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Maximum Light +25 HP."
 msgstr "Maximum Light +25 HP."
 
@@ -325,15 +325,15 @@ msgstr "Maximum Light +25 HP."
 msgid "Missing step"
 msgstr "Missing step"
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Moon Clover"
 msgstr "Moon Clover"
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Movement speed +10%."
 msgstr "Movement speed +10%."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Movement speed along the spiral +15%."
 msgstr "Movement speed along the spiral +15%."
 
@@ -341,7 +341,7 @@ msgstr "Movement speed along the spiral +15%."
 msgid "Moving step"
 msgstr "Moving step"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Next run: 2 more floors with shelves and hazards."
 msgstr "Next run: 2 more floors with shelves and hazards."
 
@@ -365,19 +365,19 @@ msgstr "Owned: {count}"
 msgid "PATH TO THE CRYSTAL"
 msgstr "PATH TO THE CRYSTAL"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Passive Light drain reduced by 18%."
 msgstr "Passive Light drain reduced by 18%."
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Passive Light loss −10%."
 msgstr "Passive Light loss −10%."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Phasing cooldown recovers 25% faster."
 msgstr "Phasing cooldown recovers 25% faster."
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Phasing distance +20%."
 msgstr "Phasing distance +20%."
 
@@ -405,7 +405,7 @@ msgstr "Points: {points} · {time}"
 msgid "Potion trap"
 msgstr "Potion trap"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Press Jump in midair for one extra jump."
 msgstr "Press Jump in midair for one extra jump."
 
@@ -413,7 +413,7 @@ msgstr "Press Jump in midair for one extra jump."
 msgid "Progression points: {points}"
 msgstr "Progression points: {points}"
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Quick Prism"
 msgstr "Quick Prism"
 
@@ -421,7 +421,7 @@ msgstr "Quick Prism"
 msgid "RUN ENDED"
 msgstr "RUN ENDED"
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Rare"
 msgstr "Rare"
 
@@ -441,7 +441,7 @@ msgstr "Reverses controls or slows movement for a short time."
 msgid "Right"
 msgstr "Right"
 
-#: src/collectibles.json
+#: config/items/collectibles.json
 msgid "Ruby"
 msgstr "Ruby"
 
@@ -497,11 +497,11 @@ msgstr "Shadow patch"
 msgid "Shadow threshold: 30% Light"
 msgstr "Shadow threshold: 30% Light"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Shards restore 12 more HP."
 msgstr "Shards restore 12 more HP."
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Silver Shell"
 msgstr "Silver Shell"
 
@@ -517,7 +517,7 @@ msgstr "Slowed by refraction"
 msgid "Space"
 msgstr "Space"
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Spring Leaf"
 msgstr "Spring Leaf"
 
@@ -541,7 +541,7 @@ msgstr "Stained-glass breakthrough · shadow dispelled!"
 msgid "Stained-glass crossing"
 msgstr "Stained-glass crossing"
 
-#: src/skill-tree.json
+#: config/progression/skill-tree.json
 msgid "Stained-glass healing is 30% faster."
 msgstr "Stained-glass healing is 30% faster."
 
@@ -553,7 +553,7 @@ msgstr "Stained-glass light · healing accelerates while you stay in the light"
 msgid "Statistics"
 msgstr "Statistics"
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Steady Flame"
 msgstr "Steady Flame"
 
@@ -565,7 +565,7 @@ msgstr "Stomp"
 msgid "Sunlight skill tree"
 msgstr "Sunlight skill tree"
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Swift Thread"
 msgstr "Swift Thread"
 
@@ -593,11 +593,11 @@ msgstr "Total run time"
 msgid "Tower descent"
 msgstr "Tower descent"
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Uncommon"
 msgstr "Uncommon"
 
-#: src/floors.json
+#: config/levels/floors.json
 msgid "Upper tier"
 msgstr "Upper tier"
 
@@ -625,7 +625,7 @@ msgstr "View run"
 msgid "Vine Trap"
 msgstr "Vine Trap"
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "Warm Core"
 msgstr "Warm Core"
 
@@ -695,55 +695,55 @@ msgstr "springboard"
 msgid "stained glass"
 msgstr "stained glass"
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "{DamageTaken} −10%."
 msgstr "{DamageTaken} −10%."
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "{DashCooldown} −10%."
 msgstr "{DashCooldown} −10%."
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "{DashDistance} +15%."
 msgstr "{DashDistance} +15%."
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "{GemCollectionRange} +0.35."
 msgstr "{GemCollectionRange} +0.35."
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "{GemHealing} +5."
 msgstr "{GemHealing} +5."
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "{JumpStrength} +8%."
 msgstr "{JumpStrength} +8%."
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "{Luck} +25."
 msgstr "{Luck} +25."
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "{MaximumLight} +20. {LightRestored}: 20."
 msgstr "{MaximumLight} +20. {LightRestored}: 20."
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "{MaximumLight} +5."
 msgstr "{MaximumLight} +5."
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "{MovementSpeed} +10%."
 msgstr "{MovementSpeed} +10%."
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "{MovementSpeed} +18%."
 msgstr "{MovementSpeed} +18%."
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "{PassiveLightLoss} −10%."
 msgstr "{PassiveLightLoss} −10%."
 
-#: src/run-items.json
+#: config/items/run-items.json
 msgid "{StainedGlassHealing} +20%."
 msgstr "{StainedGlassHealing} +20%."
 

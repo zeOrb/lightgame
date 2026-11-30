@@ -1,4 +1,4 @@
-import settings from './threat-settings.json' with {type:'json'};
+import settings from '../config/threats/threat-settings.json' with {type:'json'};
 import {THREAT_TYPES} from './threat-types.js';
 
 const rules=settings.adjacency;

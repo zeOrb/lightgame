@@ -1,6 +1,6 @@
 # Прогрессия: первая настройка экономики
 
-Цены задаются в `src/skill-tree.json`, награды боссов — в `src/enemies.json`, бонус победы — в `src/progression-balance.json`. Пересчитать доход: `node scripts/balance-report.mjs`.
+Цены задаются в `config/progression/skill-tree.json`, награды боссов — в `config/enemies/enemies.json`, бонус победы — в `config/progression/progression-balance.json`. Пересчитать доход: `node scripts/balance-report.mjs`.
 
 ## Почему прежние цены не работали
 

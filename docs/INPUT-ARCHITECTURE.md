@@ -4,7 +4,7 @@
 
 `Device adapters → logical action frame → InputManager → active context → consumer`
 
-- `src/input/input-actions.json`: versioned action/map/context contract. Does not contain DOM or game state.
+- `config/input/input-actions.json`: versioned action/map/context contract. Does not contain DOM or game state.
 - `src/input/input-manager.js`: pure arbitration, context priority, modal consumption, button release suppression and current control scheme. No device indices, browser or game imports.
 - `src/input/browser-input.js`: DOM keyboard/pointer/touch and Gamepad API adapter. Converts hardware into gameplay actions and UI actions. Raw controls are exposed only for rebinding. Browser-native pointer clicks, select controls, Tab and Enter/Space activation remain the UI platform adapter's responsibility.
 - `src/gamepad-input.js`: standard controller mapping, deadzone/hysteresis, independent device history, selection by actual activity and hot unplug/reconnect.

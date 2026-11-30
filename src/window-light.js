@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import projectionDefaults from './window-light.json' with {type:'json'};
+import projectionDefaults from '../config/lighting/window-light.json' with {type:'json'};
 import { ROUTE_RADIUS, SHELF_HALF_ANGLE, SHELF_OUTER_RADIUS, shelfInnerRadius } from './game.js';
 
 export const SUN_RAY_DIRECTION = new THREE.Vector3(15,-22,25).normalize();
